@@ -336,6 +336,78 @@
       "version": "1.0.0",
       "category": "finance",
       "source": "RAT 2\nModule Scene\nTitle Market watch\nAdd quotes markets 164 208 952 232 {\"size\":26,\"role\":\"text\",\"border\":1}\nAdd quote-time utc 164 448 472 112 {\"size\":38}\nAdd open-markets tile 644 448 472 112 {\"target\":\"markets\"}\n"
+    },
+    {
+      "id": "icons-dots",
+      "title": "Neon dots",
+      "summary": "Neon dot-matrix icons with gradient glow, the original MOD//CAST rail look",
+      "version": "1.0.0",
+      "category": "icons",
+      "source": "RAT 2\nModule Icons\nTitle Neon dots\nStyle dots\n"
+    },
+    {
+      "id": "icons-clear",
+      "title": "Clear",
+      "summary": "Clean white line icons, the default rail look",
+      "version": "1.0.0",
+      "category": "icons",
+      "source": "RAT 2\nModule Icons\nTitle Clear\nStyle clear\n"
+    },
+    {
+      "id": "icons-lines",
+      "title": "Neon lines",
+      "summary": "Scan-line icons in each section's neon pair",
+      "version": "1.0.0",
+      "category": "icons",
+      "source": "RAT 2\nModule Icons\nTitle Neon lines\nStyle lines\n"
+    },
+    {
+      "id": "icons-pixel",
+      "title": "Pixel",
+      "summary": "Chunky pixel-art icons in neon colours",
+      "version": "1.0.0",
+      "category": "icons",
+      "source": "RAT 2\nModule Icons\nTitle Pixel\nStyle pixel\n"
+    },
+    {
+      "id": "icons-ink",
+      "title": "Ink",
+      "summary": "Plain white dot icons that follow your ink colour",
+      "version": "1.0.0",
+      "category": "icons",
+      "source": "RAT 2\nModule Icons\nTitle Ink\nStyle ink\n"
+    },
+    {
+      "id": "icons-halftone",
+      "title": "Halftone",
+      "summary": "Print-style halftone dots that grow toward the centre",
+      "version": "1.0.0",
+      "category": "icons",
+      "source": "RAT 2\nModule Icons\nTitle Halftone\nStyle halftone\n"
+    },
+    {
+      "id": "icons-scan",
+      "title": "Scanline",
+      "summary": "CRT scanline icons with a soft neon glow",
+      "version": "1.0.0",
+      "category": "icons",
+      "source": "RAT 2\nModule Icons\nTitle Scanline\nStyle scan\n"
+    },
+    {
+      "id": "icons-chrome",
+      "title": "Chrome",
+      "summary": "Brushed chrome icons with a bright edge",
+      "version": "1.0.0",
+      "category": "icons",
+      "source": "RAT 2\nModule Icons\nTitle Chrome\nStyle chrome\n"
+    },
+    {
+      "id": "icons-spectrum",
+      "title": "Spectrum",
+      "summary": "Rainbow dot icons that sweep across the spectrum",
+      "version": "1.0.0",
+      "category": "icons",
+      "source": "RAT 2\nModule Icons\nTitle Spectrum\nStyle spectrum\n"
     }
   ]
 }

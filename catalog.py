@@ -17,8 +17,10 @@ EXTRA = {
     "koi": {"fish", "pond"}, "image": {"uri"}, "panel": set(), "pip": set()
 }
 MINIMUM = {"tile": (88, 80), "pip": (160, 90), "pet": (40, 64), "plant": (40, 64), "koi": (96, 64)}
-CATEGORIES = {"dev", "finance", "full-screen", "games", "home", "media", "news", "pets",
+CATEGORIES = {"dev", "finance", "full-screen", "games", "home", "icons", "media", "news", "pets",
               "productivity", "sport", "system", "time", "world"}
+# Rail icon styles packaged in the MOD//CAST TV app (0.173). An icon pack names one.
+ICON_STYLES = {"dots", "clear", "lines", "pixel", "ink", "halftone", "scan", "chrome", "spectrum"}
 BAR = {"weather", "feed", "lamps", "clock", "launch", "brand"}
 
 
@@ -76,6 +78,10 @@ def validate_props(kind, props):
 def validate(source):
     require(len(source) <= 3000 and "\r" not in source, "Use LF and at most 3000 characters")
     lines = source.splitlines()
+    if lines[:2] == ["RAT 2", "Module Icons"]:
+        require(len(lines) == 4 and re.fullmatch(r"Title [A-Za-z0-9][A-Za-z0-9 -]{0,21}", lines[2]), "Invalid icon pack header")
+        require(lines[3].startswith("Style ") and lines[3][6:] in ICON_STYLES, "Unknown icon style")
+        return lines[2][6:]
     require(4 <= len(lines) <= 19 and lines[:2] == ["RAT 2", "Module Scene"], "Invalid scene header or line count")
     require(re.fullmatch(r"Title [A-Za-z0-9][A-Za-z0-9 -]{0,21}", lines[2]), "Invalid title")
     widgets = []

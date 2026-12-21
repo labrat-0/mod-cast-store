@@ -83,6 +83,8 @@ header { padding: 46px 0 26px; display: grid; gap: 18px; justify-items: center; 
 .w.pip { background: linear-gradient(135deg, #142028, #0a0f13); color: var(--text); }
 .w.panel { background: rgba(20,26,31,.55); }
 .w.tile { border-color: color-mix(in srgb, var(--c) 30%, #222a31); letter-spacing: .12em; }
+.icons { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); place-items: center; padding: 6% 8%; gap: 4%; }
+.icons img { width: 62%; aspect-ratio: 1; object-fit: contain; image-rendering: auto; filter: drop-shadow(0 0 6px rgba(0,0,0,.6)); }
 .w .k { position: absolute; left: .8cqw; top: .6cqw; font: 1.6cqw/1 var(--mono); letter-spacing: .1em; color: var(--dim); text-transform: uppercase; }
 .body { padding: 14px 16px 16px; display: grid; gap: 8px; flex: 1; align-content: start; }
 .head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
@@ -101,6 +103,7 @@ header { padding: 46px 0 26px; display: grid; gap: 18px; justify-items: center; 
 .btn.done { color: var(--c); border-color: var(--c); }
 pre { display: none; margin-top: 4px; padding: 10px 12px; background: #000; border: 1px solid var(--line); border-radius: 7px; font: 11px/1.5 var(--mono); color: var(--soft); overflow-x: auto; white-space: pre; }
 .card.open pre { display: block; }
+.card[hidden] { display: none; }
 #empty { display: none; text-align: center; color: var(--dim); padding: 40px 0 70px; letter-spacing: .1em; }
 
 /* build your own + footer */
@@ -171,7 +174,8 @@ Add time clock 884 88 352 112 {"size":48}</pre>
 <script>
 'use strict';
 const HUES = { productivity: '#7dff9a', home: '#ffc46b', pets: '#ff9ad5', media: '#b48cff', world: '#6fd3ff', time: '#e8f27a',
-  'full-screen': '#9fb4ff', dev: '#5effe0', system: '#c9d2d9', news: '#ff7b6b', games: '#ff6fe0', sport: '#ffa24d', finance: '#59ff7a' };
+  'full-screen': '#9fb4ff', dev: '#5effe0', system: '#c9d2d9', news: '#ff7b6b', games: '#ff6fe0', sport: '#ffa24d', finance: '#59ff7a', icons: '#ff4fa3' };
+const RAIL = ['today', 'watch', 'radio', 'academy', 'space', 'tools', 'store', 'settings'];
 const TARGETS = { status: 'STATUS', markets: 'MARKETS', today: 'DAILY', watch: 'WATCH', listen: 'LISTEN', academy: 'LEARN', space: 'SPACE', tools: 'TOOLS',
   settings: 'SETUP', latest: 'LATEST', cams: 'LIVE CAMS', weather: 'WEATHER', clocks: 'WORLD CLOCKS', 'radio-tuner': 'RADIO TUNER', 'music-player': 'MUSIC PLAYER' };
 const SAMPLE = { clock: '21:08', date: 'MON 21 DEC', weather: '14° CLOUDY', nowplaying: 'NOW PLAYING', launch: 'T-02:14:00', focus: '25:00', seconds: '00:42',
@@ -228,8 +232,24 @@ function screen(p, scene) {
   return s;
 }
 
+function iconScreen(p, style) {
+  const s = el('div', 'screen');
+  s.setAttribute('role', 'img');
+  s.setAttribute('aria-label', `The ${p.title} rail icons`);
+  const grid = el('div', 'icons');
+  for (const id of RAIL) {
+    const img = document.createElement('img');
+    img.src = `assets/icons/${style}/rail-${id}.png`; img.alt = ''; img.loading = 'lazy'; img.width = 64; img.height = 64;
+    grid.append(img);
+  }
+  s.append(grid);
+  return s;
+}
+
 function card(p) {
-  const scene = parse(p.source);
+  const lines = p.source.split('\n');
+  const style = lines[1] === 'Module Icons' && /^Style [a-z]+$/.test(lines[3] || '') ? lines[3].slice(6) : null;
+  const scene = style ? { widgets: [], dock: 'top' } : parse(p.source);
   const c = el('article', 'card');
   c.style.setProperty('--c', HUES[p.category] || '#7dff9a');
   c.dataset.search = [p.title, p.summary, p.category, p.id, ...scene.widgets.map(w => w.type)].join(' ').toLowerCase();
@@ -239,7 +259,7 @@ function card(p) {
   head.append(el('h2', null, p.title), el('span', 'ver', 'v' + p.version));
   const ct = el('div', 'cat'); ct.append(el('i'), document.createTextNode(p.category || 'layout'));
   const types = el('div', 'types');
-  for (const t of [...new Set(scene.widgets.map(w => w.type))]) types.append(el('span', null, t));
+  for (const t of style ? ['rail icons'] : [...new Set(scene.widgets.map(w => w.type))]) types.append(el('span', null, t));
   const ask = el('p', 'ask'); ask.append('Say ', el('q', null, 'install ' + p.title));
   const pre = el('pre', null, p.source);
   const acts = el('div', 'acts');
@@ -253,7 +273,7 @@ function card(p) {
   view.onclick = () => { const open = c.classList.toggle('open'); view.textContent = open ? 'Hide source' : 'View source'; view.setAttribute('aria-expanded', String(open)); };
   acts.append(copy, view);
   body.append(head, ct, el('p', 'sum', p.summary), types, ask, acts, pre);
-  c.append(screen(p, scene), body);
+  c.append(style ? iconScreen(p, style) : screen(p, scene), body);
   return c;
 }
 

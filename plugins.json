@@ -40,5 +40,14 @@
   "on-call": {"summary": "Open service status with UTC time and the current live feed card", "version": "1.0.0", "category": "dev"},
   "game-night": {"summary": "Keep two manual scores with a three minute turn timer", "version": "1.0.0", "category": "games"},
   "match": {"summary": "Home and away scores with an elapsed match clock", "version": "1.0.0", "category": "sport"},
-  "market-watch": {"summary": "Market quotes from the top bar, UTC time and a shortcut to Markets", "version": "1.0.0", "category": "finance"}
+  "market-watch": {"summary": "Market quotes from the top bar, UTC time and a shortcut to Markets", "version": "1.0.0", "category": "finance"},
+  "icons-dots": {"summary": "Neon dot-matrix icons with gradient glow, the original MOD//CAST rail look", "version": "1.0.0", "category": "icons"},
+  "icons-clear": {"summary": "Clean white line icons, the default rail look", "version": "1.0.0", "category": "icons"},
+  "icons-lines": {"summary": "Scan-line icons in each section's neon pair", "version": "1.0.0", "category": "icons"},
+  "icons-pixel": {"summary": "Chunky pixel-art icons in neon colours", "version": "1.0.0", "category": "icons"},
+  "icons-ink": {"summary": "Plain white dot icons that follow your ink colour", "version": "1.0.0", "category": "icons"},
+  "icons-halftone": {"summary": "Print-style halftone dots that grow toward the centre", "version": "1.0.0", "category": "icons"},
+  "icons-scan": {"summary": "CRT scanline icons with a soft neon glow", "version": "1.0.0", "category": "icons"},
+  "icons-chrome": {"summary": "Brushed chrome icons with a bright edge", "version": "1.0.0", "category": "icons"},
+  "icons-spectrum": {"summary": "Rainbow dot icons that sweep across the spectrum", "version": "1.0.0", "category": "icons"}
 }

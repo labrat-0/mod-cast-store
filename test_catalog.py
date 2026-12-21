@@ -66,6 +66,17 @@ class CatalogTests(unittest.TestCase):
             with self.subTest(line=line), self.assertRaises(ValueError):
                 validate("RAT 2\nModule Scene\nTitle Invalid\n" + line)
 
+    def test_icon_packs(self):
+        # 0.173: an icon pack names one of the TV's packaged rail icon styles.
+        from catalog import ICON_STYLES
+        packs = [p for p in json.loads(generate())["plugins"] if p["category"] == "icons"]
+        self.assertEqual({p["source"].splitlines()[3][6:] for p in packs}, ICON_STYLES)
+        for source in ["RAT 2\nModule Icons\nTitle Ghost\nStyle ghost",
+                       "RAT 2\nModule Icons\nTitle Two\nStyle ink\nStyle pixel",
+                       "RAT 2\nModule Icons\nTitle Add\nAdd x clock 44 88 112 112"]:
+            with self.subTest(source=source), self.assertRaises(ValueError):
+                validate(source)
+
     def test_grid_collection(self):
         # Original ten use manually positioned coordinates. All later presets
         # use complete grid cells and reserve the shortcut row for tiles.
