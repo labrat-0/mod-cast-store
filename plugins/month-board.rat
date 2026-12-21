@@ -1,0 +1,6 @@
+RAT 2
+Module Scene
+Title Wall calendar
+Add wall-month month 44 208 832 472 {"size":18,"role":"text","border":2}
+Add wall-day weekday 884 208 352 232 {"size":38}
+Add wall-date date 884 448 352 232 {"size":24,"role":"muted"}

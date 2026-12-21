@@ -1,0 +1,6 @@
+RAT 2
+Module Scene
+Title Garden pals
+Add pals panel 744 384 496 296 {"border":2}
+Add sprout plant 760 400 224 264 {"name":"Fern","plate":false}
+Add buddy pet 992 400 232 264 {"name":"Pip","plate":false}

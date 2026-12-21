@@ -1,0 +1,6 @@
+RAT 2
+Module Scene
+Title Tea break
+Add kitchen-1 koi 284 208 712 232 {"fish":2,"pond":true}
+Add kitchen-2 focus 284 448 352 112 {"minutes":3,"size":32}
+Add kitchen-3 text 644 448 352 112 {"size":26,"text":"Tea break","role":"text"}

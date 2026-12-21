@@ -1,0 +1,341 @@
+{
+  "spec": 1,
+  "plugins": [
+    {
+      "id": "pond",
+      "title": "Koi window",
+      "summary": "Three koi and a clock",
+      "version": "1.0.0",
+      "category": "pets",
+      "source": "RAT 2\nModule Scene\nTitle Koi window\nAdd pond koi 760 368 488 304 {\"border\":3,\"fish\":3,\"pond\":true}\nAdd pond-time clock 904 304 344 64 {\"seconds\":true,\"size\":36}\n"
+    },
+    {
+      "id": "desk",
+      "title": "Focus desk",
+      "summary": "Focus timer, checklist and date",
+      "version": "1.0.0",
+      "category": "productivity",
+      "source": "RAT 2\nModule Scene\nTitle Focus desk\nAdd desk panel 784 96 456 504 {\"border\":2}\nAdd timer focus 800 120 424 80 {\"minutes\":25,\"size\":38,\"plate\":false}\nAdd tasks checklist 824 220 384 284 {\"text\":\"[ ] Choose one goal\\n[ ] Work for 25 minutes\\n[ ] Take a break\",\"size\":24,\"plate\":false,\"role\":\"text\"}\nAdd today date 800 516 424 60 {\"size\":22,\"plate\":false}\n"
+    },
+    {
+      "id": "studio",
+      "title": "Studio",
+      "summary": "Left bar, video PiP, now playing and weather",
+      "version": "1.0.0",
+      "category": "media",
+      "source": "RAT 2\nModule Scene\nTitle Studio\nBar {\"dock\":\"left\"}\nAdd preview pip 712 80 512 288 {\"border\":3}\nAdd playing nowplaying 712 378 512 88 {\"size\":22}\nAdd sky weather 712 480 512 76 {\"size\":24}\n"
+    },
+    {
+      "id": "garden",
+      "title": "Garden pals",
+      "summary": "Pet rat and plant in a shared panel",
+      "version": "1.0.0",
+      "category": "pets",
+      "source": "RAT 2\nModule Scene\nTitle Garden pals\nAdd pals panel 744 384 496 296 {\"border\":2}\nAdd sprout plant 760 400 224 264 {\"name\":\"Fern\",\"plate\":false}\nAdd buddy pet 992 400 232 264 {\"name\":\"Pip\",\"plate\":false}\n"
+    },
+    {
+      "id": "flight",
+      "title": "Flight watch",
+      "summary": "Launch countdown, local time and weather",
+      "version": "1.0.0",
+      "category": "world",
+      "source": "RAT 2\nModule Scene\nTitle Flight watch\nAdd launch launch 752 88 472 160 {\"size\":24,\"border\":2}\nAdd utc-local clock 752 260 472 88 {\"seconds\":true,\"size\":44}\nAdd conditions weather 752 360 472 80 {\"size\":24}\n"
+    },
+    {
+      "id": "departure",
+      "title": "Out the door",
+      "summary": "Right bar, weather and a checklist before leaving",
+      "version": "1.0.0",
+      "category": "home",
+      "source": "RAT 2\nModule Scene\nTitle Out the door\nBar {\"dock\":\"right\"}\nAdd go-card panel 48 80 472 532 {\"border\":2}\nAdd go-time clock 64 108 440 78 {\"size\":54,\"format\":\"12\",\"plate\":false}\nAdd go-sky weather 64 194 440 82 {\"size\":22,\"plate\":false}\nAdd go-list checklist 96 300 392 264 {\"text\":\"[ ] Keys and wallet\\n[ ] Phone and charger\\n[ ] Water bottle\\n[ ] Lock up\",\"size\":24,\"role\":\"text\",\"plate\":false}\n"
+    },
+    {
+      "id": "cook",
+      "title": "Cook along",
+      "summary": "Large video PiP with recipe steps and a clock",
+      "version": "1.0.0",
+      "category": "home",
+      "source": "RAT 2\nModule Scene\nTitle Cook along\nAdd cook-video pip 464 88 768 432 {\"border\":3}\nAdd cook-list checklist 56 88 376 432 {\"text\":\"[ ] Prep ingredients\\n[ ] Follow recipe\\n[ ] Taste and serve\",\"size\":22,\"role\":\"text\",\"border\":1}\nAdd cook-track nowplaying 464 540 768 92 {\"size\":24}\nAdd cook-time clock 56 540 376 92 {\"size\":40,\"seconds\":true}\n"
+    },
+    {
+      "id": "stretch",
+      "title": "Stretch break",
+      "summary": "Five minute break timer with a stretch reminder",
+      "version": "1.0.0",
+      "category": "productivity",
+      "source": "RAT 2\nModule Scene\nTitle Stretch break\nAdd stretch-frame panel 328 432 624 224 {\"border\":2}\nAdd stretch-caption text 360 454 560 48 {\"text\":\"Stand up and stretch\",\"size\":30,\"role\":\"text\",\"plate\":false}\nAdd stretch-timer focus 360 516 560 104 {\"minutes\":5,\"size\":56,\"plate\":false}\n"
+    },
+    {
+      "id": "night",
+      "title": "Nightstand",
+      "summary": "Large muted clock, date and current track",
+      "version": "1.0.0",
+      "category": "time",
+      "source": "RAT 2\nModule Scene\nTitle Nightstand\nAdd night-date date 680 360 536 60 {\"role\":\"muted\",\"size\":26}\nAdd night-clock clock 680 428 536 164 {\"format\":\"24\",\"size\":112,\"role\":\"muted\"}\nAdd night-track nowplaying 680 600 536 80 {\"role\":\"muted\",\"size\":20}\n"
+    },
+    {
+      "id": "reading",
+      "title": "Reading buddy",
+      "summary": "Scout the rat keeps company for a 20 minute reading session",
+      "version": "1.0.0",
+      "category": "pets",
+      "source": "RAT 2\nModule Scene\nTitle Reading buddy\nAdd read-frame panel 680 352 552 304 {\"border\":1}\nAdd read-pet pet 696 368 200 272 {\"name\":\"Scout\",\"plate\":false}\nAdd read-goal text 912 394 304 112 {\"text\":\"Read one chapter\",\"size\":24,\"role\":\"text\",\"plate\":false}\nAdd read-timer focus 912 510 304 96 {\"minutes\":20,\"size\":32,\"plate\":false}\n"
+    },
+    {
+      "id": "agenda",
+      "title": "Day at a glance",
+      "summary": "Large weekday, next calendar event, time and conditions",
+      "version": "1.0.0",
+      "category": "productivity",
+      "source": "RAT 2\nModule Scene\nTitle Day at a glance\nAdd agenda-1 weekday 164 208 472 112 {\"size\":58}\nAdd agenda-2 clock 644 208 472 112 {\"size\":58,\"format\":\"12\"}\nAdd agenda-3 event 164 328 952 232 {\"size\":40,\"border\":2}\nAdd agenda-4 weather 164 568 952 112 {\"size\":30}\n"
+    },
+    {
+      "id": "standup",
+      "title": "Team standup",
+      "summary": "Elapsed meeting time with a short discussion checklist and next event",
+      "version": "1.0.0",
+      "category": "dev",
+      "source": "RAT 2\nModule Scene\nTitle Team standup\nAdd standup-1 seconds 164 208 472 232 {\"size\":60,\"border\":2}\nAdd standup-2 checklist 644 208 472 232 {\"size\":24,\"text\":\"[ ] What changed?\\n[ ] What is next?\\n[ ] Any blockers?\",\"role\":\"text\"}\nAdd standup-3 event 164 448 952 112 {\"size\":26}\n"
+    },
+    {
+      "id": "rehearse",
+      "title": "Rehearsal room",
+      "summary": "Run a timed rehearsal against a ten minute countdown",
+      "version": "1.0.0",
+      "category": "productivity",
+      "source": "RAT 2\nModule Scene\nTitle Rehearsal room\nAdd rehearse-1 text 164 208 472 112 {\"size\":26,\"text\":\"ELAPSED\",\"role\":\"muted\"}\nAdd rehearse-2 text 644 208 472 112 {\"size\":26,\"text\":\"TIME LEFT\",\"role\":\"muted\"}\nAdd rehearse-3 seconds 164 328 472 232 {\"size\":56}\nAdd rehearse-4 focus 644 328 472 232 {\"size\":42,\"minutes\":10}\nAdd rehearse-5 quote 164 568 952 112 {\"size\":26,\"text\":\"One idea per slide. Pause before the next.\"}\n"
+    },
+    {
+      "id": "course",
+      "title": "Study session",
+      "summary": "Open Learn, time a lesson and keep review prompts beside it",
+      "version": "1.0.0",
+      "category": "productivity",
+      "source": "RAT 2\nModule Scene\nTitle Study session\nAdd course-1 tile 164 208 352 112 {\"target\":\"academy\"}\nAdd course-2 focus 164 328 352 232 {\"size\":30,\"minutes\":45}\nAdd course-3 checklist 524 208 592 352 {\"size\":24,\"text\":\"[ ] Watch one lesson\\n[ ] Write three key ideas\\n[ ] Try an example\\n[ ] Explain it aloud\",\"role\":\"text\"}\n"
+    },
+    {
+      "id": "sound",
+      "title": "Music console",
+      "summary": "A large track display with radio, player and listening shortcuts",
+      "version": "1.0.0",
+      "category": "media",
+      "source": "RAT 2\nModule Scene\nTitle Music console\nAdd sound-1 nowplaying 284 208 712 232 {\"size\":38,\"border\":2}\nAdd sound-2 tile 284 448 232 112 {\"target\":\"listen\"}\nAdd sound-3 tile 524 448 232 112 {\"target\":\"radio-tuner\"}\nAdd sound-4 tile 764 448 232 112 {\"target\":\"music-player\"}\n"
+    },
+    {
+      "id": "skies",
+      "title": "Sky desk",
+      "summary": "Next launch beside shortcuts to Space, live cameras and clocks",
+      "version": "1.0.0",
+      "category": "world",
+      "source": "RAT 2\nModule Scene\nTitle Sky desk\nAdd skies-1 launch 164 208 712 352 {\"size\":34,\"border\":2}\nAdd skies-2 tile 884 208 232 112 {\"target\":\"space\"}\nAdd skies-3 tile 884 328 232 112 {\"target\":\"cams\"}\nAdd skies-4 tile 884 448 232 112 {\"target\":\"clocks\"}\n"
+    },
+    {
+      "id": "routine",
+      "title": "Evening reset",
+      "summary": "Wind down with a ten minute tidy, a small plant and a home checklist",
+      "version": "1.0.0",
+      "category": "home",
+      "source": "RAT 2\nModule Scene\nTitle Evening reset\nAdd routine-1 plant 164 208 352 352 {\"name\":\"Ivy\"}\nAdd routine-2 focus 524 208 592 112 {\"minutes\":10,\"size\":34}\nAdd routine-3 checklist 524 328 592 232 {\"size\":24,\"text\":\"[ ] Clear the table\\n[ ] Set out tomorrow\\u2019s bag\\n[ ] Plug in devices\",\"role\":\"text\"}\n"
+    },
+    {
+      "id": "kitchen",
+      "title": "Tea break",
+      "summary": "Three minute brewing timer and a quiet two fish pond",
+      "version": "1.0.0",
+      "category": "home",
+      "source": "RAT 2\nModule Scene\nTitle Tea break\nAdd kitchen-1 koi 284 208 712 232 {\"fish\":2,\"pond\":true}\nAdd kitchen-2 focus 284 448 352 112 {\"minutes\":3,\"size\":32}\nAdd kitchen-3 text 644 448 352 112 {\"size\":26,\"text\":\"Tea break\",\"role\":\"text\"}\n"
+    },
+    {
+      "id": "daily",
+      "title": "Daily shortcuts",
+      "summary": "One row of quick links to Daily, Latest, weather, cameras and clocks",
+      "version": "1.0.0",
+      "category": "system",
+      "source": "RAT 2\nModule Scene\nTitle Daily shortcuts\nAdd daily-1 tile 44 88 232 112 {\"target\":\"today\"}\nAdd daily-2 tile 284 88 232 112 {\"target\":\"latest\"}\nAdd daily-3 tile 524 88 232 112 {\"target\":\"weather\"}\nAdd daily-4 tile 764 88 232 112 {\"target\":\"cams\"}\nAdd daily-5 tile 1004 88 232 112 {\"target\":\"clocks\"}\n"
+    },
+    {
+      "id": "launcher",
+      "title": "Home launcher",
+      "summary": "Two rows of large tiles for media, learning, tools and settings",
+      "version": "1.0.0",
+      "category": "system",
+      "source": "RAT 2\nModule Scene\nTitle Home launcher\nAdd launcher-1 tile 164 88 232 112 {\"target\":\"watch\"}\nAdd launcher-2 tile 404 88 232 112 {\"target\":\"listen\"}\nAdd launcher-3 tile 644 88 232 112 {\"target\":\"academy\"}\nAdd launcher-4 tile 884 88 232 112 {\"target\":\"space\"}\nAdd launcher-5 tile 164 208 232 112 {\"target\":\"latest\"}\nAdd launcher-6 tile 404 208 232 112 {\"target\":\"tools\"}\nAdd launcher-7 tile 644 208 232 112 {\"target\":\"clocks\"}\nAdd launcher-8 tile 884 208 232 112 {\"target\":\"settings\"}\n"
+    },
+    {
+      "id": "screening",
+      "title": "Watch party",
+      "summary": "Docked video, program name and elapsed watch time",
+      "version": "1.0.0",
+      "category": "media",
+      "source": "RAT 2\nModule Scene\nTitle Watch party\nAdd screening-1 pip 164 208 832 472 {\"border\":2}\nAdd screening-2 seconds 1004 208 232 112 {\"size\":26}\nAdd screening-3 nowplaying 1004 328 232 232 {\"size\":20}\nAdd screening-4 tile 1004 568 232 112 {\"target\":\"watch\"}\n"
+    },
+    {
+      "id": "travel",
+      "title": "Window seat",
+      "summary": "Weather and time with quick access to live views and world clocks",
+      "version": "1.0.0",
+      "category": "world",
+      "source": "RAT 2\nModule Scene\nTitle Window seat\nAdd travel-1 weather 164 208 472 232 {\"size\":34}\nAdd travel-2 clock 644 208 472 232 {\"size\":58,\"seconds\":true}\nAdd travel-3 tile 164 448 472 112 {\"target\":\"cams\"}\nAdd travel-4 tile 644 448 472 112 {\"target\":\"clocks\"}\n"
+    },
+    {
+      "id": "message",
+      "title": "Message board",
+      "summary": "A prominent editable household reminder beneath today’s date",
+      "version": "1.0.0",
+      "category": "home",
+      "source": "RAT 2\nModule Scene\nTitle Message board\nAdd message-1 date 284 208 712 112 {\"size\":34,\"role\":\"muted\"}\nAdd message-2 quote 164 328 952 232 {\"size\":44,\"text\":\"Please leave the keys by the door.\",\"border\":3}\n"
+    },
+    {
+      "id": "planning",
+      "title": "Weekly planning",
+      "summary": "A calendar check and three priorities for the week",
+      "version": "1.0.0",
+      "category": "productivity",
+      "source": "RAT 2\nModule Scene\nTitle Weekly planning\nAdd planning-1 weekday 164 208 352 112 {\"size\":36}\nAdd planning-2 event 164 328 352 232 {\"size\":22}\nAdd planning-3 checklist 524 208 592 352 {\"size\":24,\"text\":\"[ ] Set a weekly goal\\n[ ] Block time to work\\n[ ] Schedule a review\",\"role\":\"text\"}\n"
+    },
+    {
+      "id": "aquarium",
+      "title": "Living aquarium",
+      "summary": "A wide borderless koi display with the time in a corner",
+      "version": "1.0.0",
+      "category": "full-screen",
+      "source": "RAT 2\nModule Scene\nTitle Living aquarium\nAdd aquarium-1 koi 44 208 1192 352 {\"fish\":3,\"pond\":true,\"plate\":false}\nAdd aquarium-2 clock 884 568 352 112 {\"format\":\"12\",\"size\":34,\"plate\":false}\n"
+    },
+    {
+      "id": "companion",
+      "title": "Pet corner",
+      "summary": "Small pet, weekday and encouraging line at the lower right",
+      "version": "1.0.0",
+      "category": "pets",
+      "source": "RAT 2\nModule Scene\nTitle Pet corner\nAdd companion-1 pet 764 328 232 232 {\"name\":\"Miso\"}\nAdd companion-2 weekday 1004 328 232 112 {\"size\":28}\nAdd companion-3 quote 1004 448 232 112 {\"size\":20,\"text\":\"Make a little progress.\"}\n"
+    },
+    {
+      "id": "stopwatch",
+      "title": "Big stopwatch",
+      "summary": "An oversized elapsed clock for workouts and practice sessions",
+      "version": "1.0.0",
+      "category": "time",
+      "source": "RAT 2\nModule Scene\nTitle Big stopwatch\nAdd stopwatch-1 seconds 164 208 952 352 {\"size\":112,\"border\":2}\nAdd stopwatch-2 clock 404 568 472 112 {\"size\":32,\"role\":\"muted\"}\n"
+    },
+    {
+      "id": "quiet",
+      "title": "Quiet hours",
+      "summary": "A muted date, large clock and next appointment for a shared room",
+      "version": "1.0.0",
+      "category": "home",
+      "source": "RAT 2\nModule Scene\nTitle Quiet hours\nAdd quiet-1 date 284 208 712 112 {\"size\":30,\"role\":\"muted\",\"plate\":false}\nAdd quiet-2 clock 284 328 712 232 {\"size\":108,\"plate\":false}\nAdd quiet-3 event 284 568 712 112 {\"size\":26,\"role\":\"muted\",\"plate\":false}\n"
+    },
+    {
+      "id": "calendar",
+      "title": "Calendar window",
+      "summary": "This month beside the next event and local date",
+      "version": "1.0.0",
+      "category": "productivity",
+      "source": "RAT 2\nModule Scene\nTitle Calendar window\nAdd dates month 164 208 472 352 {\"size\":18,\"role\":\"text\",\"border\":1}\nAdd stamp date 644 208 472 112 {\"size\":32,\"role\":\"muted\"}\nAdd upcoming event 644 328 472 232 {\"size\":24}\n"
+    },
+    {
+      "id": "progress",
+      "title": "Time in motion",
+      "summary": "Daily and yearly progress beneath a large local clock",
+      "version": "1.0.0",
+      "category": "time",
+      "source": "RAT 2\nModule Scene\nTitle Time in motion\nAdd time clock 284 208 712 232 {\"size\":78,\"format\":\"24\",\"seconds\":true}\nAdd day dayprogress 284 448 352 112 {\"size\":26,\"role\":\"text\"}\nAdd year yearprogress 644 448 352 112 {\"size\":26,\"role\":\"ink\"}\n"
+    },
+    {
+      "id": "airplay",
+      "title": "Radio companion",
+      "summary": "Current radio song with a tuner shortcut and local time",
+      "version": "1.0.0",
+      "category": "media",
+      "source": "RAT 2\nModule Scene\nTitle Radio companion\nAdd song track 164 328 952 112 {\"size\":30,\"role\":\"text\",\"border\":1}\nAdd tune tile 164 448 232 112 {\"target\":\"radio-tuner\"}\nAdd wallclock clock 884 448 232 112 {\"size\":36,\"format\":\"24\"}\n"
+    },
+    {
+      "id": "dispatch",
+      "title": "World briefing",
+      "summary": "UTC clock and local conditions above the current live feed card",
+      "version": "1.0.0",
+      "category": "news",
+      "source": "RAT 2\nModule Scene\nTitle World briefing\nAdd zulu utc 164 208 472 112 {\"size\":38}\nAdd conditions weather 644 208 472 112 {\"size\":24,\"role\":\"muted\"}\nAdd briefing headlines 164 328 952 232 {\"size\":26,\"role\":\"text\",\"border\":1}\n"
+    },
+    {
+      "id": "split-flap",
+      "title": "Departure board",
+      "summary": "Station-style clock, weather and next appointment in three framed panels",
+      "version": "1.0.0",
+      "category": "full-screen",
+      "source": "RAT 2\nModule Scene\nTitle Departure board\nAdd board-clock clock 44 208 712 352 {\"size\":108,\"format\":\"24\",\"border\":3}\nAdd board-sky weather 764 208 472 352 {\"size\":28,\"role\":\"text\",\"border\":3}\nAdd board-event event 44 568 1192 112 {\"size\":28,\"border\":2}\n"
+    },
+    {
+      "id": "year-progress",
+      "title": "Year in view",
+      "summary": "Year and day percentages alongside the current month",
+      "version": "1.0.0",
+      "category": "time",
+      "source": "RAT 2\nModule Scene\nTitle Year in view\nAdd year-grid month 164 208 472 472 {\"size\":18}\nAdd year-share yearprogress 644 208 472 232 {\"size\":32,\"border\":2}\nAdd year-today dayprogress 644 448 472 232 {\"size\":32,\"role\":\"text\"}\n"
+    },
+    {
+      "id": "focus",
+      "title": "Single task",
+      "summary": "A 25 minute timer and one editable task in the center of the screen",
+      "version": "1.0.0",
+      "category": "productivity",
+      "source": "RAT 2\nModule Scene\nTitle Single task\nAdd one-timer focus 404 208 472 352 {\"minutes\":25,\"size\":68,\"border\":2}\nAdd one-goal checklist 284 568 712 112 {\"size\":26,\"text\":\"[ ] Finish the first draft\",\"role\":\"text\"}\n"
+    },
+    {
+      "id": "todo",
+      "title": "Three small wins",
+      "summary": "Check off a quick task, a call and one job for later",
+      "version": "1.0.0",
+      "category": "productivity",
+      "source": "RAT 2\nModule Scene\nTitle Three small wins\nAdd list-date date 284 208 712 112 {\"size\":30,\"role\":\"muted\",\"plate\":false}\nAdd list-tasks checklist 284 328 712 352 {\"text\":\"[ ] Clear the desk\\n[ ] Return a call\\n[ ] Plan tomorrow\",\"size\":32,\"border\":2}\n"
+    },
+    {
+      "id": "month-board",
+      "title": "Wall calendar",
+      "summary": "An oversized calendar with the weekday and date beside it",
+      "version": "1.0.0",
+      "category": "full-screen",
+      "source": "RAT 2\nModule Scene\nTitle Wall calendar\nAdd wall-month month 44 208 832 472 {\"size\":18,\"role\":\"text\",\"border\":2}\nAdd wall-day weekday 884 208 352 232 {\"size\":38}\nAdd wall-date date 884 448 352 232 {\"size\":24,\"role\":\"muted\"}\n"
+    },
+    {
+      "id": "world-clock",
+      "title": "Two time zones",
+      "summary": "Compare local time with UTC and open World clocks for other cities",
+      "version": "1.0.0",
+      "category": "world",
+      "source": "RAT 2\nModule Scene\nTitle Two time zones\nAdd zone-local clock 164 208 472 232 {\"format\":\"24\",\"size\":62,\"role\":\"text\"}\nAdd zone-utc utc 644 208 472 232 {\"size\":50}\nAdd zone-cities tile 404 448 472 112 {\"target\":\"clocks\"}\n"
+    },
+    {
+      "id": "on-call",
+      "title": "On call",
+      "summary": "Open service status with UTC time and the current live feed card",
+      "version": "1.0.0",
+      "category": "dev",
+      "source": "RAT 2\nModule Scene\nTitle On call\nAdd ops-status tile 164 208 352 232 {\"target\":\"status\"}\nAdd ops-time utc 164 448 352 112 {\"size\":36}\nAdd ops-feed headlines 524 208 592 352 {\"size\":22,\"role\":\"text\",\"border\":1}\n"
+    },
+    {
+      "id": "game-night",
+      "title": "Game night",
+      "summary": "Keep two manual scores with a three minute turn timer",
+      "version": "1.0.0",
+      "category": "games",
+      "source": "RAT 2\nModule Scene\nTitle Game night\nAdd blue score 164 328 472 232 {\"text\":\"Blue\",\"size\":52,\"border\":2}\nAdd gold score 644 328 472 232 {\"text\":\"Gold\",\"size\":52,\"role\":\"text\",\"border\":2}\nAdd turn focus 404 208 472 112 {\"minutes\":3,\"size\":36}\n"
+    },
+    {
+      "id": "match",
+      "title": "Match scoreboard",
+      "summary": "Home and away scores with an elapsed match clock",
+      "version": "1.0.0",
+      "category": "sport",
+      "source": "RAT 2\nModule Scene\nTitle Match scoreboard\nAdd home score 44 208 352 352 {\"text\":\"Home\",\"size\":44,\"border\":3}\nAdd match-time seconds 404 328 472 112 {\"size\":36,\"role\":\"muted\"}\nAdd away score 884 208 352 352 {\"text\":\"Away\",\"size\":44,\"role\":\"text\",\"border\":3}\n"
+    },
+    {
+      "id": "market-watch",
+      "title": "Market watch",
+      "summary": "Market quotes from the top bar, UTC time and a shortcut to Markets",
+      "version": "1.0.0",
+      "category": "finance",
+      "source": "RAT 2\nModule Scene\nTitle Market watch\nAdd quotes markets 164 208 952 232 {\"size\":26,\"role\":\"text\",\"border\":1}\nAdd quote-time utc 164 448 472 112 {\"size\":38}\nAdd open-markets tile 644 448 472 112 {\"target\":\"markets\"}\n"
+    }
+  ]
+}

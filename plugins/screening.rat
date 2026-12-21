@@ -1,0 +1,7 @@
+RAT 2
+Module Scene
+Title Watch party
+Add screening-1 pip 164 208 832 472 {"border":2}
+Add screening-2 seconds 1004 208 232 112 {"size":26}
+Add screening-3 nowplaying 1004 328 232 232 {"size":20}
+Add screening-4 tile 1004 568 232 112 {"target":"watch"}

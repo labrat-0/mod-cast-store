@@ -1,0 +1,6 @@
+RAT 2
+Module Scene
+Title Year in view
+Add year-grid month 164 208 472 472 {"size":18}
+Add year-share yearprogress 644 208 472 232 {"size":32,"border":2}
+Add year-today dayprogress 644 448 472 232 {"size":32,"role":"text"}

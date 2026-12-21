@@ -1,0 +1,6 @@
+RAT 2
+Module Scene
+Title Team standup
+Add standup-1 seconds 164 208 472 232 {"size":60,"border":2}
+Add standup-2 checklist 644 208 472 232 {"size":24,"text":"[ ] What changed?\n[ ] What is next?\n[ ] Any blockers?","role":"text"}
+Add standup-3 event 164 448 952 112 {"size":26}

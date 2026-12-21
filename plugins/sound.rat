@@ -1,0 +1,7 @@
+RAT 2
+Module Scene
+Title Music console
+Add sound-1 nowplaying 284 208 712 232 {"size":38,"border":2}
+Add sound-2 tile 284 448 232 112 {"target":"listen"}
+Add sound-3 tile 524 448 232 112 {"target":"radio-tuner"}
+Add sound-4 tile 764 448 232 112 {"target":"music-player"}

@@ -1,0 +1,5 @@
+RAT 2
+Module Scene
+Title Message board
+Add message-1 date 284 208 712 112 {"size":34,"role":"muted"}
+Add message-2 quote 164 328 952 232 {"size":44,"text":"Please leave the keys by the door.","border":3}

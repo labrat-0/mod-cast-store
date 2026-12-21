@@ -1,0 +1,5 @@
+RAT 2
+Module Scene
+Title Single task
+Add one-timer focus 404 208 472 352 {"minutes":25,"size":68,"border":2}
+Add one-goal checklist 284 568 712 112 {"size":26,"text":"[ ] Finish the first draft","role":"text"}

@@ -1,0 +1,6 @@
+RAT 2
+Module Scene
+Title Calendar window
+Add dates month 164 208 472 352 {"size":18,"role":"text","border":1}
+Add stamp date 644 208 472 112 {"size":32,"role":"muted"}
+Add upcoming event 644 328 472 232 {"size":24}

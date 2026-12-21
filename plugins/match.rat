@@ -1,0 +1,6 @@
+RAT 2
+Module Scene
+Title Match scoreboard
+Add home score 44 208 352 352 {"text":"Home","size":44,"border":3}
+Add match-time seconds 404 328 472 112 {"size":36,"role":"muted"}
+Add away score 884 208 352 352 {"text":"Away","size":44,"role":"text","border":3}

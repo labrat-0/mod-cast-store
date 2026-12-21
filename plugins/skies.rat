@@ -1,0 +1,7 @@
+RAT 2
+Module Scene
+Title Sky desk
+Add skies-1 launch 164 208 712 352 {"size":34,"border":2}
+Add skies-2 tile 884 208 232 112 {"target":"space"}
+Add skies-3 tile 884 328 232 112 {"target":"cams"}
+Add skies-4 tile 884 448 232 112 {"target":"clocks"}

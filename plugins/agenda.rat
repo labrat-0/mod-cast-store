@@ -1,0 +1,7 @@
+RAT 2
+Module Scene
+Title Day at a glance
+Add agenda-1 weekday 164 208 472 112 {"size":58}
+Add agenda-2 clock 644 208 472 112 {"size":58,"format":"12"}
+Add agenda-3 event 164 328 952 232 {"size":40,"border":2}
+Add agenda-4 weather 164 568 952 112 {"size":30}

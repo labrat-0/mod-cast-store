@@ -1,0 +1,6 @@
+RAT 2
+Module Scene
+Title Two time zones
+Add zone-local clock 164 208 472 232 {"format":"24","size":62,"role":"text"}
+Add zone-utc utc 644 208 472 232 {"size":50}
+Add zone-cities tile 404 448 472 112 {"target":"clocks"}

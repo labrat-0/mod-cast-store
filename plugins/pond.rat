@@ -1,0 +1,5 @@
+RAT 2
+Module Scene
+Title Koi window
+Add pond koi 760 368 488 304 {"border":3,"fish":3,"pond":true}
+Add pond-time clock 904 304 344 64 {"seconds":true,"size":36}

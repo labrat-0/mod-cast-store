@@ -1,0 +1,6 @@
+RAT 2
+Module Scene
+Title Quiet hours
+Add quiet-1 date 284 208 712 112 {"size":30,"role":"muted","plate":false}
+Add quiet-2 clock 284 328 712 232 {"size":108,"plate":false}
+Add quiet-3 event 284 568 712 112 {"size":26,"role":"muted","plate":false}

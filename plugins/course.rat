@@ -1,0 +1,6 @@
+RAT 2
+Module Scene
+Title Study session
+Add course-1 tile 164 208 352 112 {"target":"academy"}
+Add course-2 focus 164 328 352 232 {"size":30,"minutes":45}
+Add course-3 checklist 524 208 592 352 {"size":24,"text":"[ ] Watch one lesson\n[ ] Write three key ideas\n[ ] Try an example\n[ ] Explain it aloud","role":"text"}

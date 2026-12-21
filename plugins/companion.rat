@@ -1,0 +1,6 @@
+RAT 2
+Module Scene
+Title Pet corner
+Add companion-1 pet 764 328 232 232 {"name":"Miso"}
+Add companion-2 weekday 1004 328 232 112 {"size":28}
+Add companion-3 quote 1004 448 232 112 {"size":20,"text":"Make a little progress."}

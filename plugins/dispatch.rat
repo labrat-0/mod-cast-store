@@ -1,0 +1,6 @@
+RAT 2
+Module Scene
+Title World briefing
+Add zulu utc 164 208 472 112 {"size":38}
+Add conditions weather 644 208 472 112 {"size":24,"role":"muted"}
+Add briefing headlines 164 328 952 232 {"size":26,"role":"text","border":1}

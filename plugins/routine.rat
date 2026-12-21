@@ -1,0 +1,6 @@
+RAT 2
+Module Scene
+Title Evening reset
+Add routine-1 plant 164 208 352 352 {"name":"Ivy"}
+Add routine-2 focus 524 208 592 112 {"minutes":10,"size":34}
+Add routine-3 checklist 524 328 592 232 {"size":24,"text":"[ ] Clear the table\n[ ] Set out tomorrow\u2019s bag\n[ ] Plug in devices","role":"text"}

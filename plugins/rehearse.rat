@@ -1,0 +1,8 @@
+RAT 2
+Module Scene
+Title Rehearsal room
+Add rehearse-1 text 164 208 472 112 {"size":26,"text":"ELAPSED","role":"muted"}
+Add rehearse-2 text 644 208 472 112 {"size":26,"text":"TIME LEFT","role":"muted"}
+Add rehearse-3 seconds 164 328 472 232 {"size":56}
+Add rehearse-4 focus 644 328 472 232 {"size":42,"minutes":10}
+Add rehearse-5 quote 164 568 952 112 {"size":26,"text":"One idea per slide. Pause before the next."}

@@ -1,0 +1,105 @@
+import json
+import unittest
+
+from catalog import ROOT, TARGETS, generate, validate
+
+
+class CatalogTests(unittest.TestCase):
+    def test_catalog_roundtrip(self):
+        data = generate()
+        self.assertEqual(data, (ROOT / "catalog.json").read_text())
+        for plugin in json.loads(data)["plugins"]:
+            self.assertEqual(plugin["source"].encode(), (ROOT / "plugins" / (plugin["id"] + ".rat")).read_bytes())
+
+    def test_reject_bad_edits(self):
+        for directive in [
+            "Clear", "Remove x", "Edit x {}", "Tend x", "Run hello", "Add x shell 0 60 100 100 {}",
+            'Add x image 0 60 100 100 {"uri":"https://example.org/a.png"}',
+            'Add x image 0 60 100 100 {"uri":"pkg:/images/../a.png"}',
+            'Add x clock 0 60 100 100 {"seconds":0}', 'Add x panel 0 60 100 100 {"border":true}',
+            'Add x panel 0 60 100 100 {"border":2,"border":4}', 'Add x koi 0 60 100 100 {"fish":5}',
+            'Add x text 0 60 100 100 {}', 'Add x focus 0 60 100 100 {"minutes":181}',
+            'Add x panel 1250 60 100 100 {}', 'Add x clock 0 0 100 100 {}',
+            'Bar {"dock":"left"}\nAdd x panel 20 90 200 200 {}',
+            'Add x pip 300 60 320 180 {}\nAdd y pip 640 60 320 180 {}',
+            'Add x panel 300 60 320 180 {}\nAdd x panel 640 60 320 180 {}',
+        ]:
+            with self.subTest(directive=directive), self.assertRaises(ValueError):
+                validate("RAT 2\nModule Scene\nTitle Test\n" + directive)
+
+    def test_tv_widgets(self):
+        for kind in ("month", "dayprogress", "yearprogress", "track", "utc", "headlines"):
+            src = f"RAT 2\nModule Scene\nTitle Dashboard\nAdd data {kind} 44 208 352 232 "
+            validate(src + '{"size":18,"role":"text"}')
+            for invalid in ['{"size":15}', '{"role":"blue"}', '{"text":"bad"}', '{"format":"24"}']:
+                with self.subTest(kind=kind, props=invalid), self.assertRaises(ValueError):
+                    validate(src + invalid)
+        validate('RAT 2\nModule Scene\nTitle Shortcut\nAdd go tile 44 88 88 80 {"target":"today"}')
+        for target in TARGETS:
+            validate('RAT 2\nModule Scene\nTitle Shortcut\nAdd go tile 44 88 232 112 ' + json.dumps({"target": target}))
+        for line in [
+            'Add go tile 44 88 232 112 {}',
+            'Add go tile 44 88 87 80 {"target":"watch"}',
+            'Add go tile 44 88 88 79 {"target":"watch"}',
+            'Add go tile 44 88 232 112 {"target":"shutdown"}',
+            'Add go tile 44 88 232 112 {"target":[]}',
+            'Add go tile 44 88 232 112 {"target":"tools","size":30}',
+            'Add now seconds 44 208 232 112 {"born":0}',
+            'Add day weekday 44 208 232 112 {"size":121}',
+            'Add next-event event 44 208 232 112 {"role":"purple"}',
+            'Add line quote 44 208 232 112 {}',
+            'Add line quote 44 208 232 112 ' + json.dumps({"text": "x" * 81}),
+        ]:
+            with self.subTest(line=line), self.assertRaises(ValueError):
+                validate("RAT 2\nModule Scene\nTitle Invalid\n" + line)
+
+    def test_categories_and_new_widgets(self):
+        # The store grew categories, score and market widgets with the TV's 0.172 scene types.
+        from catalog import CATEGORIES
+        plugins = json.loads(generate())["plugins"]
+        self.assertTrue(all(p["category"] in CATEGORIES for p in plugins))
+        validate('RAT 2\nModule Scene\nTitle Score\nAdd s score 44 208 232 112 {"text":"Home","value":3}')
+        validate('RAT 2\nModule Scene\nTitle Quotes\nAdd q markets 44 208 352 112 {"size":24}')
+        for line in ['Add s score 44 208 232 112 {"text":"Home","value":10000}',
+                     'Add s score 44 208 232 112 {"text":"Home","value":"3"}',
+                     'Add s score 44 208 232 112 {"text":"' + "x" * 25 + '"}']:
+            with self.subTest(line=line), self.assertRaises(ValueError):
+                validate("RAT 2\nModule Scene\nTitle Invalid\n" + line)
+
+    def test_grid_collection(self):
+        # Original ten use manually positioned coordinates. All later presets
+        # use complete grid cells and reserve the shortcut row for tiles.
+        originals = {"pond", "desk", "studio", "garden", "flight", "departure",
+                     "cook", "stretch", "night", "reading"}
+        plugins = json.loads(generate())["plugins"]
+        self.assertTrue(originals <= {p["id"] for p in plugins})
+        self.assertGreaterEqual(len(plugins) - len(originals), 22)
+        types = set()
+        for entry in plugins:
+            if entry["id"] in originals:
+                continue
+            occupied = set()
+            for line in entry["source"].splitlines()[3:]:
+                if not line.startswith("Add "):
+                    continue
+                _, ident, kind, *coords = line.partition("{")[0].split()
+                types.add(kind)
+                x, y, w, h = map(int, coords)
+                with self.subTest(plugin=entry["id"], widget=ident):
+                    self.assertEqual((x % 120, y % 120, w % 120, h % 120), (44, 88, 112, 112))
+                    self.assertGreaterEqual(y, 88 if kind == "tile" else 208)
+                    self.assertLessEqual(x + w, 1236)
+                    self.assertLessEqual(y + h, 680)
+                    cells = {(cx, cy) for cx in range(x, x + w, 120) for cy in range(y, y + h, 120)}
+                    self.assertFalse(cells & occupied)
+                    if kind != "panel":
+                        occupied.update(cells)
+        self.assertTrue({"tile", "event", "seconds", "weekday", "quote", "month",
+                         "dayprogress", "yearprogress", "track", "utc", "headlines"} <= types)
+
+    def test_valid_minimum(self):
+        self.assertEqual(validate('RAT 2\nModule Scene\nTitle Mini\nAdd x panel 0 48 40 24 {}'), "Mini")
+
+
+if __name__ == "__main__":
+    unittest.main()

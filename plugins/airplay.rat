@@ -1,0 +1,6 @@
+RAT 2
+Module Scene
+Title Radio companion
+Add song track 164 328 952 112 {"size":30,"role":"text","border":1}
+Add tune tile 164 448 232 112 {"target":"radio-tuner"}
+Add wallclock clock 884 448 232 112 {"size":36,"format":"24"}

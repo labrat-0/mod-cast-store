@@ -1,0 +1,5 @@
+RAT 2
+Module Scene
+Title Three small wins
+Add list-date date 284 208 712 112 {"size":30,"role":"muted","plate":false}
+Add list-tasks checklist 284 328 712 352 {"text":"[ ] Clear the desk\n[ ] Return a call\n[ ] Plan tomorrow","size":32,"border":2}

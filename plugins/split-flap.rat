@@ -1,0 +1,6 @@
+RAT 2
+Module Scene
+Title Departure board
+Add board-clock clock 44 208 712 352 {"size":108,"format":"24","border":3}
+Add board-sky weather 764 208 472 352 {"size":28,"role":"text","border":3}
+Add board-event event 44 568 1192 112 {"size":28,"border":2}

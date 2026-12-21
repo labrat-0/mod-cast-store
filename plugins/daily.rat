@@ -1,0 +1,8 @@
+RAT 2
+Module Scene
+Title Daily shortcuts
+Add daily-1 tile 44 88 232 112 {"target":"today"}
+Add daily-2 tile 284 88 232 112 {"target":"latest"}
+Add daily-3 tile 524 88 232 112 {"target":"weather"}
+Add daily-4 tile 764 88 232 112 {"target":"cams"}
+Add daily-5 tile 1004 88 232 112 {"target":"clocks"}

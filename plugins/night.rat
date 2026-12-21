@@ -1,0 +1,6 @@
+RAT 2
+Module Scene
+Title Nightstand
+Add night-date date 680 360 536 60 {"role":"muted","size":26}
+Add night-clock clock 680 428 536 164 {"format":"24","size":112,"role":"muted"}
+Add night-track nowplaying 680 600 536 80 {"role":"muted","size":20}

@@ -1,0 +1,6 @@
+RAT 2
+Module Scene
+Title Game night
+Add blue score 164 328 472 232 {"text":"Blue","size":52,"border":2}
+Add gold score 644 328 472 232 {"text":"Gold","size":52,"role":"text","border":2}
+Add turn focus 404 208 472 112 {"minutes":3,"size":36}

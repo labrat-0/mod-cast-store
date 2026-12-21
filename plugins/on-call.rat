@@ -1,0 +1,6 @@
+RAT 2
+Module Scene
+Title On call
+Add ops-status tile 164 208 352 232 {"target":"status"}
+Add ops-time utc 164 448 352 112 {"size":36}
+Add ops-feed headlines 524 208 592 352 {"size":22,"role":"text","border":1}

@@ -1,0 +1,6 @@
+RAT 2
+Module Scene
+Title Time in motion
+Add time clock 284 208 712 232 {"size":78,"format":"24","seconds":true}
+Add day dayprogress 284 448 352 112 {"size":26,"role":"text"}
+Add year yearprogress 644 448 352 112 {"size":26,"role":"ink"}

@@ -1,0 +1,5 @@
+RAT 2
+Module Scene
+Title Big stopwatch
+Add stopwatch-1 seconds 164 208 952 352 {"size":112,"border":2}
+Add stopwatch-2 clock 404 568 472 112 {"size":32,"role":"muted"}

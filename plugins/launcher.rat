@@ -1,0 +1,11 @@
+RAT 2
+Module Scene
+Title Home launcher
+Add launcher-1 tile 164 88 232 112 {"target":"watch"}
+Add launcher-2 tile 404 88 232 112 {"target":"listen"}
+Add launcher-3 tile 644 88 232 112 {"target":"academy"}
+Add launcher-4 tile 884 88 232 112 {"target":"space"}
+Add launcher-5 tile 164 208 232 112 {"target":"latest"}
+Add launcher-6 tile 404 208 232 112 {"target":"tools"}
+Add launcher-7 tile 644 208 232 112 {"target":"clocks"}
+Add launcher-8 tile 884 208 232 112 {"target":"settings"}

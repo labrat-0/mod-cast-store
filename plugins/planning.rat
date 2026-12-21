@@ -1,0 +1,6 @@
+RAT 2
+Module Scene
+Title Weekly planning
+Add planning-1 weekday 164 208 352 112 {"size":36}
+Add planning-2 event 164 328 352 232 {"size":22}
+Add planning-3 checklist 524 208 592 352 {"size":24,"text":"[ ] Set a weekly goal\n[ ] Block time to work\n[ ] Schedule a review","role":"text"}

@@ -1,0 +1,7 @@
+RAT 2
+Module Scene
+Title Studio
+Bar {"dock":"left"}
+Add preview pip 712 80 512 288 {"border":3}
+Add playing nowplaying 712 378 512 88 {"size":22}
+Add sky weather 712 480 512 76 {"size":24}

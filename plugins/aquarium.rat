@@ -1,0 +1,5 @@
+RAT 2
+Module Scene
+Title Living aquarium
+Add aquarium-1 koi 44 208 1192 352 {"fish":3,"pond":true,"plate":false}
+Add aquarium-2 clock 884 568 352 112 {"format":"12","size":34,"plate":false}

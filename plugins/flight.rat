@@ -1,0 +1,6 @@
+RAT 2
+Module Scene
+Title Flight watch
+Add launch launch 752 88 472 160 {"size":24,"border":2}
+Add utc-local clock 752 260 472 88 {"seconds":true,"size":44}
+Add conditions weather 752 360 472 80 {"size":24}
