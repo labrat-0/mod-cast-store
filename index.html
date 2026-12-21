@@ -74,6 +74,20 @@ header { padding: 46px 0 26px; display: grid; gap: 18px; justify-items: center; 
 .tvbar.top { left: 0; right: 0; top: 0; height: 6.67%; border-bottom: 1px solid #1f262c; }
 .tvbar.side { top: 0; bottom: 0; width: 17.5%; flex-direction: column; justify-content: center; border: solid #1f262c; border-width: 0 1px; }
 .tvbar em { font-style: normal; color: var(--ink); }
+.tvbar .part { color: var(--soft); font-family: var(--mono); font-weight: 400; letter-spacing: .06em; white-space: nowrap; }
+.tvbar .feed { flex: 1; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
+.tvbar.side .feed { flex: none; max-width: 88%; font-size: 1.6cqw; }
+.tvbar.side .lamps { letter-spacing: 0; font-size: 1.6cqw; }
+.tvbar .lamps { color: #7dff9a; letter-spacing: .3em; }
+.room { position: absolute; display: grid; place-items: center; border: 1px dashed #2a333b; border-radius: .9cqw; color: #3a4650; font: 700 2cqw var(--bold); letter-spacing: .3em; background: rgba(14,19,23,.35); }
+.w.analog .dial { position: absolute; aspect-ratio: 1; height: 86%; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.w.analog .dial b { position: absolute; width: 3%; height: 3%; border-radius: 50%; background: #5a6570; transform: translate(-50%, -50%); }
+.w.analog .dial b.big { width: 6%; height: 6%; border-radius: 1px; background: var(--c); }
+.w.analog .hand { position: absolute; left: 50%; bottom: 50%; transform-origin: 50% 100%; background: var(--c); border-radius: 2px; }
+.w.lcd .ghost { position: absolute; inset: 0; display: grid; place-items: center; color: #151b1f; }
+.w.lcd span { font-family: var(--bold); letter-spacing: .12em; }
+.w .moon { position: absolute; right: 3%; top: 10%; height: min(56%, 9cqw); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, #e8eef2 38%, transparent 42%) 0 0 / 14% 14%; -webkit-mask: linear-gradient(90deg, transparent 22%, #000 22%); mask: linear-gradient(90deg, transparent 22%, #000 22%); }
 .w { position: absolute; display: grid; place-items: center; text-align: center; overflow: hidden; padding: 1.2cqw; border-radius: .9cqw;
   background: rgba(14,19,23,.82); border: 1px solid #222a31; color: var(--soft); font-family: var(--bold); line-height: 1.12; white-space: pre-line; }
 .w.ink { color: var(--c); text-shadow: 0 0 1.4cqw color-mix(in srgb, var(--c) 45%, transparent); }
@@ -178,14 +192,14 @@ Add pond koi 764 328 472 352 {"border":3,"fish":3,"pond":true}</pre>
 <script>
 'use strict';
 const HUES = { productivity: '#7dff9a', home: '#ffc46b', pets: '#ff9ad5', media: '#b48cff', world: '#6fd3ff', time: '#e8f27a',
-  'full-screen': '#9fb4ff', dev: '#5effe0', system: '#c9d2d9', news: '#ff7b6b', games: '#ff6fe0', sport: '#ffa24d', finance: '#59ff7a', icons: '#ff4fa3' };
+  'full-screen': '#9fb4ff', dev: '#5effe0', system: '#c9d2d9', news: '#ff7b6b', games: '#ff6fe0', sport: '#ffa24d', finance: '#59ff7a', icons: '#ff4fa3', bar: '#8fe3ff' };
 const RAIL = ['today', 'watch', 'radio', 'academy', 'space', 'tools', 'store', 'settings'];
 const TARGETS = { status: 'STATUS', markets: 'MARKETS', today: 'DAILY', watch: 'WATCH', listen: 'LISTEN', academy: 'LEARN', space: 'SPACE', tools: 'TOOLS',
   settings: 'SETUP', latest: 'LATEST', cams: 'LIVE CAMS', weather: 'WEATHER', clocks: 'WORLD CLOCKS', 'radio-tuner': 'RADIO TUNER', 'music-player': 'MUSIC PLAYER' };
-const SAMPLE = { clock: '21:08', date: 'MON 21 DEC', weather: '14°  CLOUDY', nowplaying: 'NOW PLAYING', launch: 'T-02:14:00', focus: '25:00', seconds: '00:42',
+const SAMPLE = { analog: '', lcd: '21:08', sunmoon: '', clock: '21:08', date: 'MON 21 DEC', weather: '14°  CLOUDY', nowplaying: 'NOW PLAYING', launch: 'T-02:14:00', focus: '25:00', seconds: '00:42',
   event: 'NEXT · STANDUP 09:30', weekday: 'MONDAY', month: 'DEC 2026\n· · · · · · ·\n· · · · · · ·', dayprogress: 'TODAY 63%', yearprogress: '2026 97%',
   track: '♪ NOW ON AIR', utc: '05:08 UTC', headlines: 'LIVE FEED', markets: 'NASDAQ / $21,480\n+172.40  +0.81%', pip: '▶ VIDEO', koi: '><(((°>   <°)))><', pet: 'RAT', plant: '✿', image: 'PICTURE', panel: '' };
-const CAPTION = { weather: 'WEATHER', markets: 'MARKETS', utc: 'UTC', headlines: 'LIVE', track: 'ON AIR', launch: 'LAUNCH', event: 'NEXT EVENT',
+const CAPTION = { sunmoon: 'SUN & MOON', weather: 'WEATHER', markets: 'MARKETS', utc: 'UTC', headlines: 'LIVE', track: 'ON AIR', launch: 'LAUNCH', event: 'NEXT EVENT',
   dayprogress: 'TODAY', yearprogress: 'THIS YEAR', focus: 'FOCUS', seconds: 'ELAPSED', nowplaying: 'NOW PLAYING' };
 const SHARE = { dayprogress: .63, yearprogress: .97, focus: .4 };
 const $ = id => document.getElementById(id);
@@ -193,18 +207,18 @@ const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls)
 let plugins = [], cat = 'all', query = '';
 
 function parse(source) {
-  const widgets = []; let dock = 'top';
+  const widgets = []; let dock = 'top', bar = null;
   for (const line of source.split('\n').slice(3)) {
     const brace = line.indexOf('{');
     const head = (brace < 0 ? line : line.slice(0, brace)).trim().split(/\s+/);
     let props = {};
     try { if (brace >= 0) props = JSON.parse(line.slice(brace)); } catch (_) { props = {}; }
-    if (head[0] === 'Bar') { if (props.dock) dock = props.dock; continue; }
+    if (head[0] === 'Bar') { bar = props; if (props.dock) dock = props.dock; continue; }
     if (head[0] !== 'Add' || head.length !== 7) continue;
     const [, id, type, x, y, w, h] = head;
     widgets.push({ id, type, x: +x, y: +y, w: +w, h: +h, props });
   }
-  return { widgets, dock };
+  return { widgets, dock, bar };
 }
 
 function screen(p, scene) {
@@ -213,8 +227,25 @@ function screen(p, scene) {
   s.setAttribute('aria-label', `Preview of ${p.title} on the TV screen`);
   const bar = el('div', 'tvbar ' + (scene.dock === 'top' ? 'top' : 'side'));
   if (scene.dock === 'left') bar.style.left = 0; else if (scene.dock === 'right') bar.style.right = 0;
-  const b = el('span'); b.append('MOD'); const em = el('em', null, '//'); b.append(em, 'CAST'); bar.append(b, el('span', null, '21:08'));
+  // The bar's six parts, in order, without the ones this layout turns off.
+  const on = Object.assign({ brand: true, weather: true, feed: true, lamps: true, launch: true, clock: true }, scene.bar || {});
+  const PART = { brand: null, weather: '☀ 14°', feed: 'LIVE · NASDAQ +0.8%', lamps: '● ● ● ●', launch: 'T-2H', clock: '21:08' };
+  for (const name of ['brand', 'weather', 'feed', 'lamps', 'launch', 'clock']) {
+    if (on[name] === false) continue;
+    if (name === 'brand') { const b = el('span'); b.append('MOD', el('em', null, '//'), 'CAST'); bar.append(b); continue; }
+    const part = el('span', 'part ' + name, PART[name]);
+    bar.append(part);
+  }
   s.append(bar);
+  if (!scene.widgets.length) {
+    // A bar mod: show the room the menus keep beside the bar.
+    const room = el('div', 'room');
+    if (scene.dock === 'left') Object.assign(room.style, { left: '17.5%', top: '8.75%', width: '82.5%', height: '82.5%' });
+    else if (scene.dock === 'right') Object.assign(room.style, { left: '0', top: '8.75%', width: '82.5%', height: '82.5%' });
+    else Object.assign(room.style, { left: '0', top: '6.67%', width: '100%', height: '93.33%' });
+    room.append(el('span', null, 'MENUS'));
+    s.append(room);
+  }
   for (const w of scene.widgets) {
     const props = w.props || {};
     const n = el('div', 'w ' + w.type);
@@ -232,7 +263,33 @@ function screen(p, scene) {
     if (w.type === 'score') text = (props.text || 'SCORE') + '\n' + (props.value ?? 0);
     if (w.type === 'pet' || w.type === 'plant') text = (props.name || SAMPLE[w.type]);
     if (w.type === 'clock' && props.format === '12') text = '9:08 PM';
+    if (w.type === 'lcd') text = (props.format === '12' ? '\u00a09:08' : '21:08') + (props.seconds ? ':42' : '');
+    if (w.type === 'analog') text = '';
+    if (w.type === 'sunmoon') text = 'SUNRISE 06:55  SUNSET 16:47\nDaylight left 4h 47m\nMOON Waxing gibbous 78%';
+    if (w.type === 'lcd') {
+      // The TV fills the box with the digits; so does the preview.
+      const chars = props.seconds ? 8 : 5;
+      n.style.fontSize = Math.min((w.w / 12.8) * .8 / (chars * .62), (w.h / 7.2) * .62) + 'cqw';
+      n.append(el('span', 'ghost', (props.seconds ? '88:88:88' : '88:88')));
+    }
     n.append(el('span', null, text));
+    if (w.type === 'analog') {
+      const dial = el('span', 'dial'); n.append(dial);
+      for (let k = 0; k < 60; k++) {
+        const a = k / 60 * 2 * Math.PI, tick = el('b', k % 5 ? null : 'big');
+        tick.style.left = (50 + 46 * Math.sin(a)) + '%'; tick.style.top = (50 - 46 * Math.cos(a)) + '%';
+        dial.append(tick);
+      }
+      const side = Math.min(w.w, w.h) / 12.8 * .86;
+      for (const [turn, len, thick, colour] of [[(10 + 8 / 60) / 12, .26, .55, null], [8 / 60, .38, .4, null], [42 / 60, .42, .2, '#ff6b6b']]) {
+        if (colour && !props.seconds) continue;
+        const hand = el('span', 'hand');
+        Object.assign(hand.style, { height: (side * len) + 'cqw', width: (thick) + 'cqw', marginLeft: (-thick / 2) + 'cqw', transform: `rotate(${turn * 360}deg)` });
+        if (colour) hand.style.background = colour;
+        n.append(hand);
+      }
+    }
+    if (w.type === 'sunmoon') n.append(el('span', 'moon'));
     if (CAPTION[w.type] && w.h >= 100) n.append(el('span', 'k', CAPTION[w.type]));
     if (SHARE[w.type] && w.h >= 64 && w.w >= 120) {
       const bar = el('span', 'dotbar'), count = Math.min(60, Math.floor((w.w - 24) / 10));

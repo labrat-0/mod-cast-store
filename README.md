@@ -6,7 +6,7 @@ A local library of TV layouts. Each plugin is one plain UTF-8 `.rat` file. An ag
 
 ## New TV layouts
 
-The catalog includes 42 layouts across 13 categories. The first six entries below reinterpret ideas from OmaLauncher for a TV remote and the MOD//CAST agent. See the [reference notes](REFERENCES.md) for credits, licenses and behavior differences. All ten fit below the shortcut row and add at most three widgets.
+The catalog holds 61 plugins in 15 categories: screen layouts, bar mods that move or trim the top bar, and icon packs for the rail. Everything on the TV is a mod: install it, arrange it with the remote, undo it. The first six entries below reinterpret ideas from OmaLauncher for a TV remote and the MOD//CAST agent. See the [reference notes](REFERENCES.md) for credits, licenses and behavior differences. All ten fit below the shortcut row and add at most three widgets.
 
 | Plugin | Category | What it adds |
 | --- | --- | --- |

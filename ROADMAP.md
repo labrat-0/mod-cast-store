@@ -2,7 +2,7 @@
 
 ## Available locally
 
-Forty-two additive RAT 2 Scene plugins in thirteen categories, a model-readable framework guide, an inline JSON feed and offline validation. The TV renderer owns playback and supported widget types.
+61 RAT 2 plugins in 15 categories (Scene layouts, bar mods and Icons packs), a model-readable framework guide, an inline JSON feed and offline validation. The TV renderer owns playback and supported widget types.
 
 ## Next release
 

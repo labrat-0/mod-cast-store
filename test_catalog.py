@@ -77,6 +77,21 @@ class CatalogTests(unittest.TestCase):
             with self.subTest(source=source), self.assertRaises(ValueError):
                 validate(source)
 
+    def test_bar_mods_and_drawn_widgets(self):
+        # 0.173: a layout may be only a Bar line (a bar mod); analog, lcd and
+        # sunmoon keep the TV's minimum sizes.
+        self.assertEqual(validate('RAT 2\nModule Scene\nTitle Left\nBar {"dock":"left"}'), "Left")
+        for bad in ['RAT 2\nModule Scene\nTitle Empty\nBar {}',
+                    'RAT 2\nModule Scene\nTitle Small\nAdd a analog 764 208 80 80 {}',
+                    'RAT 2\nModule Scene\nTitle Small\nAdd a lcd 764 208 152 48 {}',
+                    'RAT 2\nModule Scene\nTitle Small\nAdd a sunmoon 764 208 200 112 {}',
+                    'RAT 2\nModule Scene\nTitle Bad\nAdd a lcd 764 208 232 112 {"format":"36"}']:
+            with self.subTest(source=bad), self.assertRaises(ValueError):
+                validate(bad)
+        bars = [p for p in json.loads(generate())["plugins"] if p["category"] == "bar"]
+        self.assertGreaterEqual(len(bars), 4)
+        self.assertTrue(all("\nAdd " not in p["source"] for p in bars))
+
     def test_grid_collection(self):
         # Every preset uses complete grid cells and reserves the shortcut row for
         # tiles (the original ten moved onto the grid in 1.1.0), so the TV can

@@ -408,6 +408,86 @@
       "version": "1.0.0",
       "category": "icons",
       "source": "RAT 2\nModule Icons\nTitle Spectrum\nStyle spectrum\n"
+    },
+    {
+      "id": "analog-desk",
+      "title": "Analog desk",
+      "summary": "A large analog clock with a sweeping seconds hand above today's date",
+      "version": "1.0.0",
+      "category": "time",
+      "source": "RAT 2\nModule Scene\nTitle Analog desk\nAdd desk-dial analog 764 208 352 352 {\"seconds\":true,\"border\":2}\nAdd desk-date date 764 568 352 112 {\"size\":24,\"role\":\"muted\"}\n"
+    },
+    {
+      "id": "lcd-clock",
+      "title": "LCD desk clock",
+      "summary": "A seven-segment LCD clock with ghost segments, the weather and the date",
+      "version": "1.0.0",
+      "category": "time",
+      "source": "RAT 2\nModule Scene\nTitle LCD desk clock\nAdd lcd-time lcd 404 208 472 232 {\"seconds\":true,\"border\":2}\nAdd lcd-sky weather 404 448 232 112 {\"size\":22}\nAdd lcd-date date 644 448 232 112 {\"size\":20,\"role\":\"muted\"}\n"
+    },
+    {
+      "id": "sun-and-moon",
+      "title": "Sun and moon",
+      "summary": "Sunrise, sunset, daylight left and a dot-matrix moon, beside a clock and the sky",
+      "version": "1.0.0",
+      "category": "world",
+      "source": "RAT 2\nModule Scene\nTitle Sun and moon\nAdd sky-almanac sunmoon 764 208 472 232 {\"size\":22,\"border\":1}\nAdd sky-dial analog 764 448 232 232 {\"border\":1}\nAdd sky-now weather 1004 448 232 232 {\"size\":22}\n"
+    },
+    {
+      "id": "night-lcd",
+      "title": "Night LCD",
+      "summary": "A dim 12-hour LCD clock and tonight's moon for the bedside",
+      "version": "1.0.0",
+      "category": "time",
+      "source": "RAT 2\nModule Scene\nTitle Night LCD\nAdd night-lcd lcd 284 328 712 232 {\"format\":\"12\",\"role\":\"muted\"}\nAdd night-moon sunmoon 284 568 712 112 {\"size\":18,\"role\":\"muted\"}\n"
+    },
+    {
+      "id": "bar-left",
+      "title": "Left bar",
+      "summary": "Move the top bar to a column on the left; the menus and widgets make room",
+      "version": "1.0.0",
+      "category": "bar",
+      "source": "RAT 2\nModule Scene\nTitle Left bar\nBar {\"dock\":\"left\"}\n"
+    },
+    {
+      "id": "bar-right",
+      "title": "Right bar",
+      "summary": "Move the top bar to a column on the right; the menus and widgets make room",
+      "version": "1.0.0",
+      "category": "bar",
+      "source": "RAT 2\nModule Scene\nTitle Right bar\nBar {\"dock\":\"right\"}\n"
+    },
+    {
+      "id": "bar-top",
+      "title": "Top bar",
+      "summary": "Put the bar back on top with every part showing",
+      "version": "1.0.0",
+      "category": "bar",
+      "source": "RAT 2\nModule Scene\nTitle Top bar\nBar {\"dock\":\"top\",\"brand\":true,\"weather\":true,\"feed\":true,\"lamps\":true,\"launch\":true,\"clock\":true}\n"
+    },
+    {
+      "id": "bar-minimal",
+      "title": "Minimal bar",
+      "summary": "Only the logo, weather and clock; no feed, lights or launch",
+      "version": "1.0.0",
+      "category": "bar",
+      "source": "RAT 2\nModule Scene\nTitle Minimal bar\nBar {\"feed\":false,\"lamps\":false,\"launch\":false,\"brand\":true,\"weather\":true,\"clock\":true}\n"
+    },
+    {
+      "id": "bar-wide-feed",
+      "title": "Wide news bar",
+      "summary": "Hide the logo, lights and launch so the live feed gets the room",
+      "version": "1.0.0",
+      "category": "bar",
+      "source": "RAT 2\nModule Scene\nTitle Wide news bar\nBar {\"brand\":false,\"lamps\":false,\"launch\":false,\"feed\":true,\"weather\":true,\"clock\":true}\n"
+    },
+    {
+      "id": "bar-clock-only",
+      "title": "Clock only bar",
+      "summary": "A bare bar with just the clock",
+      "version": "1.0.0",
+      "category": "bar",
+      "source": "RAT 2\nModule Scene\nTitle Clock only bar\nBar {\"brand\":false,\"weather\":false,\"feed\":false,\"lamps\":false,\"launch\":false,\"clock\":true}\n"
     }
   ]
 }

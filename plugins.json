@@ -49,5 +49,15 @@
   "icons-halftone": {"summary": "Print-style halftone dots that grow toward the centre", "version": "1.0.0", "category": "icons"},
   "icons-scan": {"summary": "CRT scanline icons with a soft neon glow", "version": "1.0.0", "category": "icons"},
   "icons-chrome": {"summary": "Brushed chrome icons with a bright edge", "version": "1.0.0", "category": "icons"},
-  "icons-spectrum": {"summary": "Rainbow dot icons that sweep across the spectrum", "version": "1.0.0", "category": "icons"}
+  "icons-spectrum": {"summary": "Rainbow dot icons that sweep across the spectrum", "version": "1.0.0", "category": "icons"},
+  "analog-desk": {"summary": "A large analog clock with a sweeping seconds hand above today's date", "version": "1.0.0", "category": "time"},
+  "lcd-clock": {"summary": "A seven-segment LCD clock with ghost segments, the weather and the date", "version": "1.0.0", "category": "time"},
+  "sun-and-moon": {"summary": "Sunrise, sunset, daylight left and a dot-matrix moon, beside a clock and the sky", "version": "1.0.0", "category": "world"},
+  "night-lcd": {"summary": "A dim 12-hour LCD clock and tonight's moon for the bedside", "version": "1.0.0", "category": "time"},
+  "bar-left": {"summary": "Move the top bar to a column on the left; the menus and widgets make room", "version": "1.0.0", "category": "bar"},
+  "bar-right": {"summary": "Move the top bar to a column on the right; the menus and widgets make room", "version": "1.0.0", "category": "bar"},
+  "bar-top": {"summary": "Put the bar back on top with every part showing", "version": "1.0.0", "category": "bar"},
+  "bar-minimal": {"summary": "Only the logo, weather and clock; no feed, lights or launch", "version": "1.0.0", "category": "bar"},
+  "bar-wide-feed": {"summary": "Hide the logo, lights and launch so the live feed gets the room", "version": "1.0.0", "category": "bar"},
+  "bar-clock-only": {"summary": "A bare bar with just the clock", "version": "1.0.0", "category": "bar"}
 }

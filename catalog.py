@@ -8,16 +8,16 @@ ROOT = Path(__file__).resolve().parent
 SLUG = re.compile(r"[a-z0-9][a-z0-9-]{0,23}")
 TEXT = {"clock", "date", "weather", "launch", "nowplaying", "text", "checklist", "focus",
         "event", "weekday", "seconds", "quote", "month", "dayprogress", "yearprogress",
-        "track", "utc", "headlines", "markets", "score"}
+        "track", "utc", "headlines", "markets", "score", "analog", "lcd", "sunmoon"}
 TARGETS = {"status", "markets", "today", "watch", "listen", "academy", "space", "tools", "settings",
            "latest", "cams", "weather", "clocks", "radio-tuner", "music-player"}
 EXTRA = {
-    "clock": {"format", "seconds"}, "focus": {"minutes"},
+    "clock": {"format", "seconds"}, "analog": {"seconds"}, "lcd": {"format", "seconds"}, "focus": {"minutes"},
     "tile": {"target"}, "quote": {"text"}, "text": {"text"}, "checklist": {"text"}, "score": {"text", "value"}, "pet": {"name"}, "plant": {"name"},
     "koi": {"fish", "pond"}, "image": {"uri"}, "panel": set(), "pip": set()
 }
-MINIMUM = {"tile": (88, 80), "pip": (160, 90), "pet": (40, 64), "plant": (40, 64), "koi": (96, 64)}
-CATEGORIES = {"dev", "finance", "full-screen", "games", "home", "icons", "media", "news", "pets",
+MINIMUM = {"analog": (96, 96), "lcd": (160, 56), "sunmoon": (232, 112), "tile": (88, 80), "pip": (160, 90), "pet": (40, 64), "plant": (40, 64), "koi": (96, 64)}
+CATEGORIES = {"bar", "dev", "finance", "full-screen", "games", "home", "icons", "media", "news", "pets",
               "productivity", "sport", "system", "time", "world"}
 # Rail icon styles packaged in the MOD//CAST TV app (0.173). An icon pack names one.
 ICON_STYLES = {"dots", "clear", "lines", "pixel", "ink", "halftone", "scan", "chrome", "spectrum"}
@@ -108,7 +108,8 @@ def validate(source):
         mw, mh = MINIMUM.get(kind, (40, 24))
         require(w >= mw and h >= mh and x+w <= 1280 and y+h <= 720, f"Invalid bounds for {ident}")
         widgets.append(dict(id=ident, type=kind, x=x, y=y, w=w, h=h, props=props))
-    require(1 <= len(widgets) <= 12, "Include 1 to 12 widgets")
+    # A bar mod (0.173) is a layout with only its Bar line.
+    require((widgets or bar) and len(widgets) <= 12, "Include 1 to 12 widgets, or a Bar line")
     for w in widgets:
         require({"left": w["x"] >= 224, "right": w["x"] + w["w"] <= 1056, "top": w["y"] >= 48}[dock],
                 f"{w['id']} overlaps the bar")

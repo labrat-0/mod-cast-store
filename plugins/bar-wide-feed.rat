@@ -1,0 +1,4 @@
+RAT 2
+Module Scene
+Title Wide news bar
+Bar {"brand":false,"lamps":false,"launch":false,"feed":true,"weather":true,"clock":true}

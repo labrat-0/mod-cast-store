@@ -1,0 +1,5 @@
+RAT 2
+Module Scene
+Title Analog desk
+Add desk-dial analog 764 208 352 352 {"seconds":true,"border":2}
+Add desk-date date 764 568 352 112 {"size":24,"role":"muted"}

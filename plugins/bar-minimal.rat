@@ -1,0 +1,4 @@
+RAT 2
+Module Scene
+Title Minimal bar
+Bar {"feed":false,"lamps":false,"launch":false,"brand":true,"weather":true,"clock":true}

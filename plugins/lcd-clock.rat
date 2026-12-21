@@ -1,0 +1,6 @@
+RAT 2
+Module Scene
+Title LCD desk clock
+Add lcd-time lcd 404 208 472 232 {"seconds":true,"border":2}
+Add lcd-sky weather 404 448 232 112 {"size":22}
+Add lcd-date date 644 448 232 112 {"size":20,"role":"muted"}

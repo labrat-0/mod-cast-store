@@ -1,0 +1,5 @@
+RAT 2
+Module Scene
+Title Night LCD
+Add night-lcd lcd 284 328 712 232 {"format":"12","role":"muted"}
+Add night-moon sunmoon 284 568 712 112 {"size":18,"role":"muted"}

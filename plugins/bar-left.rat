@@ -1,0 +1,4 @@
+RAT 2
+Module Scene
+Title Left bar
+Bar {"dock":"left"}

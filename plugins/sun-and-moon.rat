@@ -1,0 +1,6 @@
+RAT 2
+Module Scene
+Title Sun and moon
+Add sky-almanac sunmoon 764 208 472 232 {"size":22,"border":1}
+Add sky-dial analog 764 448 232 232 {"border":1}
+Add sky-now weather 1004 448 232 232 {"size":22}
