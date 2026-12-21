@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-745 -525 1490 1490" fill="#edeae1">
+<title>RatLabs</title>
+<rect x="-745" y="-525" width="1490" height="1490" fill="#0a0a0a"/><defs>
+<g id="side">
+<path d="M0 -363L-77 -315V-251L0 -294ZM-21 -416L-109 -365V-194L-195 -118V-223L-265 -269L-324 -227L-252 -165V-114L-339 -41H-413L-454 -81H-539L-515 -56H-465L-430 0H-313L-69 -219V-337L-21 -364Z" transform="translate(0 -32)"/>
+<path d="M-173 61L-123 106L-196 174L-195 263L-248 216L-249 162ZM-108 258L-21 327V494L-108 424Z"/>
+<g fill="none" stroke="#edeae1" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-14 -295L-14 -169M-78 -344L-78 -415L-142 -453M-147 -298L-147 -373L-209 -421M-251 -210L-238 -294L-312 -343M-289 -189L-378 -244M-328 -34L-270 -87M-470 -195H-380M-265 0L-535 15M-355 71L-463 87L-572 140M-427 122L-320 220L-222 319L-228 369L-282 412L-280 530M-360 197L-451 251L-464 435L-440 545M-438 285L-351 384L-339 628M-49 270L-49 175M-23 264V483L-58 521V602L-35 623M-145 204L-149 475L-203 534L-208 741M-149 477L-112 535L-136 834"/>
+</g>
+<path d="M-405 71L-351 61L-283 139V199ZM-470 259L-439 239L-395 288L-409 345L-464 293Z"/>
+<circle cx="-339" cy="628" r="17"/><circle cx="-208" cy="741" r="17"/><circle cx="-136" cy="834" r="17"/><circle cx="-375" cy="-195" r="16"/>
+</g>
+</defs>
+<use href="#side"/><use href="#side" transform="scale(-1 1)"/>
+<path fill-rule="evenodd" d="M0 -183L145 0L0 172L-145 0ZM0 -91L-74 0L0 82L74 0Z"/>
+<path fill="none" stroke="#edeae1" stroke-width="27" d="M0 -245L206 0L0 226L-206 0ZM0 226V629M0 714V902"/>
+<circle cy="669" r="42" fill="none" stroke="#edeae1" stroke-width="23"/><circle cy="902" r="17"/>
+</svg>

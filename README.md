@@ -1,5 +1,7 @@
 # MOD//CAST Store
 
+**Browse the store: [ratlabs.tech/mod-cast-store](https://ratlabs.tech/mod-cast-store/)** · Feed for apps and agents: [catalog.json](https://ratlabs.tech/mod-cast-store/catalog.json)
+
 A local library of TV layouts. Each plugin is one plain UTF-8 `.rat` file. An agent reads [LANGUAGE.md](LANGUAGE.md), checks the current TV screen with `scene_get`, then uses `market_list` and `market_install` to add a layout. The TV checks the full edit against the active profile. Ask for Undo to restore the previous layout, or save a named workspace to keep the result.
 
 ## New TV layouts
@@ -94,7 +96,7 @@ The generated [catalog.json](catalog.json) includes all source inline. Each entr
 python3 catalog.py --output ../rat-cast/assets/market/catalog.json
 ```
 
-To serve online, publish the reviewed JSON as a static HTTPS resource and configure that URL in the phone build. This repository has no public endpoint configured. No API keys, executables or user profiles belong in the feed.
+To serve online, publish the reviewed JSON as a static HTTPS resource and configure that URL in the phone build. The public feed is https://ratlabs.tech/mod-cast-store/catalog.json, served by GitHub Pages from `main`. No API keys, executables or user profiles belong in the feed.
 
 See [ROADMAP.md](ROADMAP.md) for next steps.
 

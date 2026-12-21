@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self';"/>
+<title>MOD//CAST Store · TV layouts and widgets</title>
+<meta name="description" content="The MOD//CAST Store: TV layouts and widgets written in .rat. Browse by category, preview each screen, and ask your MOD//CAST agent to install one."/>
+<link rel="canonical" href="https://ratlabs.tech/mod-cast-store/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="MOD//CAST Store"/>
+<meta property="og:description" content="TV layouts and widgets for MOD//CAST. Ask your agent to install any of them."/>
+<meta name="theme-color" content="#040506"/>
+<link rel="icon" type="image/svg+xml" href="assets/rat.svg"/>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png"/>
+<style>
+@font-face { font-family: 'RT Mono'; src: url('assets/fonts/rt-mono.woff') format('woff'); font-display: swap; }
+@font-face { font-family: 'RT Bold'; src: url('assets/fonts/rt-bold.woff') format('woff'); font-weight: 700; font-display: swap; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { color-scheme: dark; --ink: #7dff9a; --text: #f2f5f7; --soft: #c9d2d9; --dim: #6c7a86; --line: #232b32; --plate: #0a0d10;
+  --mono: 'RT Mono', ui-monospace, Menlo, monospace; --bold: 'RT Bold', ui-monospace, Menlo, monospace; }
+html { background: #040506; }
+body { min-height: 100vh; color: var(--text); font: 13px/1.55 var(--mono); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+#dots { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 22px; }
+
+/* header */
+header { padding: 46px 0 26px; display: grid; gap: 18px; justify-items: center; text-align: center; }
+.brand { display: flex; align-items: center; gap: 18px; }
+.brand img { width: 54px; height: 54px; border-radius: 12px; box-shadow: 0 0 0 1px #2a3138, 0 0 26px -6px var(--ink); }
+.title { position: relative; font: 700 clamp(30px, 6vw, 62px)/1 var(--bold); letter-spacing: .09em; }
+.title span { position: relative; color: #ecfff1;
+  -webkit-mask: radial-gradient(circle, #000 1.2px, transparent 1.5px) 0 0 / 3px 3px; mask: radial-gradient(circle, #000 1.2px, transparent 1.5px) 0 0 / 3px 3px; }
+.title::before { content: attr(data-t); position: absolute; inset: 0; color: transparent; text-shadow: 0 0 18px rgba(125,255,154,.65), 0 0 46px rgba(80,255,140,.35); }
+.title b { color: var(--ink); font-weight: 700; }
+.sub { max-width: 640px; color: var(--soft); font-size: 14px; letter-spacing: .02em; }
+.lamps { display: flex; gap: 22px; flex-wrap: wrap; justify-content: center; font-size: 11px; letter-spacing: .2em; color: var(--dim); text-transform: uppercase; }
+.lamps i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; background: var(--c); box-shadow: 0 0 8px var(--c); }
+.lamps b { color: var(--text); font-weight: 400; }
+
+/* how to */
+.how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 8px 0 28px; }
+.step { background: linear-gradient(160deg, #0f1418, #07090b); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; box-shadow: inset 0 1px 0 rgba(255,255,255,.04); }
+.step h3 { font: 700 11px/1 var(--bold); letter-spacing: .22em; color: var(--ink); margin-bottom: 9px; }
+.step p { color: var(--soft); font-size: 12.5px; }
+.step code { color: var(--text); background: #000; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; }
+
+/* toolbar */
+.bar { position: sticky; top: 0; z-index: 5; padding: 12px 0; margin: 0 -22px; padding-inline: 22px; background: linear-gradient(#040506f2 70%, #04050600); backdrop-filter: blur(6px); }
+.tools { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+#q { flex: 1 1 220px; min-width: 0; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--line); background: #07090b; outline: none; letter-spacing: .04em; }
+#q:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(125,255,154,.12); }
+#q::placeholder { color: var(--dim); }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.chip { padding: 6px 11px; border-radius: 16px; border: 1px solid var(--line); background: #07090b; cursor: pointer; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); display: inline-flex; align-items: center; gap: 7px; }
+.chip i { width: 6px; height: 6px; border-radius: 50%; background: var(--c); box-shadow: 0 0 6px var(--c); opacity: .55; }
+.chip small { color: var(--dim); font-size: 10px; }
+.chip:hover { border-color: #3a4650; color: var(--text); }
+.chip[aria-pressed=true] { border-color: var(--c); color: var(--text); box-shadow: 0 0 14px -5px var(--c); }
+.chip[aria-pressed=true] i { opacity: 1; }
+.chip:focus-visible, .btn:focus-visible, #q:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* grid of plugins */
+#grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; padding: 8px 0 40px; }
+.card { --c: var(--ink); display: flex; flex-direction: column; background: linear-gradient(170deg, #10151a, #07090b 70%); border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 18px 40px -22px #000; transition: border-color .2s, box-shadow .2s, transform .2s; }
+.card:hover { border-color: color-mix(in srgb, var(--c) 55%, var(--line)); box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 0 26px -10px var(--c); transform: translateY(-2px); }
+.screen { position: relative; aspect-ratio: 16 / 9; background: #050607; border-bottom: 1px solid var(--line); overflow: hidden; container-type: inline-size; }
+.screen::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle, rgba(201,210,217,.09) .6px, transparent .9px) 0 0 / 4px 4px; }
+.screen::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, rgba(255,255,255,.05), rgba(255,255,255,0) 40%); }
+.tvbar { position: absolute; background: #0c1014; border-color: #1f262c; display: flex; align-items: center; gap: 4%; padding: 0 2%; color: var(--dim); font: 700 2.1cqw/1 var(--bold); letter-spacing: .14em; }
+.tvbar.top { left: 0; right: 0; top: 0; height: 6.67%; border-bottom: 1px solid #1f262c; }
+.tvbar.side { top: 0; bottom: 0; width: 17.5%; flex-direction: column; justify-content: center; border: solid #1f262c; border-width: 0 1px; }
+.tvbar em { font-style: normal; color: var(--ink); }
+.w { position: absolute; display: grid; place-items: center; text-align: center; overflow: hidden; padding: 1.2cqw; border-radius: .9cqw;
+  background: rgba(14,19,23,.82); border: 1px solid #222a31; color: var(--soft); font-family: var(--bold); line-height: 1.12; white-space: pre-line; }
+.w.ink { color: var(--c); text-shadow: 0 0 1.4cqw color-mix(in srgb, var(--c) 45%, transparent); }
+.w.muted { color: var(--dim); }
+.w.bare { background: none; border-color: transparent; }
+.w.framed { border-color: color-mix(in srgb, var(--c) 40%, #222a31); }
+.w.pip { background: linear-gradient(135deg, #142028, #0a0f13); color: var(--text); }
+.w.panel { background: rgba(20,26,31,.55); }
+.w.tile { border-color: color-mix(in srgb, var(--c) 30%, #222a31); letter-spacing: .12em; }
+.w .k { position: absolute; left: .8cqw; top: .6cqw; font: 1.6cqw/1 var(--mono); letter-spacing: .1em; color: var(--dim); text-transform: uppercase; }
+.body { padding: 14px 16px 16px; display: grid; gap: 8px; flex: 1; align-content: start; }
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.card h2 { font: 700 15px/1.25 var(--bold); letter-spacing: .04em; }
+.ver { color: var(--dim); font-size: 10.5px; letter-spacing: .1em; white-space: nowrap; }
+.cat { font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--c); display: flex; align-items: center; gap: 7px; }
+.cat i { width: 6px; height: 6px; border-radius: 50%; background: var(--c); box-shadow: 0 0 7px var(--c); }
+.sum { color: var(--soft); font-size: 12.5px; }
+.types { display: flex; gap: 5px; flex-wrap: wrap; }
+.types span { font-size: 10px; letter-spacing: .08em; color: var(--dim); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; }
+.ask { font-size: 11.5px; color: var(--dim); border-top: 1px dashed var(--line); padding-top: 9px; margin-top: 2px; }
+.ask q { color: var(--text); quotes: '“' '”'; }
+.acts { display: flex; gap: 8px; margin-top: 2px; }
+.btn { flex: 1; padding: 8px 10px; border-radius: 7px; border: 1px solid var(--line); background: #07090b; cursor: pointer; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); }
+.btn:hover { color: var(--text); border-color: var(--c); box-shadow: 0 0 12px -5px var(--c); }
+.btn.done { color: var(--c); border-color: var(--c); }
+pre { display: none; margin-top: 4px; padding: 10px 12px; background: #000; border: 1px solid var(--line); border-radius: 7px; font: 11px/1.5 var(--mono); color: var(--soft); overflow-x: auto; white-space: pre; }
+.card.open pre { display: block; }
+#empty { display: none; text-align: center; color: var(--dim); padding: 40px 0 70px; letter-spacing: .1em; }
+
+/* build your own + footer */
+.build { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; margin: 6px 0 34px; }
+.build .step pre { display: block; margin-top: 10px; }
+.links { display: grid; gap: 8px; align-content: start; }
+.links a { display: flex; justify-content: space-between; text-decoration: none; padding: 12px 16px; border: 1px solid var(--line); border-radius: 9px; background: #07090b; letter-spacing: .08em; color: var(--soft); }
+.links a:hover { border-color: var(--ink); color: var(--text); }
+.links a span { color: var(--dim); }
+footer { border-top: 1px solid var(--line); padding: 20px 0 34px; color: var(--dim); font-size: 11px; letter-spacing: .12em; display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+footer a { color: var(--soft); text-decoration: none; }
+@media (max-width: 820px) { .how, .build { grid-template-columns: 1fr; } header { padding-top: 30px; } .brand img { width: 40px; height: 40px; } }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+</style>
+</head>
+<body>
+<canvas id="dots" aria-hidden="true"></canvas>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <img src="assets/rat.svg" alt="RatLabs rat" width="54" height="54"/>
+      <h1 class="title" data-t="MOD//CAST STORE"><span>MOD<b>//</b>CAST STORE</span></h1>
+    </div>
+    <p class="sub">TV layouts and widgets for MOD//CAST, each one a small <code>.rat</code> file. Preview the screen, then ask your agent to put it on your TV.</p>
+    <div class="lamps" id="lamps"></div>
+  </header>
+
+  <section class="how" aria-label="How to install">
+    <div class="step"><h3>01 · PAIR</h3><p>Open MOD//CAST on your Roku and pair the RAT-CAST phone app with Setup &gt; Phone setup.</p></div>
+    <div class="step"><h3>02 · ASK</h3><p>Tap the voice button and say <code>install Koi window</code>, or open Widgets on the phone and pick one.</p></div>
+    <div class="step"><h3>03 · KEEP</h3><p>Say <code>undo</code> to take it back, or <code>save this as my desk</code> to keep it as a named workspace.</p></div>
+  </section>
+
+  <div class="bar">
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search layouts, widgets or categories" aria-label="Search the store" autocomplete="off"/>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Categories"></div>
+  </div>
+
+  <main id="grid" aria-live="polite"></main>
+  <p id="empty">No layouts match that search.</p>
+
+  <section class="build" aria-label="Build your own">
+    <div class="step">
+      <h3>BUILD YOUR OWN</h3>
+      <p>A plugin is plain text on the TV's 1280 × 720 screen. Your agent reads the framework guide and writes these lines for you. The TV checks every line before drawing anything.</p>
+      <pre>RAT 2
+Module Scene
+Title Koi window
+Add pond koi 164 448 952 232 {"fish":3}
+Add time clock 884 88 352 112 {"size":48}</pre>
+    </div>
+    <div class="links">
+      <a href="LANGUAGE.md">Framework guide <span>LANGUAGE.md</span></a>
+      <a href="catalog.json">Catalog feed <span>catalog.json</span></a>
+      <a href="https://github.com/labrat-0/mod-cast-store#contribute-a-plugin">Add a plugin <span>README</span></a>
+      <a href="REFERENCES.md">Credits <span>REFERENCES.md</span></a>
+    </div>
+  </section>
+
+  <footer>
+    <span>A RatLabs project · <a href="https://ratlabs.tech">ratlabs.tech</a></span>
+    <span><a href="https://github.com/labrat-0/mod-cast-store">Source on GitHub</a></span>
+  </footer>
+</div>
+
+<script>
+'use strict';
+const HUES = { productivity: '#7dff9a', home: '#ffc46b', pets: '#ff9ad5', media: '#b48cff', world: '#6fd3ff', time: '#e8f27a',
+  'full-screen': '#9fb4ff', dev: '#5effe0', system: '#c9d2d9', news: '#ff7b6b', games: '#ff6fe0', sport: '#ffa24d', finance: '#59ff7a' };
+const TARGETS = { status: 'STATUS', markets: 'MARKETS', today: 'DAILY', watch: 'WATCH', listen: 'LISTEN', academy: 'LEARN', space: 'SPACE', tools: 'TOOLS',
+  settings: 'SETUP', latest: 'LATEST', cams: 'LIVE CAMS', weather: 'WEATHER', clocks: 'WORLD CLOCKS', 'radio-tuner': 'RADIO TUNER', 'music-player': 'MUSIC PLAYER' };
+const SAMPLE = { clock: '21:08', date: 'MON 21 DEC', weather: '14° CLOUDY', nowplaying: 'NOW PLAYING', launch: 'T-02:14:00', focus: '25:00', seconds: '00:42',
+  event: 'NEXT · STANDUP 09:30', weekday: 'MONDAY', month: 'DEC 2026\n· · · · · · ·\n· · · · · · ·', dayprogress: 'TODAY 63%', yearprogress: '2026 97%',
+  track: '♪ NOW ON AIR', utc: '05:08 UTC', headlines: 'LIVE FEED', markets: 'NDX +0.8%', pip: '▶ VIDEO', koi: '><(((°>   <°)))><', pet: 'RAT', plant: '✿', image: 'PICTURE', panel: '' };
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+let plugins = [], cat = 'all', query = '';
+
+function parse(source) {
+  const widgets = []; let dock = 'top';
+  for (const line of source.split('\n').slice(3)) {
+    const brace = line.indexOf('{');
+    const head = (brace < 0 ? line : line.slice(0, brace)).trim().split(/\s+/);
+    let props = {};
+    try { if (brace >= 0) props = JSON.parse(line.slice(brace)); } catch (_) { props = {}; }
+    if (head[0] === 'Bar') { if (props.dock) dock = props.dock; continue; }
+    if (head[0] !== 'Add' || head.length !== 7) continue;
+    const [, id, type, x, y, w, h] = head;
+    widgets.push({ id, type, x: +x, y: +y, w: +w, h: +h, props });
+  }
+  return { widgets, dock };
+}
+
+function screen(p, scene) {
+  const s = el('div', 'screen');
+  s.setAttribute('role', 'img');
+  s.setAttribute('aria-label', `Preview of ${p.title} on the TV screen`);
+  const bar = el('div', 'tvbar ' + (scene.dock === 'top' ? 'top' : 'side'));
+  if (scene.dock === 'left') bar.style.left = 0; else if (scene.dock === 'right') bar.style.right = 0;
+  const b = el('span'); b.append('MOD'); const em = el('em', null, '//'); b.append(em, 'CAST'); bar.append(b, el('span', null, '21:08'));
+  s.append(bar);
+  for (const w of scene.widgets) {
+    const props = w.props || {};
+    const n = el('div', 'w ' + w.type);
+    n.style.left = (w.x / 12.8) + '%'; n.style.top = (w.y / 7.2) + '%';
+    n.style.width = (w.w / 12.8) + '%'; n.style.height = (w.h / 7.2) + '%';
+    const size = Math.max(16, Math.min(120, props.size || (w.type === 'clock' ? 48 : 22)));
+    n.style.fontSize = (size / 12.8 * .82) + 'cqw';
+    const role = props.role || 'ink';
+    if (role !== 'text') n.classList.add(role);
+    if (props.plate === false) n.classList.add('bare');
+    if (props.border) n.classList.add('framed');
+    let text = SAMPLE[w.type] ?? w.type.toUpperCase();
+    if (w.type === 'tile') text = TARGETS[props.target] || 'SHORTCUT';
+    if (w.type === 'text' || w.type === 'quote' || w.type === 'checklist') text = props.text || '';
+    if (w.type === 'score') text = (props.text || 'SCORE') + '\n' + (props.value ?? 0);
+    if (w.type === 'pet' || w.type === 'plant') text = (props.name || SAMPLE[w.type]);
+    if (w.type === 'clock' && props.format === '12') text = '9:08 PM';
+    n.append(el('span', null, text));
+    if (w.h >= 150 && w.w >= 200 && w.type !== 'panel') n.append(el('span', 'k', w.type));
+    s.append(n);
+  }
+  return s;
+}
+
+function card(p) {
+  const scene = parse(p.source);
+  const c = el('article', 'card');
+  c.style.setProperty('--c', HUES[p.category] || '#7dff9a');
+  c.dataset.search = [p.title, p.summary, p.category, p.id, ...scene.widgets.map(w => w.type)].join(' ').toLowerCase();
+  c.dataset.cat = p.category || '';
+  const body = el('div', 'body');
+  const head = el('div', 'head');
+  head.append(el('h2', null, p.title), el('span', 'ver', 'v' + p.version));
+  const ct = el('div', 'cat'); ct.append(el('i'), document.createTextNode(p.category || 'layout'));
+  const types = el('div', 'types');
+  for (const t of [...new Set(scene.widgets.map(w => w.type))]) types.append(el('span', null, t));
+  const ask = el('p', 'ask'); ask.append('Say ', el('q', null, 'install ' + p.title));
+  const pre = el('pre', null, p.source);
+  const acts = el('div', 'acts');
+  const copy = el('button', 'btn', 'Copy .rat'); copy.type = 'button';
+  copy.onclick = async () => {
+    try { await navigator.clipboard.writeText(p.source); copy.textContent = 'Copied'; copy.classList.add('done'); }
+    catch (_) { c.classList.add('open'); copy.textContent = 'Select below'; }
+    setTimeout(() => { copy.textContent = 'Copy .rat'; copy.classList.remove('done'); }, 1600);
+  };
+  const view = el('button', 'btn', 'View source'); view.type = 'button'; view.setAttribute('aria-expanded', 'false');
+  view.onclick = () => { const open = c.classList.toggle('open'); view.textContent = open ? 'Hide source' : 'View source'; view.setAttribute('aria-expanded', String(open)); };
+  acts.append(copy, view);
+  body.append(head, ct, el('p', 'sum', p.summary), types, ask, acts, pre);
+  c.append(screen(p, scene), body);
+  return c;
+}
+
+function chip(id, label, count) {
+  const b = el('button', 'chip'); b.type = 'button';
+  b.style.setProperty('--c', HUES[id] || '#7dff9a');
+  b.append(el('i'), document.createTextNode(label), el('small', null, String(count)));
+  b.setAttribute('aria-pressed', String(id === cat));
+  b.onclick = () => { cat = id; for (const n of $('chips').children) n.setAttribute('aria-pressed', String(n === b)); filter(); };
+  return b;
+}
+
+function filter() {
+  let shown = 0;
+  for (const c of $('grid').children) {
+    const ok = (cat === 'all' || c.dataset.cat === cat) && (!query || query.split(/\s+/).every(w => c.dataset.search.includes(w)));
+    c.hidden = !ok; if (ok) shown++;
+  }
+  $('empty').style.display = shown ? 'none' : 'block';
+}
+
+async function load() {
+  try {
+    const res = await fetch('catalog.json', { cache: 'no-cache' });
+    const data = await res.json();
+    if (data.spec !== 1 || !Array.isArray(data.plugins)) throw new Error('bad catalog');
+    plugins = data.plugins;
+  } catch (_) {
+    $('empty').textContent = 'The catalog could not be loaded. Try again in a moment.';
+    $('empty').style.display = 'block';
+    return;
+  }
+  const counts = {};
+  for (const p of plugins) counts[p.category] = (counts[p.category] || 0) + 1;
+  const cats = Object.keys(counts).sort();
+  const widgetTypes = new Set(plugins.flatMap(p => parse(p.source).widgets.map(w => w.type)));
+  const lamps = $('lamps');
+  for (const [label, value, c] of [['Plugins', plugins.length, '#7dff9a'], ['Categories', cats.length, '#6fd3ff'], ['Widget types', widgetTypes.size, '#ffc46b'], ['Spec', 'RAT 2', '#ff6b6b']]) {
+    const s = el('span'); const i = el('i'); i.style.setProperty('--c', c); s.append(i, label + ' ', el('b', null, String(value))); lamps.append(s);
+  }
+  const chips = $('chips');
+  chips.append(chip('all', 'All', plugins.length));
+  for (const k of cats) chips.append(chip(k, k, counts[k]));
+  const grid = $('grid');
+  for (const p of plugins) grid.append(card(p));
+  filter();
+}
+$('q').addEventListener('input', e => { query = e.target.value.trim().toLowerCase(); filter(); });
+load();
+
+// Fine dot field with a slow wave, drawn once per frame at low cost; still when motion is reduced.
+(() => {
+  const cv = $('dots'), cx = cv.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W = 0, H = 0, dpr = 1;
+  const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  const draw = t => {
+    cx.clearRect(0, 0, W, H);
+    const step = 14;
+    for (let y = 0; y < H + step; y += step) {
+      for (let x = 0; x < W + step; x += step) {
+        const wave = Math.sin(x * .011 + t * .00045) * Math.cos(y * .013 - t * .0003);
+        const a = .05 + .09 * Math.max(0, wave);
+        cx.fillStyle = wave > .55 ? `rgba(125,255,154,${a})` : `rgba(201,210,217,${a})`;
+        cx.fillRect(x, y + wave * 3, 1.2, 1.2);
+      }
+    }
+    if (!still && !document.hidden) requestAnimationFrame(draw);
+  };
+  size(); addEventListener('resize', () => { size(); if (still) draw(0); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !still) requestAnimationFrame(draw); });
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
