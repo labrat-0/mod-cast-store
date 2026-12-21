@@ -1,7 +1,7 @@
 RAT 2
 Module Scene
 Title Cook along
-Add cook-video pip 464 88 768 432 {"border":3}
-Add cook-list checklist 56 88 376 432 {"text":"[ ] Prep ingredients\n[ ] Follow recipe\n[ ] Taste and serve","size":22,"role":"text","border":1}
-Add cook-track nowplaying 464 540 768 92 {"size":24}
-Add cook-time clock 56 540 376 92 {"size":40,"seconds":true}
+Add cook-list checklist 44 208 352 352 {"text":"[ ] Prep ingredients\n[ ] Follow recipe\n[ ] Taste and serve","size":22,"role":"text","border":1}
+Add cook-video pip 404 208 832 352 {"border":3}
+Add cook-time clock 44 568 352 112 {"size":40,"seconds":true}
+Add cook-track nowplaying 404 568 832 112 {"size":24}

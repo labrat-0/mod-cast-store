@@ -1,7 +1,7 @@
 RAT 2
 Module Scene
 Title Focus desk
-Add desk panel 784 96 456 504 {"border":2}
-Add timer focus 800 120 424 80 {"minutes":25,"size":38,"plate":false}
-Add tasks checklist 824 220 384 284 {"text":"[ ] Choose one goal\n[ ] Work for 25 minutes\n[ ] Take a break","size":24,"plate":false,"role":"text"}
-Add today date 800 516 424 60 {"size":22,"plate":false}
+Add desk panel 764 208 472 472 {"border":2}
+Add timer focus 764 208 472 112 {"minutes":25,"size":38,"plate":false}
+Add tasks checklist 764 328 472 232 {"text":"[ ] Choose one goal\n[ ] Work for 25 minutes\n[ ] Take a break","size":24,"plate":false,"role":"text"}
+Add today date 764 568 472 112 {"size":22,"plate":false}

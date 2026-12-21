@@ -5,81 +5,81 @@
       "id": "pond",
       "title": "Koi window",
       "summary": "Three koi and a clock",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "pets",
-      "source": "RAT 2\nModule Scene\nTitle Koi window\nAdd pond koi 760 368 488 304 {\"border\":3,\"fish\":3,\"pond\":true}\nAdd pond-time clock 904 304 344 64 {\"seconds\":true,\"size\":36}\n"
+      "source": "RAT 2\nModule Scene\nTitle Koi window\nAdd pond-time clock 764 208 472 112 {\"seconds\":true,\"size\":36}\nAdd pond koi 764 328 472 352 {\"border\":3,\"fish\":3,\"pond\":true}\n"
     },
     {
       "id": "desk",
       "title": "Focus desk",
       "summary": "Focus timer, checklist and date",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "productivity",
-      "source": "RAT 2\nModule Scene\nTitle Focus desk\nAdd desk panel 784 96 456 504 {\"border\":2}\nAdd timer focus 800 120 424 80 {\"minutes\":25,\"size\":38,\"plate\":false}\nAdd tasks checklist 824 220 384 284 {\"text\":\"[ ] Choose one goal\\n[ ] Work for 25 minutes\\n[ ] Take a break\",\"size\":24,\"plate\":false,\"role\":\"text\"}\nAdd today date 800 516 424 60 {\"size\":22,\"plate\":false}\n"
+      "source": "RAT 2\nModule Scene\nTitle Focus desk\nAdd desk panel 764 208 472 472 {\"border\":2}\nAdd timer focus 764 208 472 112 {\"minutes\":25,\"size\":38,\"plate\":false}\nAdd tasks checklist 764 328 472 232 {\"text\":\"[ ] Choose one goal\\n[ ] Work for 25 minutes\\n[ ] Take a break\",\"size\":24,\"plate\":false,\"role\":\"text\"}\nAdd today date 764 568 472 112 {\"size\":22,\"plate\":false}\n"
     },
     {
       "id": "studio",
       "title": "Studio",
       "summary": "Left bar, video PiP, now playing and weather",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "media",
-      "source": "RAT 2\nModule Scene\nTitle Studio\nBar {\"dock\":\"left\"}\nAdd preview pip 712 80 512 288 {\"border\":3}\nAdd playing nowplaying 712 378 512 88 {\"size\":22}\nAdd sky weather 712 480 512 76 {\"size\":24}\n"
+      "source": "RAT 2\nModule Scene\nTitle Studio\nBar {\"dock\":\"left\"}\nAdd preview pip 644 208 592 352 {\"border\":3}\nAdd playing nowplaying 644 568 352 112 {\"size\":22}\nAdd sky weather 1004 568 232 112 {\"size\":22}\n"
     },
     {
       "id": "garden",
       "title": "Garden pals",
       "summary": "Pet rat and plant in a shared panel",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "pets",
-      "source": "RAT 2\nModule Scene\nTitle Garden pals\nAdd pals panel 744 384 496 296 {\"border\":2}\nAdd sprout plant 760 400 224 264 {\"name\":\"Fern\",\"plate\":false}\nAdd buddy pet 992 400 232 264 {\"name\":\"Pip\",\"plate\":false}\n"
+      "source": "RAT 2\nModule Scene\nTitle Garden pals\nAdd pals panel 764 328 472 352 {\"border\":2}\nAdd sprout plant 764 328 232 352 {\"name\":\"Fern\",\"plate\":false}\nAdd buddy pet 1004 328 232 352 {\"name\":\"Pip\",\"plate\":false}\n"
     },
     {
       "id": "flight",
       "title": "Flight watch",
       "summary": "Launch countdown, local time and weather",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "world",
-      "source": "RAT 2\nModule Scene\nTitle Flight watch\nAdd launch launch 752 88 472 160 {\"size\":24,\"border\":2}\nAdd utc-local clock 752 260 472 88 {\"seconds\":true,\"size\":44}\nAdd conditions weather 752 360 472 80 {\"size\":24}\n"
+      "source": "RAT 2\nModule Scene\nTitle Flight watch\nAdd launch launch 764 208 472 112 {\"size\":24,\"border\":2}\nAdd utc-local clock 764 328 472 112 {\"seconds\":true,\"size\":44}\nAdd conditions weather 764 448 472 112 {\"size\":24}\n"
     },
     {
       "id": "departure",
       "title": "Out the door",
       "summary": "Right bar, weather and a checklist before leaving",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "home",
-      "source": "RAT 2\nModule Scene\nTitle Out the door\nBar {\"dock\":\"right\"}\nAdd go-card panel 48 80 472 532 {\"border\":2}\nAdd go-time clock 64 108 440 78 {\"size\":54,\"format\":\"12\",\"plate\":false}\nAdd go-sky weather 64 194 440 82 {\"size\":22,\"plate\":false}\nAdd go-list checklist 96 300 392 264 {\"text\":\"[ ] Keys and wallet\\n[ ] Phone and charger\\n[ ] Water bottle\\n[ ] Lock up\",\"size\":24,\"role\":\"text\",\"plate\":false}\n"
+      "source": "RAT 2\nModule Scene\nTitle Out the door\nBar {\"dock\":\"right\"}\nAdd go-card panel 44 208 472 472 {\"border\":2}\nAdd go-time clock 44 208 472 112 {\"size\":54,\"format\":\"12\",\"plate\":false}\nAdd go-sky weather 44 328 472 112 {\"size\":22,\"plate\":false}\nAdd go-list checklist 44 448 472 232 {\"text\":\"[ ] Keys and wallet\\n[ ] Phone and charger\\n[ ] Water bottle\\n[ ] Lock up\",\"size\":24,\"role\":\"text\",\"plate\":false}\n"
     },
     {
       "id": "cook",
       "title": "Cook along",
       "summary": "Large video PiP with recipe steps and a clock",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "home",
-      "source": "RAT 2\nModule Scene\nTitle Cook along\nAdd cook-video pip 464 88 768 432 {\"border\":3}\nAdd cook-list checklist 56 88 376 432 {\"text\":\"[ ] Prep ingredients\\n[ ] Follow recipe\\n[ ] Taste and serve\",\"size\":22,\"role\":\"text\",\"border\":1}\nAdd cook-track nowplaying 464 540 768 92 {\"size\":24}\nAdd cook-time clock 56 540 376 92 {\"size\":40,\"seconds\":true}\n"
+      "source": "RAT 2\nModule Scene\nTitle Cook along\nAdd cook-list checklist 44 208 352 352 {\"text\":\"[ ] Prep ingredients\\n[ ] Follow recipe\\n[ ] Taste and serve\",\"size\":22,\"role\":\"text\",\"border\":1}\nAdd cook-video pip 404 208 832 352 {\"border\":3}\nAdd cook-time clock 44 568 352 112 {\"size\":40,\"seconds\":true}\nAdd cook-track nowplaying 404 568 832 112 {\"size\":24}\n"
     },
     {
       "id": "stretch",
       "title": "Stretch break",
       "summary": "Five minute break timer with a stretch reminder",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "productivity",
-      "source": "RAT 2\nModule Scene\nTitle Stretch break\nAdd stretch-frame panel 328 432 624 224 {\"border\":2}\nAdd stretch-caption text 360 454 560 48 {\"text\":\"Stand up and stretch\",\"size\":30,\"role\":\"text\",\"plate\":false}\nAdd stretch-timer focus 360 516 560 104 {\"minutes\":5,\"size\":56,\"plate\":false}\n"
+      "source": "RAT 2\nModule Scene\nTitle Stretch break\nAdd stretch-frame panel 404 448 472 232 {\"border\":2}\nAdd stretch-caption text 404 448 472 112 {\"text\":\"Stand up and stretch\",\"size\":30,\"role\":\"text\",\"plate\":false}\nAdd stretch-timer focus 404 568 472 112 {\"minutes\":5,\"size\":56,\"plate\":false}\n"
     },
     {
       "id": "night",
       "title": "Nightstand",
       "summary": "Large muted clock, date and current track",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "time",
-      "source": "RAT 2\nModule Scene\nTitle Nightstand\nAdd night-date date 680 360 536 60 {\"role\":\"muted\",\"size\":26}\nAdd night-clock clock 680 428 536 164 {\"format\":\"24\",\"size\":112,\"role\":\"muted\"}\nAdd night-track nowplaying 680 600 536 80 {\"role\":\"muted\",\"size\":20}\n"
+      "source": "RAT 2\nModule Scene\nTitle Nightstand\nAdd night-date date 764 208 472 112 {\"role\":\"muted\",\"size\":26}\nAdd night-clock clock 764 328 472 232 {\"format\":\"24\",\"size\":112,\"role\":\"muted\"}\nAdd night-track nowplaying 764 568 472 112 {\"role\":\"muted\",\"size\":20}\n"
     },
     {
       "id": "reading",
       "title": "Reading buddy",
       "summary": "Scout the rat keeps company for a 20 minute reading session",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "pets",
-      "source": "RAT 2\nModule Scene\nTitle Reading buddy\nAdd read-frame panel 680 352 552 304 {\"border\":1}\nAdd read-pet pet 696 368 200 272 {\"name\":\"Scout\",\"plate\":false}\nAdd read-goal text 912 394 304 112 {\"text\":\"Read one chapter\",\"size\":24,\"role\":\"text\",\"plate\":false}\nAdd read-timer focus 912 510 304 96 {\"minutes\":20,\"size\":32,\"plate\":false}\n"
+      "source": "RAT 2\nModule Scene\nTitle Reading buddy\nAdd read-frame panel 644 328 592 352 {\"border\":1}\nAdd read-pet pet 644 328 232 352 {\"name\":\"Scout\",\"plate\":false}\nAdd read-goal text 884 328 352 112 {\"text\":\"Read one chapter\",\"size\":24,\"role\":\"text\",\"plate\":false}\nAdd read-timer focus 884 448 352 232 {\"minutes\":20,\"size\":32,\"plate\":false}\n"
     },
     {
       "id": "agenda",

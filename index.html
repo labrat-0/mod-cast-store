@@ -85,6 +85,10 @@ header { padding: 46px 0 26px; display: grid; gap: 18px; justify-items: center; 
 .w.tile { border-color: color-mix(in srgb, var(--c) 30%, #222a31); letter-spacing: .12em; }
 .icons { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); place-items: center; padding: 6% 8%; gap: 4%; }
 .icons img { width: 62%; aspect-ratio: 1; object-fit: contain; image-rendering: auto; filter: drop-shadow(0 0 6px rgba(0,0,0,.6)); }
+.w .dotbar { position: absolute; left: 7%; right: 7%; bottom: 9%; height: 1.1cqw; display: flex; justify-content: space-between; align-items: center; }
+.w .dotbar b { width: .75cqw; height: .75cqw; border-radius: 50%; background: #2a333b; }
+.w .dotbar b.on { background: var(--c); box-shadow: 0 0 .6cqw var(--c); }
+.w .sky { position: absolute; right: 2.4%; top: 6%; font-size: 3.2cqw; color: #ffc46b; }
 .w .k { position: absolute; left: .8cqw; top: .6cqw; font: 1.6cqw/1 var(--mono); letter-spacing: .1em; color: var(--dim); text-transform: uppercase; }
 .body { padding: 14px 16px 16px; display: grid; gap: 8px; flex: 1; align-content: start; }
 .head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
@@ -154,8 +158,8 @@ footer a { color: var(--soft); text-decoration: none; }
       <pre>RAT 2
 Module Scene
 Title Koi window
-Add pond koi 164 448 952 232 {"fish":3}
-Add time clock 884 88 352 112 {"size":48}</pre>
+Add pond-time clock 764 208 472 112 {"seconds":true,"size":36}
+Add pond koi 764 328 472 352 {"border":3,"fish":3,"pond":true}</pre>
     </div>
     <div class="links">
       <a href="LANGUAGE.md">Framework guide <span>LANGUAGE.md</span></a>
@@ -178,9 +182,12 @@ const HUES = { productivity: '#7dff9a', home: '#ffc46b', pets: '#ff9ad5', media:
 const RAIL = ['today', 'watch', 'radio', 'academy', 'space', 'tools', 'store', 'settings'];
 const TARGETS = { status: 'STATUS', markets: 'MARKETS', today: 'DAILY', watch: 'WATCH', listen: 'LISTEN', academy: 'LEARN', space: 'SPACE', tools: 'TOOLS',
   settings: 'SETUP', latest: 'LATEST', cams: 'LIVE CAMS', weather: 'WEATHER', clocks: 'WORLD CLOCKS', 'radio-tuner': 'RADIO TUNER', 'music-player': 'MUSIC PLAYER' };
-const SAMPLE = { clock: '21:08', date: 'MON 21 DEC', weather: '14° CLOUDY', nowplaying: 'NOW PLAYING', launch: 'T-02:14:00', focus: '25:00', seconds: '00:42',
+const SAMPLE = { clock: '21:08', date: 'MON 21 DEC', weather: '14°  CLOUDY', nowplaying: 'NOW PLAYING', launch: 'T-02:14:00', focus: '25:00', seconds: '00:42',
   event: 'NEXT · STANDUP 09:30', weekday: 'MONDAY', month: 'DEC 2026\n· · · · · · ·\n· · · · · · ·', dayprogress: 'TODAY 63%', yearprogress: '2026 97%',
-  track: '♪ NOW ON AIR', utc: '05:08 UTC', headlines: 'LIVE FEED', markets: 'NDX +0.8%', pip: '▶ VIDEO', koi: '><(((°>   <°)))><', pet: 'RAT', plant: '✿', image: 'PICTURE', panel: '' };
+  track: '♪ NOW ON AIR', utc: '05:08 UTC', headlines: 'LIVE FEED', markets: 'NASDAQ / $21,480\n+172.40  +0.81%', pip: '▶ VIDEO', koi: '><(((°>   <°)))><', pet: 'RAT', plant: '✿', image: 'PICTURE', panel: '' };
+const CAPTION = { weather: 'WEATHER', markets: 'MARKETS', utc: 'UTC', headlines: 'LIVE', track: 'ON AIR', launch: 'LAUNCH', event: 'NEXT EVENT',
+  dayprogress: 'TODAY', yearprogress: 'THIS YEAR', focus: 'FOCUS', seconds: 'ELAPSED', nowplaying: 'NOW PLAYING' };
+const SHARE = { dayprogress: .63, yearprogress: .97, focus: .4 };
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 let plugins = [], cat = 'all', query = '';
@@ -226,7 +233,13 @@ function screen(p, scene) {
     if (w.type === 'pet' || w.type === 'plant') text = (props.name || SAMPLE[w.type]);
     if (w.type === 'clock' && props.format === '12') text = '9:08 PM';
     n.append(el('span', null, text));
-    if (w.h >= 150 && w.w >= 200 && w.type !== 'panel') n.append(el('span', 'k', w.type));
+    if (CAPTION[w.type] && w.h >= 100) n.append(el('span', 'k', CAPTION[w.type]));
+    if (SHARE[w.type] && w.h >= 64 && w.w >= 120) {
+      const bar = el('span', 'dotbar'), count = Math.min(60, Math.floor((w.w - 24) / 10));
+      for (let i = 0; i < count; i++) bar.append(el('b', i < Math.round(SHARE[w.type] * count) ? 'on' : null));
+      n.append(bar);
+    }
+    if (w.type === 'weather' && w.h >= 80 && w.w >= 160) n.append(el('span', 'sky', '☁'));
     s.append(n);
   }
   return s;

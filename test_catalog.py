@@ -78,8 +78,9 @@ class CatalogTests(unittest.TestCase):
                 validate(source)
 
     def test_grid_collection(self):
-        # Original ten use manually positioned coordinates. All later presets
-        # use complete grid cells and reserve the shortcut row for tiles.
+        # Every preset uses complete grid cells and reserves the shortcut row for
+        # tiles (the original ten moved onto the grid in 1.1.0), so the TV can
+        # move any layout by whole cells to free space in any workspace.
         originals = {"pond", "desk", "studio", "garden", "flight", "departure",
                      "cook", "stretch", "night", "reading"}
         plugins = json.loads(generate())["plugins"]
@@ -87,8 +88,6 @@ class CatalogTests(unittest.TestCase):
         self.assertGreaterEqual(len(plugins) - len(originals), 22)
         types = set()
         for entry in plugins:
-            if entry["id"] in originals:
-                continue
             occupied = set()
             for line in entry["source"].splitlines()[3:]:
                 if not line.startswith("Add "):

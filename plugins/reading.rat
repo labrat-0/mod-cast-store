@@ -1,7 +1,7 @@
 RAT 2
 Module Scene
 Title Reading buddy
-Add read-frame panel 680 352 552 304 {"border":1}
-Add read-pet pet 696 368 200 272 {"name":"Scout","plate":false}
-Add read-goal text 912 394 304 112 {"text":"Read one chapter","size":24,"role":"text","plate":false}
-Add read-timer focus 912 510 304 96 {"minutes":20,"size":32,"plate":false}
+Add read-frame panel 644 328 592 352 {"border":1}
+Add read-pet pet 644 328 232 352 {"name":"Scout","plate":false}
+Add read-goal text 884 328 352 112 {"text":"Read one chapter","size":24,"role":"text","plate":false}
+Add read-timer focus 884 448 352 232 {"minutes":20,"size":32,"plate":false}

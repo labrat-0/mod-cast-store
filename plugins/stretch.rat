@@ -1,6 +1,6 @@
 RAT 2
 Module Scene
 Title Stretch break
-Add stretch-frame panel 328 432 624 224 {"border":2}
-Add stretch-caption text 360 454 560 48 {"text":"Stand up and stretch","size":30,"role":"text","plate":false}
-Add stretch-timer focus 360 516 560 104 {"minutes":5,"size":56,"plate":false}
+Add stretch-frame panel 404 448 472 232 {"border":2}
+Add stretch-caption text 404 448 472 112 {"text":"Stand up and stretch","size":30,"role":"text","plate":false}
+Add stretch-timer focus 404 568 472 112 {"minutes":5,"size":56,"plate":false}

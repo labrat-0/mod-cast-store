@@ -2,7 +2,7 @@ RAT 2
 Module Scene
 Title Out the door
 Bar {"dock":"right"}
-Add go-card panel 48 80 472 532 {"border":2}
-Add go-time clock 64 108 440 78 {"size":54,"format":"12","plate":false}
-Add go-sky weather 64 194 440 82 {"size":22,"plate":false}
-Add go-list checklist 96 300 392 264 {"text":"[ ] Keys and wallet\n[ ] Phone and charger\n[ ] Water bottle\n[ ] Lock up","size":24,"role":"text","plate":false}
+Add go-card panel 44 208 472 472 {"border":2}
+Add go-time clock 44 208 472 112 {"size":54,"format":"12","plate":false}
+Add go-sky weather 44 328 472 112 {"size":22,"plate":false}
+Add go-list checklist 44 448 472 232 {"text":"[ ] Keys and wallet\n[ ] Phone and charger\n[ ] Water bottle\n[ ] Lock up","size":24,"role":"text","plate":false}
