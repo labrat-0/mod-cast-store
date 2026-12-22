@@ -103,6 +103,17 @@ class CatalogTests(unittest.TestCase):
             with self.subTest(source=bad), self.assertRaises(ValueError):
                 validate(bad)
 
+    def test_tool_widgets(self):
+        # 0.175: Mission control, The launch, Radio tuner, Live cam and Space analytics.
+        for good in ['mission 44 208 352 112 {}', 'flight 44 208 232 232 {"plate":false}', 'tuner 44 208 352 112 {"border":1}',
+                     'spacestats 44 208 592 232 {}', 'cam 44 208 232 112 {}', 'cam 44 208 232 112 {"city":"Rio de Janeiro"}']:
+            validate('RAT 2\nModule Scene\nTitle Tools\nAdd a ' + good)
+        for bad in ['mission 44 208 232 112 {}', 'flight 44 208 232 112 {}', 'tuner 44 208 232 112 {}', 'spacestats 44 208 232 232 {}',
+                    'cam 44 208 112 112 {}', 'cam 44 208 232 112 {"city":""}', 'cam 44 208 232 112 {"city":"https://x.test"}',
+                    'cam 44 208 232 112 {"city":["Tokyo"]}', 'mission 44 208 352 112 {"size":30}', 'dive 44 208 352 232 {}']:
+            with self.subTest(line=bad), self.assertRaises(ValueError):
+                validate('RAT 2\nModule Scene\nTitle Tools\nAdd a ' + bad)
+
     def test_grid_collection(self):
         # Every preset uses complete grid cells and reserves the shortcut row for
         # tiles (the original ten moved onto the grid in 1.1.0), so the TV can

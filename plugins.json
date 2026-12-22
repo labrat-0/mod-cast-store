@@ -88,5 +88,10 @@
   "pack-match": {"summary": "Dock a match beside editable home and away scores with a running elapsed clock. Scores are manual.", "version": "1.0.0", "category": "sport"},
   "pack-night": {"summary": "A quiet koi window with a dim clock, moon phase and a muted view of upcoming plans.", "version": "1.0.0", "category": "pets"},
   "pack-check": {"summary": "Check service status and setup alongside live TV updates and a repeatable troubleshooting list.", "version": "1.0.0", "category": "system"},
-  "pack-countdown": {"summary": "Watch a launch feed with a live countdown, UTC time and a shortcut to Space.", "version": "1.0.0", "category": "time"}
+  "pack-countdown": {"summary": "Watch a launch feed with a live countdown, UTC time and a shortcut to Space.", "version": "1.0.0", "category": "time"},
+  "mission-control": {"summary": "The next SpaceX launch with a dot countdown and its local time.", "version": "1.0.0", "category": "world"},
+  "launch-loop": {"summary": "Starship climbs from the pad to the Moon in a small moving window.", "version": "1.0.0", "category": "world"},
+  "tuner-card": {"summary": "The station on air, its song and a dial. OK opens the radio tuner.", "version": "1.0.0", "category": "media"},
+  "cam-window": {"summary": "The live cam nearest your TV as a fresh picture. OK plays the video.", "version": "1.0.0", "category": "world"},
+  "space-numbers": {"summary": "Starlink satellites, launches and landings counting up.", "version": "1.0.0", "category": "world"}
 }
