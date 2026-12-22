@@ -1,0 +1,8 @@
+RAT 2
+Module Scene
+Title Pacific Handoff
+Bar {"dock":"left","wallpaper":"dtla-night","feed":false,"lamps":false,"launch":false}
+Add zones worldclock 644 208 472 232 {"cities":"LOS ANGELES,TOKYO"}
+Add meetings agenda 644 448 472 232 {}
+Add handoff checklist 164 448 352 232 {"text":"[ ] Share notes\n[ ] Name owner\n[ ] Set follow-up","size":24,"role":"text"}
+Add window dayprogress 164 208 352 112 {"size":24}

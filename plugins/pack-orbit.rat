@@ -1,0 +1,8 @@
+RAT 2
+Module Scene
+Title Night Launch
+Bar {"dock":"right","wallpaper":"spacex-3","feed":false,"lamps":false,"launch":false}
+Add liftoff launch 164 208 352 232 {"size":38}
+Add mission-time utc 164 448 352 112 {"size":34}
+Add missions tile 164 568 352 112 {"target":"space"}
+Add view tile 884 568 232 112 {"target":"cams"}
