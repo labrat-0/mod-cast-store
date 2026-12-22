@@ -720,6 +720,46 @@
       "version": "1.0.0",
       "category": "time",
       "source": "RAT 2\nModule Scene\nTitle Launch control\nBar {\"dock\":\"top\"}\nAdd video pip 44 208 832 472 {\"border\":2}\nAdd launch launch 884 208 352 232 {\"size\":20,\"border\":1}\nAdd utc utc 884 448 352 112 {\"size\":30}\nAdd open-space tile 884 568 352 112 {\"target\":\"space\"}\n"
+    },
+    {
+      "id": "mission-control",
+      "title": "Mission control",
+      "summary": "The next SpaceX launch with a dot countdown and its local time.",
+      "version": "1.0.0",
+      "category": "world",
+      "source": "RAT 2\nModule Scene\nTitle Mission control\nAdd mission mission 44 208 592 232 {}\n"
+    },
+    {
+      "id": "launch-loop",
+      "title": "Launch loop",
+      "summary": "Starship climbs from the pad to the Moon in a small moving window.",
+      "version": "1.0.0",
+      "category": "world",
+      "source": "RAT 2\nModule Scene\nTitle Launch loop\nAdd launch flight 884 208 352 352 {}\n"
+    },
+    {
+      "id": "tuner-card",
+      "title": "Tuner card",
+      "summary": "The station on air, its song and a dial. OK opens the radio tuner.",
+      "version": "1.0.0",
+      "category": "media",
+      "source": "RAT 2\nModule Scene\nTitle Tuner card\nAdd tuner tuner 44 448 592 232 {}\n"
+    },
+    {
+      "id": "cam-window",
+      "title": "Cam window",
+      "summary": "The live cam nearest your TV as a fresh picture. OK plays the video.",
+      "version": "1.0.0",
+      "category": "world",
+      "source": "RAT 2\nModule Scene\nTitle Cam window\nAdd cam cam 764 208 472 352 {}\n"
+    },
+    {
+      "id": "space-numbers",
+      "title": "Space numbers",
+      "summary": "Starlink satellites, launches and landings counting up.",
+      "version": "1.0.0",
+      "category": "world",
+      "source": "RAT 2\nModule Scene\nTitle Space numbers\nAdd numbers spacestats 44 448 592 232 {}\n"
     }
   ]
 }

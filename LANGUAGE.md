@@ -90,6 +90,20 @@ A pack leaves row 0 for eight shortcuts. Its four removable components fill rows
 Use agenda for upcoming local calendar events (minimum 232 by 112), nowcard for the current program and playback progress (minimum 352 by 112), and worldclock for one to four city dials (minimum 232 by 112). Use role, plate and border for these panels. The cities property is a comma-separated string. Choose from LOCAL, UTC, BERLIN, TOKYO, SYDNEY, NEW YORK, CHICAGO, DENVER, PHOENIX, LOS ANGELES, ANCHORAGE, HONOLULU, MOSCOW, NEW DELHI, HANOI, BEIJING, SAO PAULO and RIO DE JANEIRO. Use a wider box for longer city names.
 
 
+## Tool widgets
+
+These put a TV tool in a workspace (TV 0.175 or later). OK opens the full tool and BACK returns to the workspace, except for a cam, which plays its video. They accept plate and border only, and cam also accepts city.
+
+| Type | Shows | Minimum |
+| --- | --- | --- |
+| mission | The next SpaceX launch: countdown, name and local time | 352 by 112 |
+| flight | A small loop of Starship climbing from the pad to the Moon | 232 by 232 |
+| tuner | The station on air, the song and the dial | 352 by 112 |
+| cam | A live cam as a still picture, refreshed every minute | 232 by 112 |
+| spacestats | Starlink satellites, launches and landings | 352 by 112 |
+
+Example: Add tokyo cam 44 208 352 232 {"city":"Tokyo"}. The city is a name from Watch > Live cams around the world. Without one, or with a city that has no cam, the TV shows the nearest cam. Launch times are published schedules.
+
 ## Scenic workspaces
 
 Use Bar {"dock":"right","wallpaper":"dtla-sunset"} in a named workspace. The picture sits behind all cards and uses no widget slots. The setting follows this workspace and participates in Undo. Omit wallpaper to keep the current choice. Set it to profile to use the profile wallpaper. Allowed names are profile, dtla-night, dtla-sunset, spacex-0, spacex-3, spacex-6, aurora, deep-ocean, ember, forest-mist, ice, nebula, neon-dusk, synth-horizon. No paths or external URLs. Requires the workspace wallpaper update on TV and, for agent installs, phone.
