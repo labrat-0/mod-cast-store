@@ -2,6 +2,7 @@
 import argparse
 import json
 import re
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -14,9 +15,9 @@ TARGETS = {"store", "status", "markets", "today", "watch", "listen", "academy", 
 EXTRA = {
     "clock": {"format", "seconds"}, "analog": {"seconds"}, "worldclock": {"cities"}, "lcd": {"format", "seconds"}, "focus": {"minutes"},
     "tile": {"target"}, "quote": {"text"}, "text": {"text"}, "checklist": {"text"}, "score": {"text", "value"}, "pet": {"name"}, "plant": {"name"},
-    "koi": {"fish", "pond"}, "image": {"uri"}, "panel": set(), "pip": set()
+    "koi": {"fish", "pond"}, "image": {"uri"}, "panel": set(), "pip": set(), "custom": {"draw", "open"}
 }
-MINIMUM = {"worldclock": (232, 112), "agenda": (232, 112), "nowcard": (352, 112), "analog": (96, 96), "lcd": (160, 56), "sunmoon": (232, 112), "tile": (88, 80), "pip": (160, 90), "pet": (40, 64), "plant": (40, 64), "koi": (96, 64)}
+MINIMUM = {"custom": (112, 80), "worldclock": (232, 112), "agenda": (232, 112), "nowcard": (352, 112), "analog": (96, 96), "lcd": (160, 56), "sunmoon": (232, 112), "tile": (88, 80), "pip": (160, 90), "pet": (40, 64), "plant": (40, 64), "koi": (96, 64)}
 CATEGORIES = {"bar", "dev", "finance", "full-screen", "games", "home", "icons", "media", "news", "pets",
               "productivity", "sport", "system", "time", "world"}
 # The TV's World clocks cities (ToolFeatures.brs worldClockZones), for worldclock widgets.
@@ -26,6 +27,15 @@ WALLPAPERS = ['profile', 'dtla-night', 'dtla-sunset', 'spacex-0', 'spacex-3', 's
 BAR_SIZES = {"compact", "normal", "large"}
 # Rail icon styles packaged in the MOD//CAST TV app (0.173). An icon pack names one.
 ICON_STYLES = {"dots", "clear", "lines", "pixel", "ink", "halftone", "scan", "chrome", "spectrum"}
+# The custom widget's parts (BuildFeatures.brs in the TV app). Data only: every name is on a list.
+PART = re.compile(r"(text|center|right|bar|column|ring|block|lamp|icon) ([0-9]{1,3}) ([0-9]{1,3}) ([0-9]{1,3}) ([0-9]{1,3}) ([a-z0-9-]+)( .+)?")
+COLOURS = {"ink", "text", "muted", "good", "bad", "warn", "panel"}
+LIVE_WORDS = {"clock", "clock12", "seconds", "utc", "date", "weekday", "weather", "nowplaying", "track", "event",
+              "headlines", "markets", "launch", "countdown"}
+GAUGES = {"day", "year", "hour", "minute", "playing"}
+PART_ICONS = {"academy", "calendar", "channels", "courses", "docs", "explore", "favorites", "feeds", "films", "focus", "history",
+              "latest", "listen", "live", "livecams", "markets", "news", "podcasts", "radio", "ratlabs", "read", "recent", "relax",
+              "search", "settings", "space", "speed", "status", "today", "tools", "watch", "weather"}
 BAR = {"weather", "feed", "lamps", "clock", "launch", "brand"}
 
 
@@ -47,6 +57,41 @@ def short(value, length):
             and len(value) <= length and value.isprintable() and "://" not in value)
 
 
+def validate_words(words):
+    require(short(words, 80), "A text part needs 1 to 80 characters")
+    rest = words
+    while "{" in rest:
+        name, closed, rest = rest.partition("{")[2].partition("}")
+        require(closed, "Close each { with a }")
+        if name in LIVE_WORDS:
+            continue
+        require(re.fullmatch(r"until:[0-9]{4}-[0-9]{2}-[0-9]{2}", name) and name[6:] >= "1970", f"Unknown live word {name}")
+        date.fromisoformat(name[6:])
+
+
+def validate_draw(draw):
+    require(isinstance(draw, list) and 1 <= len(draw) <= 16, "Draw 1 to 16 parts")
+    gauges = 0
+    for line in draw:
+        found = PART.fullmatch(line) if isinstance(line, str) and len(line) <= 140 else None
+        require(found, "Write a part as KIND X Y W H COLOUR")
+        kind, colour, rest = found[1], found[6], (found[7] or "").strip()
+        x, y, w, h = (int(found[n]) for n in range(2, 6))
+        require(w >= 1 and h >= 1 and x + w <= 100 and y + h <= 100, "A part runs outside its widget")
+        if kind == "icon":
+            require(colour in PART_ICONS and not rest, "Unknown part icon")
+            continue
+        require(colour in COLOURS, "Unknown part colour")
+        if kind in ("text", "center", "right"):
+            validate_words(rest)
+        elif kind in ("bar", "column", "ring"):
+            gauges += 1
+            require(rest in GAUGES or (re.fullmatch(r"[0-9]{1,3}", rest) and int(rest) <= 100), "Unknown gauge value")
+        else:
+            require(not rest, f"A {kind} part ends with its colour")
+    require(gauges <= 4, "A custom widget holds at most 4 gauges")
+
+
 def validate_props(kind, props):
     require(kind in TEXT or kind in EXTRA, f"Unsupported widget {kind}")
     allowed = {"border", "plate"} | EXTRA.get(kind, set())
@@ -63,6 +108,10 @@ def validate_props(kind, props):
     if kind == "tile":
         target = props.get("target")
         require(isinstance(target, str) and target in TARGETS, "Unsupported tile destination")
+    if kind == "custom":
+        validate_draw(props.get("draw"))
+        if "open" in props:
+            require(isinstance(props["open"], str) and props["open"] in TARGETS, "Unsupported custom destination")
     if kind == "focus":
         require("minutes" in props, "Missing focus minutes")
     if "name" in props:
