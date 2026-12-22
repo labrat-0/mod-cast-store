@@ -1,0 +1,8 @@
+RAT 2
+Module Scene
+Title Match broadcast
+Bar {"dock":"top"}
+Add video pip 44 208 832 472 {"border":2}
+Add home score 884 208 352 232 {"text":"Home","size":42,"border":1}
+Add away score 884 448 352 112 {"text":"Away","size":32,"role":"text"}
+Add elapsed seconds 884 568 352 112 {"size":24}

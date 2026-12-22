@@ -1,0 +1,8 @@
+RAT 2
+Module Scene
+Title Weekly review
+Bar {"dock":"top"}
+Add month month 44 208 592 352 {"size":26}
+Add year yearprogress 44 568 592 112 {"size":24}
+Add deadlines agenda 644 208 592 232 {"border":1}
+Add review checklist 644 448 592 232 {"text":"[ ] Capture wins and blockers\n[ ] Choose the next milestone\n[ ] Schedule the first work block","role":"text","size":22}

@@ -4,9 +4,35 @@
 
 A local library of TV layouts. Each plugin is one plain UTF-8 `.rat` file. An agent reads [LANGUAGE.md](LANGUAGE.md), checks the current TV screen with `scene_get`, then uses `market_list` and `market_install` to add a layout. The TV checks the full edit against the active profile. Ask for Undo to restore the previous layout, or save a named workspace to keep the result.
 
+## Full workspace mod packs
+
+In Store, choose New workspace and then Mod packs. On the phone use Widgets, Marketplace, Mod packs. A pack docks the bar at the top and fills four rows under the shortcut row. Each pack is one undoable edit. Change a component with the agent or press REPLAY in the workspace to move or resize it.
+
+Discover shows one featured layout and a short shelf. Use the arrows to step through features. Press **/** to search, or choose **Catalog** and filter by category and format. Bookmark original plugins in **Saved** on this browser. Bookmarks do not save edits.
+
+Open a card to see a sample TV layout and a request to copy into your agent. Try changing the fish count, timer length, scores or checklist. Select **Customize** to change the components before installation. Choose a panel in the preview, swap it for part of another layout, or adjust its size, color role and content. Copy the resulting .rat into the agent or download it. Changes remain local to the editor. Sample weather, event, media and market data illustrate the layout. A PiP panel needs a playing video.
+
+| Pack | Category | Workspace |
+| --- | --- | --- |
+| [Workplace](plugins/pack-work.rat) | full-screen | Plan a work block with your calendar, a 50 minute timer, priority list and the next meeting across time zones. |
+| [Weekly review](plugins/pack-review.rat) | productivity | See the whole month and upcoming events while reviewing goals and choosing the next milestone. |
+| [Release desk](plugins/pack-ship.rat) | dev | Run a deployment with UTC time, service status, a rollout checklist and an elapsed verification clock. |
+| [Workshop studio](plugins/pack-lesson.rat) | full-screen | Keep a lesson playing beside a practice timer, checkpoints and a shortcut back to Learn. |
+| [Cinema companion](plugins/pack-cinema.rat) | media | Watch docked video next to its artwork and playback details, a local clock and the Watch shortcut. |
+| [Radio shift](plugins/pack-radio.rat) | media | Monitor the current station and song, open the tuner and keep an accurate studio clock. |
+| [Family landing](plugins/pack-family.rat) | home | Leave a household message beside the family calendar, weather and a shared departure checklist. |
+| [Daylight field desk](plugins/pack-daylight.rat) | world | Compare daylight at home with four city clocks, current conditions and the live camera directory. |
+| [Market sessions](plugins/pack-markets.rat) | finance | Follow rotating market quotes beside four trading city clocks, the Markets tool and your calendar. |
+| [News monitor](plugins/pack-wire.rat) | news | Watch a live channel with UTC time, rotating TV updates and a shortcut to the latest videos. |
+| [Tabletop tournament](plugins/pack-table.rat) | games | Track two scores and time each turn. Edit team names and the scoring rules before you play. |
+| [Match broadcast](plugins/pack-match.rat) | sport | Dock a match beside editable home and away scores with a running elapsed clock. Scores are manual. |
+| [Night aquarium](plugins/pack-night.rat) | pets | A quiet koi window with a dim clock, moon phase and a muted view of upcoming plans. |
+| [Service desk](plugins/pack-check.rat) | system | Check service status and setup alongside live TV updates and a repeatable troubleshooting list. |
+| [Launch control](plugins/pack-countdown.rat) | time | Watch a launch feed with a live countdown, UTC time and a shortcut to Space. |
+
 ## New TV layouts
 
-The catalog holds 61 plugins in 15 categories: screen layouts, bar mods that move or trim the top bar, and icon packs for the rail. Everything on the TV is a mod: install it, arrange it with the remote, undo it. The first six entries below reinterpret ideas from OmaLauncher for a TV remote and the MOD//CAST agent. See the [reference notes](REFERENCES.md) for credits, licenses and behavior differences. All ten fit below the shortcut row and add at most three widgets.
+The catalog holds 84 plugins across 15 categories, including screen layouts, bar mods that move or trim the top bar, and icon packs for the rail. Everything on the TV is a mod: install it, arrange it with the remote, undo it. The first six entries below reinterpret ideas from OmaLauncher for a TV remote and the MOD//CAST agent. See the [reference notes](REFERENCES.md) for credits, licenses and behavior differences. All ten fit below the shortcut row and add at most three widgets.
 
 | Plugin | Category | What it adds |
 | --- | --- | --- |
@@ -90,7 +116,7 @@ Review the generated diff, then test on an empty workspace and an occupied one. 
 
 ## Bundle or host
 
-The generated [catalog.json](catalog.json) includes all source inline. Each entry has an id, title, category, summary, version and source. Spec 1 allows up to 64 plugins and 256 KiB. To copy the validated feed into the sibling phone app before a build, run the following.
+The generated [catalog.json](catalog.json) includes all source inline. Each entry has an id, title, category, summary, version and source. Spec 1 allows up to 128 plugins (64 before MOD//CAST 0.173) and 256 KiB. To copy the validated feed into the sibling phone app before a build, run the following.
 
 ```sh
 python3 catalog.py --output ../rat-cast/assets/market/catalog.json
@@ -102,4 +128,8 @@ See [ROADMAP.md](ROADMAP.md) for next steps.
 
 ## Phone and TV checks
 
-Run `flutter test --no-pub test/store_test.dart test/layout_tv_test.dart` in the sibling `rat-cast` checkout with the Flutter SDK and cached npm `brs` interpreter available. The integration test compiles each bundled plugin through the phone compiler, then runs it and Undo against the sibling TV code. The phone uses its bundled catalog by default. Set `--dart-define=MOD_CAST_STORE_URL=https://your-host.example/catalog.json` at build time to use a hosted feed. Each session reads one catalog, with a five-second timeout and local fallback. The model can inspect, adapt and install plugins by ID. The model cannot choose a catalog URL.
+Run `flutter test --no-pub test/store_test.dart test/layout_tv_test.dart` in the sibling `rat-cast` checkout with the Flutter SDK and cached npm `brs` interpreter available. The integration test compiles each bundled plugin through the phone compiler, then runs it and Undo against the sibling TV code. The phone reads the public store and retains missing bundled entries. Set `--dart-define=MOD_CAST_STORE_URL=https://your-host.example/catalog.json` at build time to use a hosted feed. Each session reads one catalog, with a five-second timeout and local fallback. The model can inspect, adapt and install plugins by ID. The model cannot choose a catalog URL.
+
+## Workshop checks
+
+Run `python3 -m unittest` and `python3 catalog.py --check` before distributing a catalog. Run `python3 offline.py workshop.html` for a self-contained store editor with the catalog, icon previews, typefaces and licenses included. With Playwright and Chromium available, `node check_workshop.cjs` opens an offline copy, validates every export and exercises a custom pack on desktop and mobile widths.

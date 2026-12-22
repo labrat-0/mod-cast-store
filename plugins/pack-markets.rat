@@ -1,0 +1,8 @@
+RAT 2
+Module Scene
+Title Market sessions
+Bar {"dock":"top"}
+Add zones worldclock 44 208 712 232 {"cities":"NEW YORK,BERLIN,TOKYO,SYDNEY","border":1}
+Add quotes markets 44 448 712 232 {"size":26}
+Add events agenda 764 208 472 352 {}
+Add open-markets tile 764 568 472 112 {"target":"markets"}

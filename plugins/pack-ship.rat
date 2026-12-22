@@ -1,0 +1,8 @@
+RAT 2
+Module Scene
+Title Release desk
+Bar {"dock":"top"}
+Add utc utc 44 208 472 232 {"size":54}
+Add open-status tile 44 448 472 232 {"target":"status"}
+Add release checklist 524 208 712 352 {"text":"[ ] Check service health\n[ ] Confirm rollback build\n[ ] Deploy to a test group\n[ ] Verify errors and latency\n[ ] Record the release decision","role":"text","size":22}
+Add elapsed seconds 524 568 712 112 {"size":32}

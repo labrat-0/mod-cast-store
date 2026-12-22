@@ -19,54 +19,6 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root { color-scheme: dark; --ink: #7dff9a; --text: #f2f5f7; --soft: #c9d2d9; --dim: #6c7a86; --line: #232b32; --plate: #0a0d10;
   --mono: 'RT Mono', ui-monospace, Menlo, monospace; --bold: 'RT Bold', ui-monospace, Menlo, monospace; }
-html { background: #040506; }
-body { min-height: 100vh; color: var(--text); font: 13px/1.55 var(--mono); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-a { color: inherit; }
-button, input { font: inherit; color: inherit; }
-#dots { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; }
-.wrap { max-width: 1240px; margin: 0 auto; padding: 0 22px; }
-
-/* header */
-header { padding: 46px 0 26px; display: grid; gap: 18px; justify-items: center; text-align: center; }
-.brand { display: flex; align-items: center; gap: 18px; }
-.brand img { width: 54px; height: 54px; border-radius: 12px; box-shadow: 0 0 0 1px #2a3138, 0 0 26px -6px var(--ink); }
-.title { position: relative; font: 700 clamp(30px, 6vw, 62px)/1 var(--bold); letter-spacing: .09em; }
-.title span { position: relative; color: #ecfff1;
-  -webkit-mask: radial-gradient(circle, #000 1.2px, transparent 1.5px) 0 0 / 3px 3px; mask: radial-gradient(circle, #000 1.2px, transparent 1.5px) 0 0 / 3px 3px; }
-.title::before { content: attr(data-t); position: absolute; inset: 0; color: transparent; text-shadow: 0 0 18px rgba(125,255,154,.65), 0 0 46px rgba(80,255,140,.35); }
-.title b { color: var(--ink); font-weight: 700; }
-.sub { max-width: 640px; color: var(--soft); font-size: 14px; letter-spacing: .02em; }
-.lamps { display: flex; gap: 22px; flex-wrap: wrap; justify-content: center; font-size: 11px; letter-spacing: .2em; color: var(--dim); text-transform: uppercase; }
-.lamps i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; background: var(--c); box-shadow: 0 0 8px var(--c); }
-.lamps b { color: var(--text); font-weight: 400; }
-
-/* how to */
-.how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 8px 0 28px; }
-.step { background: linear-gradient(160deg, #0f1418, #07090b); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; box-shadow: inset 0 1px 0 rgba(255,255,255,.04); }
-.step h3 { font: 700 11px/1 var(--bold); letter-spacing: .22em; color: var(--ink); margin-bottom: 9px; }
-.step p { color: var(--soft); font-size: 12.5px; }
-.step code { color: var(--text); background: #000; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; }
-
-/* toolbar */
-.bar { position: sticky; top: 0; z-index: 5; padding: 12px 0; margin: 0 -22px; padding-inline: 22px; background: linear-gradient(#040506f2 70%, #04050600); backdrop-filter: blur(6px); }
-.tools { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-#q { flex: 1 1 220px; min-width: 0; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--line); background: #07090b; outline: none; letter-spacing: .04em; }
-#q:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(125,255,154,.12); }
-#q::placeholder { color: var(--dim); }
-.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
-.chip { padding: 6px 11px; border-radius: 16px; border: 1px solid var(--line); background: #07090b; cursor: pointer; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); display: inline-flex; align-items: center; gap: 7px; }
-.chip i { width: 6px; height: 6px; border-radius: 50%; background: var(--c); box-shadow: 0 0 6px var(--c); opacity: .55; }
-.chip small { color: var(--dim); font-size: 10px; }
-.chip:hover { border-color: #3a4650; color: var(--text); }
-.chip[aria-pressed=true] { border-color: var(--c); color: var(--text); box-shadow: 0 0 14px -5px var(--c); }
-.chip[aria-pressed=true] i { opacity: 1; }
-.chip:focus-visible, .btn:focus-visible, #q:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-
-/* grid of plugins */
-#grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; padding: 8px 0 40px; }
-.card { --c: var(--ink); display: flex; flex-direction: column; background: linear-gradient(170deg, #10151a, #07090b 70%); border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 18px 40px -22px #000; transition: border-color .2s, box-shadow .2s, transform .2s; }
-.card:hover { border-color: color-mix(in srgb, var(--c) 55%, var(--line)); box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 0 26px -10px var(--c); transform: translateY(-2px); }
 .screen { position: relative; aspect-ratio: 16 / 9; background: #050607; border-bottom: 1px solid var(--line); overflow: hidden; container-type: inline-size; }
 .screen::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle, rgba(201,210,217,.09) .6px, transparent .9px) 0 0 / 4px 4px; }
 .screen::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, rgba(255,255,255,.05), rgba(255,255,255,0) 40%); }
@@ -104,107 +56,39 @@ header { padding: 46px 0 26px; display: grid; gap: 18px; justify-items: center; 
 .w .dotbar b.on { background: var(--c); box-shadow: 0 0 .6cqw var(--c); }
 .w .sky { position: absolute; right: 2.4%; top: 6%; font-size: 3.2cqw; color: #ffc46b; }
 .w .k { position: absolute; left: .8cqw; top: .6cqw; font: 1.6cqw/1 var(--mono); letter-spacing: .1em; color: var(--dim); text-transform: uppercase; }
-.body { padding: 14px 16px 16px; display: grid; gap: 8px; flex: 1; align-content: start; }
-.head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-.card h2 { font: 700 15px/1.25 var(--bold); letter-spacing: .04em; }
-.ver { color: var(--dim); font-size: 10.5px; letter-spacing: .1em; white-space: nowrap; }
-.cat { font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--c); display: flex; align-items: center; gap: 7px; }
-.cat i { width: 6px; height: 6px; border-radius: 50%; background: var(--c); box-shadow: 0 0 7px var(--c); }
-.sum { color: var(--soft); font-size: 12.5px; }
-.types { display: flex; gap: 5px; flex-wrap: wrap; }
-.types span { font-size: 10px; letter-spacing: .08em; color: var(--dim); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; }
-.ask { font-size: 11.5px; color: var(--dim); border-top: 1px dashed var(--line); padding-top: 9px; margin-top: 2px; }
-.ask q { color: var(--text); quotes: '“' '”'; }
-.acts { display: flex; gap: 8px; margin-top: 2px; }
 .btn { flex: 1; padding: 8px 10px; border-radius: 7px; border: 1px solid var(--line); background: #07090b; cursor: pointer; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); }
 .btn:hover { color: var(--text); border-color: var(--c); box-shadow: 0 0 12px -5px var(--c); }
 .btn.done { color: var(--c); border-color: var(--c); }
 pre { display: none; margin-top: 4px; padding: 10px 12px; background: #000; border: 1px solid var(--line); border-radius: 7px; font: 11px/1.5 var(--mono); color: var(--soft); overflow-x: auto; white-space: pre; }
-.card.open pre { display: block; }
-.card[hidden] { display: none; }
-#empty { display: none; text-align: center; color: var(--dim); padding: 40px 0 70px; letter-spacing: .1em; }
-
-/* build your own + footer */
-.build { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; margin: 6px 0 34px; }
-.build .step pre { display: block; margin-top: 10px; }
-.links { display: grid; gap: 8px; align-content: start; }
-.links a { display: flex; justify-content: space-between; text-decoration: none; padding: 12px 16px; border: 1px solid var(--line); border-radius: 9px; background: #07090b; letter-spacing: .08em; color: var(--soft); }
-.links a:hover { border-color: var(--ink); color: var(--text); }
-.links a span { color: var(--dim); }
-footer { border-top: 1px solid var(--line); padding: 20px 0 34px; color: var(--dim); font-size: 11px; letter-spacing: .12em; display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
-footer a { color: var(--soft); text-decoration: none; }
-@media (max-width: 820px) { .how, .build { grid-template-columns: 1fr; } header { padding-top: 30px; } .brand img { width: 40px; height: 40px; } }
-@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
 </style>
+<link rel="stylesheet" href="store.css"/>
+<link rel="stylesheet" href="workshop.css"/>
+<script src="workshop.js"></script>
 </head>
 <body>
-<canvas id="dots" aria-hidden="true"></canvas>
-<div class="wrap">
-  <header>
-    <div class="brand">
-      <img src="assets/rat.svg" alt="RatLabs rat" width="54" height="54"/>
-      <h1 class="title" data-t="MOD//CAST STORE"><span>MOD<b>//</b>CAST STORE</span></h1>
-    </div>
-    <p class="sub">TV layouts and widgets for MOD//CAST, each one a small <code>.rat</code> file. Preview the screen, then ask your agent to put it on your TV.</p>
-    <div class="lamps" id="lamps"></div>
-  </header>
-
-  <section class="how" aria-label="How to install">
-    <div class="step"><h3>01 · PAIR</h3><p>Open MOD//CAST on your Roku and pair the RAT-CAST phone app with Setup &gt; Phone setup.</p></div>
-    <div class="step"><h3>02 · ASK</h3><p>Tap the voice button and say <code>install Koi window</code>, or open Widgets on the phone and pick one.</p></div>
-    <div class="step"><h3>03 · KEEP</h3><p>Say <code>undo</code> to take it back, or <code>save this as my desk</code> to keep it as a named workspace.</p></div>
-  </section>
-
-  <div class="bar">
-    <div class="tools">
-      <input id="q" type="search" placeholder="Search layouts, widgets or categories" aria-label="Search the store" autocomplete="off"/>
-    </div>
-    <div class="chips" id="chips" role="group" aria-label="Categories"></div>
-  </div>
-
-  <main id="grid" aria-live="polite"></main>
-  <p id="empty">No layouts match that search.</p>
-
-  <section class="build" aria-label="Build your own">
-    <div class="step">
-      <h3>BUILD YOUR OWN</h3>
-      <p>A plugin is plain text on the TV's 1280 × 720 screen. Your agent reads the framework guide and writes these lines for you. The TV checks every line before drawing anything.</p>
-      <pre>RAT 2
-Module Scene
-Title Koi window
-Add pond-time clock 764 208 472 112 {"seconds":true,"size":36}
-Add pond koi 764 328 472 352 {"border":3,"fish":3,"pond":true}</pre>
-    </div>
-    <div class="links">
-      <a href="LANGUAGE.md">Framework guide <span>LANGUAGE.md</span></a>
-      <a href="catalog.json">Catalog feed <span>catalog.json</span></a>
-      <a href="https://github.com/labrat-0/mod-cast-store#contribute-a-plugin">Add a plugin <span>README</span></a>
-      <a href="REFERENCES.md">Credits <span>REFERENCES.md</span></a>
-    </div>
-  </section>
-
-  <footer>
-    <span>A RatLabs project · <a href="https://ratlabs.tech">ratlabs.tech</a></span>
-    <span><a href="https://github.com/labrat-0/mod-cast-store">Source on GitHub</a></span>
-  </footer>
-</div>
-
+<header><div class="frame">
+<button class="brand" data-tab="home" aria-label="MOD CAST store home">MOD<b>//</b>CAST <small>STORE</small></button>
+<nav aria-label="Store"><button data-tab="home">Discover</button><button data-tab="catalog">Catalog</button><button data-tab="saved">Saved</button></nav>
+<div class="controls"><label class="search"><input type="search" id="q" placeholder="Search" aria-label="Search plugins"/><kbd>/</kbd></label><button id="help" class="circle" aria-label="How to install" title="How to install"></button></div>
+</div></header>
+<main class="frame" id="main"><div class="blank">Opening the store…</div></main>
+<footer class="frame"><span>BY <b>RATLABS</b></span><button id="install">How to install</button><a href="LANGUAGE.md">.rat guide</a><a href="https://github.com/labrat-0/mod-cast-store#contribute-a-plugin">Submit a plugin ↗</a></footer>
 <script>
 'use strict';
 const HUES = { productivity: '#7dff9a', home: '#ffc46b', pets: '#ff9ad5', media: '#b48cff', world: '#6fd3ff', time: '#e8f27a',
   'full-screen': '#9fb4ff', dev: '#5effe0', system: '#c9d2d9', news: '#ff7b6b', games: '#ff6fe0', sport: '#ffa24d', finance: '#59ff7a', icons: '#ff4fa3', bar: '#8fe3ff' };
 const RAIL = ['today', 'watch', 'radio', 'academy', 'space', 'tools', 'store', 'settings'];
-const TARGETS = { status: 'STATUS', markets: 'MARKETS', today: 'DAILY', watch: 'WATCH', listen: 'LISTEN', academy: 'LEARN', space: 'SPACE', tools: 'TOOLS',
+const TARGETS = { store: 'STORE', status: 'STATUS', markets: 'MARKETS', today: 'DAILY', watch: 'WATCH', listen: 'LISTEN', academy: 'LEARN', space: 'SPACE', tools: 'TOOLS',
   settings: 'SETUP', latest: 'LATEST', cams: 'LIVE CAMS', weather: 'WEATHER', clocks: 'WORLD CLOCKS', 'radio-tuner': 'RADIO TUNER', 'music-player': 'MUSIC PLAYER' };
 const SAMPLE = { analog: '', lcd: '21:08', sunmoon: '', clock: '21:08', date: 'MON 21 DEC', weather: '14°  CLOUDY', nowplaying: 'NOW PLAYING', launch: 'T-02:14:00', focus: '25:00', seconds: '00:42',
-  event: 'NEXT · STANDUP 09:30', weekday: 'MONDAY', month: 'DEC 2026\n· · · · · · ·\n· · · · · · ·', dayprogress: 'TODAY 63%', yearprogress: '2026 97%',
-  track: '♪ NOW ON AIR', utc: '05:08 UTC', headlines: 'LIVE FEED', markets: 'NASDAQ / $21,480\n+172.40  +0.81%', pip: '▶ VIDEO', koi: '><(((°>   <°)))><', pet: 'RAT', plant: '✿', image: 'PICTURE', panel: '' };
+  event: 'NEXT · STANDUP 09:30', weekday: 'MONDAY', dayprogress: 'TODAY 63%', yearprogress: '2026 97%',
+  track: '♪ NOW ON AIR', utc: '05:08 UTC', headlines: 'LIVE FEED', markets: 'NASDAQ / $21,480\n+172.40  +0.81%', pip: '▶ VIDEO', pet: 'RAT', plant: '✿', image: 'PICTURE', panel: '' };
 const CAPTION = { sunmoon: 'SUN & MOON', weather: 'WEATHER', markets: 'MARKETS', utc: 'UTC', headlines: 'LIVE', track: 'ON AIR', launch: 'LAUNCH', event: 'NEXT EVENT',
   dayprogress: 'TODAY', yearprogress: 'THIS YEAR', focus: 'FOCUS', seconds: 'ELAPSED', nowplaying: 'NOW PLAYING' };
 const SHARE = { dayprogress: .63, yearprogress: .97, focus: .4 };
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
-let plugins = [], cat = 'all', query = '';
+let plugins = [];
 
 function parse(source) {
   const widgets = []; let dock = 'top', bar = null;
@@ -227,6 +111,11 @@ function screen(p, scene) {
   s.setAttribute('aria-label', `Preview of ${p.title} on the TV screen`);
   const bar = el('div', 'tvbar ' + (scene.dock === 'top' ? 'top' : 'side'));
   if (scene.dock === 'left') bar.style.left = 0; else if (scene.dock === 'right') bar.style.right = 0;
+  const scale=({compact:0.85,large:1.2})[scene.bar?.size]||1;
+  const side=Math.round(224*scale)/12.8,top=Math.round(48*scale)/7.2;
+  if(scene.dock==='top')bar.style.height=top+'%';
+  else bar.style.width=side+'%';
+  bar.style.fontSize=(2.1*scale)+'cqw';
   // The bar's six parts, in order, without the ones this layout turns off.
   const on = Object.assign({ brand: true, weather: true, feed: true, lamps: true, launch: true, clock: true }, scene.bar || {});
   const PART = { brand: null, weather: '☀ 14°', feed: 'LIVE · NASDAQ +0.8%', lamps: '● ● ● ●', launch: 'T-2H', clock: '21:08' };
@@ -237,12 +126,19 @@ function screen(p, scene) {
     bar.append(part);
   }
   s.append(bar);
+  if(p.id.startsWith('pack-') && scene.dock==='top' && !scene.widgets.some(w=>w.y<208)){
+    const rail=el('div','packrail');
+    for(const id of RAIL){
+      const img=el('img');img.loading='lazy';img.alt='';img.src=asset('assets/icons/clear/rail-'+id+'.png');rail.append(img);
+    }
+    s.append(rail);
+  }
   if (!scene.widgets.length) {
     // A bar mod: show the room the menus keep beside the bar.
     const room = el('div', 'room');
-    if (scene.dock === 'left') Object.assign(room.style, { left: '17.5%', top: '8.75%', width: '82.5%', height: '82.5%' });
-    else if (scene.dock === 'right') Object.assign(room.style, { left: '0', top: '8.75%', width: '82.5%', height: '82.5%' });
-    else Object.assign(room.style, { left: '0', top: '6.67%', width: '100%', height: '93.33%' });
+    if (scene.dock === 'left') Object.assign(room.style, { left: side+'%', top: '8.75%', width: (100-side)+'%', height: '82.5%' });
+    else if (scene.dock === 'right') Object.assign(room.style, { left: '0', top: '8.75%', width: (100-side)+'%', height: '82.5%' });
+    else Object.assign(room.style, { left: '0', top: top+'%', width: '100%', height: (100-top)+'%' });
     room.append(el('span', null, 'MENUS'));
     s.append(room);
   }
@@ -256,7 +152,7 @@ function screen(p, scene) {
     const role = props.role || 'ink';
     if (role !== 'text') n.classList.add(role);
     if (props.plate === false) n.classList.add('bare');
-    if (props.border) n.classList.add('framed');
+    if (props.border) { n.classList.add('framed'); n.style.borderWidth = 'max(1px,'+props.border/12.8+'cqw)'; }
     let text = SAMPLE[w.type] ?? w.type.toUpperCase();
     if (w.type === 'tile') text = TARGETS[props.target] || 'SHORTCUT';
     if (w.type === 'text' || w.type === 'quote' || w.type === 'checklist') text = props.text || '';
@@ -272,7 +168,42 @@ function screen(p, scene) {
       n.style.fontSize = Math.min((w.w / 12.8) * .8 / (chars * .62), (w.h / 7.2) * .62) + 'cqw';
       n.append(el('span', 'ghost', (props.seconds ? '88:88:88' : '88:88')));
     }
-    n.append(el('span', null, text));
+    if (w.type === 'focus') text = (props.minutes || 25) + ':00';
+    if (w.type === 'clock' && props.seconds) text = props.format === '12' ? '9:08:42 PM' : '21:08:42';
+    if (w.type === 'koi') {
+      text = '';
+      if(props.pond!==false)n.style.backgroundImage='url("'+asset('assets/art/pond.png')+'")';
+      for(const kind of ['kohaku','showa','ogon'].slice(0,props.fish||3)){
+        const img=el('img',kind);img.alt='';img.src=asset('assets/art/koi-'+kind+'.png');n.append(img);
+      }
+    }
+    if (w.type === 'pet' || w.type === 'plant') {
+      const img=el('img');img.alt='';img.src=asset('assets/art/'+(w.type==='pet'?'pet-happy':'plant-bloom')+'.png');n.append(img);
+      text=props.name||'';
+    }
+    if(w.type==='month'){
+      const now=new Date(), first=new Date(now.getFullYear(),now.getMonth(),1);
+      const days=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
+      const cells=Array((first.getDay()+6)%7).fill('  ').concat(Array.from({length:days},(_,i)=>String(i+1).padStart(2)));
+      const rows=[now.toLocaleDateString('en',{month:'long',year:'numeric'}),'Mo Tu We Th Fr Sa Su'];
+      while(cells.length)rows.push(cells.splice(0,7).join(' ').padEnd(20));
+      text=rows.join('\n');n.style.fontSize=Math.min(w.w/182,w.h/142)+'cqw';
+    }
+    if(w.type==='pip'&&p.id==='pack-countdown')n.style.backgroundImage='linear-gradient(#0003,#0007),url("'+asset('assets/art/rocket.jpg')+'")';
+    if (w.type === 'agenda') text = 'AGENDA\n09:30    Project review\n12:00    Lunch\n15:15    Team sync';
+    if (w.type === 'nowcard') text = '▶   NOW PLAYING\nField recordings\n03:14   ━━━╸────    08:30';
+    if (w.type === 'worldclock') {
+      const zones = ['','UTC','Europe/Berlin','Asia/Tokyo','Australia/Sydney','America/New_York','America/Chicago','America/Denver','America/Phoenix','America/Los_Angeles','America/Anchorage','Pacific/Honolulu','Europe/Moscow','Asia/Kolkata','Asia/Ho_Chi_Minh','Asia/Shanghai','America/Sao_Paulo','America/Sao_Paulo'];
+      const cities = (props.cities||'LOCAL,NEW YORK,BERLIN,TOKYO').split(',');
+      const strip = el('div','zone-strip');
+      for(const city of cities){
+        const zone = zones[cityList.indexOf(city.trim().toUpperCase())]||undefined;
+        const time = new Intl.DateTimeFormat('en-GB',{hour:'2-digit', minute:'2-digit',timeZone:zone}).format(new Date());
+        const cityNode = el('span',null,city.trim()+'\n');
+        cityNode.append(el('b',null,time));strip.append(cityNode);
+      }
+      n.append(strip);
+    } else n.append(el('span', null, text));
     if (w.type === 'analog') {
       const dial = el('span', 'dial'); n.append(dial);
       for (let k = 0; k < 60; k++) {
@@ -309,114 +240,14 @@ function iconScreen(p, style) {
   const grid = el('div', 'icons');
   for (const id of RAIL) {
     const img = document.createElement('img');
-    img.src = `assets/icons/${style}/rail-${id}.png`; img.alt = ''; img.loading = 'lazy'; img.width = 64; img.height = 64;
+    img.src = asset(`assets/icons/${style}/rail-${id}.png`); img.alt = ''; img.loading = 'lazy'; img.width = 64; img.height = 64;
     grid.append(img);
   }
   s.append(grid);
   return s;
 }
 
-function card(p) {
-  const lines = p.source.split('\n');
-  const style = lines[1] === 'Module Icons' && /^Style [a-z]+$/.test(lines[3] || '') ? lines[3].slice(6) : null;
-  const scene = style ? { widgets: [], dock: 'top' } : parse(p.source);
-  const c = el('article', 'card');
-  c.style.setProperty('--c', HUES[p.category] || '#7dff9a');
-  c.dataset.search = [p.title, p.summary, p.category, p.id, ...scene.widgets.map(w => w.type)].join(' ').toLowerCase();
-  c.dataset.cat = p.category || '';
-  const body = el('div', 'body');
-  const head = el('div', 'head');
-  head.append(el('h2', null, p.title), el('span', 'ver', 'v' + p.version));
-  const ct = el('div', 'cat'); ct.append(el('i'), document.createTextNode(p.category || 'layout'));
-  const types = el('div', 'types');
-  for (const t of style ? ['rail icons'] : [...new Set(scene.widgets.map(w => w.type))]) types.append(el('span', null, t));
-  const ask = el('p', 'ask'); ask.append('Say ', el('q', null, 'install ' + p.title));
-  const pre = el('pre', null, p.source);
-  const acts = el('div', 'acts');
-  const copy = el('button', 'btn', 'Copy .rat'); copy.type = 'button';
-  copy.onclick = async () => {
-    try { await navigator.clipboard.writeText(p.source); copy.textContent = 'Copied'; copy.classList.add('done'); }
-    catch (_) { c.classList.add('open'); copy.textContent = 'Select below'; }
-    setTimeout(() => { copy.textContent = 'Copy .rat'; copy.classList.remove('done'); }, 1600);
-  };
-  const view = el('button', 'btn', 'View source'); view.type = 'button'; view.setAttribute('aria-expanded', 'false');
-  view.onclick = () => { const open = c.classList.toggle('open'); view.textContent = open ? 'Hide source' : 'View source'; view.setAttribute('aria-expanded', String(open)); };
-  acts.append(copy, view);
-  body.append(head, ct, el('p', 'sum', p.summary), types, ask, acts, pre);
-  c.append(style ? iconScreen(p, style) : screen(p, scene), body);
-  return c;
-}
 
-function chip(id, label, count) {
-  const b = el('button', 'chip'); b.type = 'button';
-  b.style.setProperty('--c', HUES[id] || '#7dff9a');
-  b.append(el('i'), document.createTextNode(label), el('small', null, String(count)));
-  b.setAttribute('aria-pressed', String(id === cat));
-  b.onclick = () => { cat = id; for (const n of $('chips').children) n.setAttribute('aria-pressed', String(n === b)); filter(); };
-  return b;
-}
-
-function filter() {
-  let shown = 0;
-  for (const c of $('grid').children) {
-    const ok = (cat === 'all' || c.dataset.cat === cat) && (!query || query.split(/\s+/).every(w => c.dataset.search.includes(w)));
-    c.hidden = !ok; if (ok) shown++;
-  }
-  $('empty').style.display = shown ? 'none' : 'block';
-}
-
-async function load() {
-  try {
-    const res = await fetch('catalog.json', { cache: 'no-cache' });
-    const data = await res.json();
-    if (data.spec !== 1 || !Array.isArray(data.plugins)) throw new Error('bad catalog');
-    plugins = data.plugins;
-  } catch (_) {
-    $('empty').textContent = 'The catalog could not be loaded. Try again in a moment.';
-    $('empty').style.display = 'block';
-    return;
-  }
-  const counts = {};
-  for (const p of plugins) counts[p.category] = (counts[p.category] || 0) + 1;
-  const cats = Object.keys(counts).sort();
-  const widgetTypes = new Set(plugins.flatMap(p => parse(p.source).widgets.map(w => w.type)));
-  const lamps = $('lamps');
-  for (const [label, value, c] of [['Plugins', plugins.length, '#7dff9a'], ['Categories', cats.length, '#6fd3ff'], ['Widget types', widgetTypes.size, '#ffc46b'], ['Spec', 'RAT 2', '#ff6b6b']]) {
-    const s = el('span'); const i = el('i'); i.style.setProperty('--c', c); s.append(i, label + ' ', el('b', null, String(value))); lamps.append(s);
-  }
-  const chips = $('chips');
-  chips.append(chip('all', 'All', plugins.length));
-  for (const k of cats) chips.append(chip(k, k, counts[k]));
-  const grid = $('grid');
-  for (const p of plugins) grid.append(card(p));
-  filter();
-}
-$('q').addEventListener('input', e => { query = e.target.value.trim().toLowerCase(); filter(); });
-load();
-
-// Fine dot field with a slow wave, drawn once per frame at low cost; still when motion is reduced.
-(() => {
-  const cv = $('dots'), cx = cv.getContext('2d');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let W = 0, H = 0, dpr = 1;
-  const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); };
-  const draw = t => {
-    cx.clearRect(0, 0, W, H);
-    const step = 14;
-    for (let y = 0; y < H + step; y += step) {
-      for (let x = 0; x < W + step; x += step) {
-        const wave = Math.sin(x * .011 + t * .00045) * Math.cos(y * .013 - t * .0003);
-        const a = .05 + .09 * Math.max(0, wave);
-        cx.fillStyle = wave > .55 ? `rgba(125,255,154,${a})` : `rgba(201,210,217,${a})`;
-        cx.fillRect(x, y + wave * 3, 1.2, 1.2);
-      }
-    }
-    if (!still && !document.hidden) requestAnimationFrame(draw);
-  };
-  size(); addEventListener('resize', () => { size(); if (still) draw(0); });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && !still) requestAnimationFrame(draw); });
-  requestAnimationFrame(draw);
-})();
 </script>
-</body>
-</html>
+<script src="store.js"></script>
+</body></html>

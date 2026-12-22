@@ -1,0 +1,7 @@
+RAT 2
+Module Scene
+Title Listening room
+Add room-now nowcard 164 208 712 232 {"border":2}
+Add room-song track 164 448 472 112 {"size":22}
+Add room-dial analog 884 208 232 232 {"border":1}
+Add room-day date 644 448 472 112 {"size":20,"role":"muted"}

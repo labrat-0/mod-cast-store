@@ -8,17 +8,21 @@ ROOT = Path(__file__).resolve().parent
 SLUG = re.compile(r"[a-z0-9][a-z0-9-]{0,23}")
 TEXT = {"clock", "date", "weather", "launch", "nowplaying", "text", "checklist", "focus",
         "event", "weekday", "seconds", "quote", "month", "dayprogress", "yearprogress",
-        "track", "utc", "headlines", "markets", "score", "analog", "lcd", "sunmoon"}
-TARGETS = {"status", "markets", "today", "watch", "listen", "academy", "space", "tools", "settings",
+        "track", "utc", "headlines", "markets", "score", "analog", "lcd", "sunmoon", "worldclock", "agenda", "nowcard"}
+TARGETS = {"store", "status", "markets", "today", "watch", "listen", "academy", "space", "tools", "settings",
            "latest", "cams", "weather", "clocks", "radio-tuner", "music-player"}
 EXTRA = {
-    "clock": {"format", "seconds"}, "analog": {"seconds"}, "lcd": {"format", "seconds"}, "focus": {"minutes"},
+    "clock": {"format", "seconds"}, "analog": {"seconds"}, "worldclock": {"cities"}, "lcd": {"format", "seconds"}, "focus": {"minutes"},
     "tile": {"target"}, "quote": {"text"}, "text": {"text"}, "checklist": {"text"}, "score": {"text", "value"}, "pet": {"name"}, "plant": {"name"},
     "koi": {"fish", "pond"}, "image": {"uri"}, "panel": set(), "pip": set()
 }
-MINIMUM = {"analog": (96, 96), "lcd": (160, 56), "sunmoon": (232, 112), "tile": (88, 80), "pip": (160, 90), "pet": (40, 64), "plant": (40, 64), "koi": (96, 64)}
+MINIMUM = {"worldclock": (232, 112), "agenda": (232, 112), "nowcard": (352, 112), "analog": (96, 96), "lcd": (160, 56), "sunmoon": (232, 112), "tile": (88, 80), "pip": (160, 90), "pet": (40, 64), "plant": (40, 64), "koi": (96, 64)}
 CATEGORIES = {"bar", "dev", "finance", "full-screen", "games", "home", "icons", "media", "news", "pets",
               "productivity", "sport", "system", "time", "world"}
+# The TV's World clocks cities (ToolFeatures.brs worldClockZones), for worldclock widgets.
+CITIES = {"LOCAL", "UTC", "BERLIN", "TOKYO", "SYDNEY", "NEW YORK", "CHICAGO", "DENVER", "PHOENIX", "LOS ANGELES",
+          "ANCHORAGE", "HONOLULU", "MOSCOW", "NEW DELHI", "HANOI", "BEIJING", "SAO PAULO", "RIO DE JANEIRO"}
+BAR_SIZES = {"compact", "normal", "large"}
 # Rail icon styles packaged in the MOD//CAST TV app (0.173). An icon pack names one.
 ICON_STYLES = {"dots", "clear", "lines", "pixel", "ink", "halftone", "scan", "chrome", "spectrum"}
 BAR = {"weather", "feed", "lamps", "clock", "launch", "brand"}
@@ -69,6 +73,9 @@ def validate_props(kind, props):
         if kind == "checklist" and isinstance(words, str):
             words = words.replace("\n", " ")
         require(short(words, {"checklist": 240, "score": 24}.get(kind, 80)), "Invalid text")
+    if kind == "worldclock" and "cities" in props:
+        names = props["cities"].split(",") if isinstance(props["cities"], str) else []
+        require(1 <= len(names) <= 4 and all(n.strip().upper() in CITIES for n in names), "Choose up to four World clocks cities")
     if kind == "image":
         uri = props.get("uri")
         require(short(uri, 120) and re.fullmatch(r"pkg:/images/[a-zA-Z0-9_/-]+\.(png|jpg)", uri),
@@ -91,7 +98,8 @@ def validate(source):
         head, marker, tail = line.partition("{")
         props = json.loads(marker + tail, object_pairs_hook=unique) if marker else {}
         if head.strip() == "Bar":
-            require(bar is None and props and props.keys() <= BAR | {"dock"}, f"Invalid bar on line {n}")
+            require(bar is None and props and props.keys() <= BAR | {"dock", "size"}, f"Invalid bar on line {n}")
+            require(props.get("size", "normal") in BAR_SIZES, "Bar size is compact, normal or large")
             dock = props.get("dock", "top")
             require(dock in ("top", "left", "right"), "Invalid dock")
             require(all(type(props[k]) is bool for k in props.keys() & BAR), "Invalid bar toggle")
@@ -122,7 +130,7 @@ def validate(source):
 
 def generate(root=ROOT):
     index = json.loads((root / "plugins.json").read_text(), object_pairs_hook=unique)
-    require(isinstance(index, dict) and 1 <= len(index) <= 64, "Expected 1 to 64 entries")
+    require(isinstance(index, dict) and 1 <= len(index) <= 128, "Expected 1 to 128 entries")
     require(set(index) == {p.stem for p in (root / "plugins").glob("*.rat")}, "Files and index disagree")
     plugins = []
     for slug, info in index.items():

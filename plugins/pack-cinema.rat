@@ -1,0 +1,8 @@
+RAT 2
+Module Scene
+Title Cinema companion
+Bar {"dock":"top"}
+Add video pip 44 208 832 472 {"border":2}
+Add program nowcard 884 208 352 232 {}
+Add time lcd 884 448 352 112 {"format":"12"}
+Add open-watch tile 884 568 352 112 {"target":"watch"}

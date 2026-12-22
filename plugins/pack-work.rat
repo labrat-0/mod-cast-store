@@ -1,0 +1,8 @@
+RAT 2
+Module Scene
+Title Workplace
+Bar {"dock":"top"}
+Add schedule agenda 44 208 472 472 {"border":1}
+Add zones worldclock 524 208 712 232 {"cities":"LOCAL,NEW YORK,BERLIN","border":1}
+Add timer focus 524 448 352 232 {"minutes":50,"size":48,"border":2}
+Add outcomes checklist 884 448 352 232 {"text":"[ ] Pick one outcome\n[ ] Block distractions\n[ ] Share a draft\n[ ] Book a follow-up","role":"text","size":22}

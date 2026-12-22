@@ -14,3 +14,17 @@ Six store layouts reinterpret ideas from public widgets in the [OmaLauncher widg
 Market watch takes its idea from `martinwozenilek/markets` (MIT). Its quotes come from the TV's own top-bar market feed, so the widget makes no requests of its own.
 
 OmaLauncher widgets run on a phone and accept touch. MOD//CAST layouts run on a Roku that has a remote but no touch input, so the agent or a destination tile does the work that a tap does there.
+
+## Workspace mod packs
+
+The pack designs use three patterns from other projects.
+
+* [OmaLauncher’s OWL library](https://github.com/SimonSchubert/omarchy-widgets) includes calendar, focus, world clock and checklist widgets. Workplace combines these functions using the TV calendar, local countdown and editable checklist. Daylight field desk and Market sessions use the TV’s zone database.
+* [Omarchy Menu Sysmon](https://plugins.omarchy.org/plugin.html?id=rfaile313.menu-sysmon) keeps health signals close to the controls that need them. Service desk and Release desk use MOD//CAST’s service status tool. Neither requests access to host metrics or runs commands.
+* [Home Assistant dashboard cards](https://www.home-assistant.io/dashboards/cards) combine independent cards into resizable views. The store editor uses that approach to swap one component at a time and retain its grid position. It exports plain RAT 2.
+
+The site preview uses illustrative information. All installed live data comes from the viewer’s TV. Game scores are manual. Video slots display the existing docked player. None of these layouts includes third-party code or asks for credentials.
+
+## Storefront
+
+[Raycast Store](https://www.raycast.com/store) informed search and featured discovery. [Home Assistant Sections](https://www.home-assistant.io/dashboards/sections/) informed grouped controls and previews. Cover illustrations are separate from the device layout. The preview reuses the MOD//CAST pond, koi, pet and plant assets. The horizon is the supplied synth-horizon wallpaper. The launch cover uses the packaged SpaceX photograph spacex-0.jpg (SpaceX, CC0). Space Grotesk is bundled under the SIL Open Font License in assets/fonts/SPACE-LICENSE.txt.

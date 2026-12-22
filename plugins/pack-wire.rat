@@ -1,0 +1,8 @@
+RAT 2
+Module Scene
+Title News monitor
+Bar {"dock":"top"}
+Add video pip 44 208 832 472 {"border":2}
+Add utc utc 884 208 352 112 {"size":32}
+Add updates headlines 884 328 352 232 {"size":20,"role":"text"}
+Add open-latest tile 884 568 352 112 {"target":"latest"}

@@ -1,0 +1,8 @@
+RAT 2
+Module Scene
+Title Daylight field desk
+Bar {"dock":"top"}
+Add zones worldclock 44 208 1192 232 {"cities":"LOS ANGELES,SAO PAULO,NEW DELHI,SYDNEY","border":1}
+Add light sunmoon 44 448 592 232 {"size":24}
+Add weather weather 644 448 352 232 {"size":24}
+Add open-cams tile 1004 448 232 232 {"target":"cams"}
