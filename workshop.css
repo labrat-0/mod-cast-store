@@ -40,4 +40,4 @@ body:has(#bench[open]) {overflow:hidden}
 .w.nowcard {font-size:1.45cqw!important}
 .packrail {position:absolute;top:12.22%;left:3.4375%;display:flex;gap:.625cqw}
 .packrail img {width:8.75cqw;height:8.75cqw;padding:1.8cqw;background:#10161b;border:1px solid #263138;border-radius:.8cqw}
-.w.agenda {font-size:1.88cqw!important;white-space:pre;line-height:2.25}
+.w.agenda {font-size:1.65cqw!important;white-space:pre-line;line-height:1.8}

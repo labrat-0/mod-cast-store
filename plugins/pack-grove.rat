@@ -1,0 +1,8 @@
+RAT 2
+Module Scene
+Title Quiet Studio
+Bar {"dock":"right","wallpaper":"forest-mist","feed":false,"lamps":false,"launch":false}
+Add block focus 764 208 352 232 {"minutes":40,"size":72,"border":2}
+Add finish checklist 764 448 352 232 {"text":"[ ] Close inbox\n[ ] Draft one page\n[ ] Save next step","role":"text","size":24}
+Add next-up event 164 568 472 112 {"size":26}
+Add sound tile 164 208 232 112 {"target":"radio-tuner"}

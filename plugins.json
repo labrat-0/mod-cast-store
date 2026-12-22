@@ -1,4 +1,10 @@
 {
+  "pack-dusk": {"summary": "Check the sky and your next commitment over Los Angeles. Open Weather or Calendar for the full picture.", "version": "1.0.0", "category": "full-screen"},
+  "pack-orbit": {"summary": "Watch the launch countdown over a real Starlink arc. Open Space for the mission schedule or UTC for world clocks.", "version": "1.0.0", "category": "full-screen"},
+  "pack-handoff": {"summary": "Coordinate LA and Tokyo. Check both clocks, review the next meeting and open the calendar before a handoff.", "version": "1.0.0", "category": "full-screen"},
+  "pack-grove": {"summary": "Start a 40 minute work block. Keep the next event and a short finish list visible. Open the list full screen.", "version": "1.0.0", "category": "full-screen"},
+  "pack-coast": {"summary": "Read daylight, weather and local time at a glance. Open live cameras for a view outside.", "version": "1.0.0", "category": "full-screen"},
+  "pack-sessions": {"summary": "Follow market quotes, compare New York and Tokyo and open Markets for the charts. Review upcoming events below.", "version": "1.0.0", "category": "full-screen"},
   "pond": {"summary": "Three koi and a clock", "version": "1.1.0", "category": "pets"},
   "desk": {"summary": "Focus timer, checklist and date", "version": "1.1.0", "category": "productivity"},
   "studio": {"summary": "Left bar, video PiP, now playing and weather", "version": "1.1.0", "category": "media"},

@@ -28,3 +28,13 @@ The site preview uses illustrative information. All installed live data comes fr
 ## Storefront
 
 [Raycast Store](https://www.raycast.com/store) informed search and featured discovery. [Home Assistant Sections](https://www.home-assistant.io/dashboards/sections/) informed grouped controls and previews. Cover illustrations are separate from the device layout. The preview reuses the MOD//CAST pond, koi, pet and plant assets. The horizon is the supplied synth-horizon wallpaper. The launch cover uses the packaged SpaceX photograph spacex-0.jpg (SpaceX, CC0). Space Grotesk is bundled under the SIL Open Font License in assets/fonts/SPACE-LICENSE.txt.
+
+## Workspace photographs
+
+The web previews reuse the same cropped JPEGs as the TV. The original photographers and licenses follow.
+
+* [Downtown LA at Sunset](https://commons.wikimedia.org/wiki/File:Downtown_LA_at_Sunset..jpg) by Kevin Stanchfield, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
+* [Downtown Los Angeles at Night](https://commons.wikimedia.org/wiki/File:Downtown_Los_Angeles_at_Night.jpg) by Camiloarenivar, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The cropped night wallpaper retains the same license.
+* Starlink night arc by Charles & Maggie Boyer, Falcon Heavy first launch and Falcon 9 long exposure by SpaceX, CC0 via Wikimedia Commons.
+
+Aurora, Deep Ocean, Ember, Forest Mist, Ice, Nebula, Neon Dusk and Synth Horizon come from the supplied MOD//CAST generic wallpaper collection.

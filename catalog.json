@@ -2,6 +2,54 @@
   "spec": 1,
   "plugins": [
     {
+      "id": "pack-dusk",
+      "title": "Golden Hour",
+      "summary": "Check the sky and your next commitment over Los Angeles. Open Weather or Calendar for the full picture.",
+      "version": "1.0.0",
+      "category": "full-screen",
+      "source": "RAT 2\nModule Scene\nTitle Golden Hour\nBar {\"dock\":\"top\",\"wallpaper\":\"dtla-sunset\",\"feed\":false,\"lamps\":false,\"launch\":false}\nAdd local lcd 44 208 472 232 {\"format\":\"12\"}\nAdd outlook weather 44 448 472 112 {\"size\":32}\nAdd next-up event 44 568 472 112 {\"size\":26}\nAdd daylight sunmoon 884 568 352 112 {\"size\":19}\n"
+    },
+    {
+      "id": "pack-orbit",
+      "title": "Night Launch",
+      "summary": "Watch the launch countdown over a real Starlink arc. Open Space for the mission schedule or UTC for world clocks.",
+      "version": "1.0.0",
+      "category": "full-screen",
+      "source": "RAT 2\nModule Scene\nTitle Night Launch\nBar {\"dock\":\"right\",\"wallpaper\":\"spacex-3\",\"feed\":false,\"lamps\":false,\"launch\":false}\nAdd liftoff launch 164 208 352 232 {\"size\":38}\nAdd mission-time utc 164 448 352 112 {\"size\":34}\nAdd missions tile 164 568 352 112 {\"target\":\"space\"}\nAdd view tile 884 568 232 112 {\"target\":\"cams\"}\n"
+    },
+    {
+      "id": "pack-handoff",
+      "title": "Pacific Handoff",
+      "summary": "Coordinate LA and Tokyo. Check both clocks, review the next meeting and open the calendar before a handoff.",
+      "version": "1.0.0",
+      "category": "full-screen",
+      "source": "RAT 2\nModule Scene\nTitle Pacific Handoff\nBar {\"dock\":\"left\",\"wallpaper\":\"dtla-night\",\"feed\":false,\"lamps\":false,\"launch\":false}\nAdd zones worldclock 644 208 472 232 {\"cities\":\"LOS ANGELES,TOKYO\"}\nAdd meetings agenda 644 448 472 232 {}\nAdd handoff checklist 164 448 352 232 {\"text\":\"[ ] Share notes\\n[ ] Name owner\\n[ ] Set follow-up\",\"size\":24,\"role\":\"text\"}\nAdd window dayprogress 164 208 352 112 {\"size\":24}\n"
+    },
+    {
+      "id": "pack-grove",
+      "title": "Quiet Studio",
+      "summary": "Start a 40 minute work block. Keep the next event and a short finish list visible. Open the list full screen.",
+      "version": "1.0.0",
+      "category": "full-screen",
+      "source": "RAT 2\nModule Scene\nTitle Quiet Studio\nBar {\"dock\":\"right\",\"wallpaper\":\"forest-mist\",\"feed\":false,\"lamps\":false,\"launch\":false}\nAdd block focus 764 208 352 232 {\"minutes\":40,\"size\":72,\"border\":2}\nAdd finish checklist 764 448 352 232 {\"text\":\"[ ] Close inbox\\n[ ] Draft one page\\n[ ] Save next step\",\"role\":\"text\",\"size\":24}\nAdd next-up event 164 568 472 112 {\"size\":26}\nAdd sound tile 164 208 232 112 {\"target\":\"radio-tuner\"}\n"
+    },
+    {
+      "id": "pack-coast",
+      "title": "Aurora Watch",
+      "summary": "Read daylight, weather and local time at a glance. Open live cameras for a view outside.",
+      "version": "1.0.0",
+      "category": "full-screen",
+      "source": "RAT 2\nModule Scene\nTitle Aurora Watch\nBar {\"dock\":\"left\",\"wallpaper\":\"aurora\",\"feed\":false,\"lamps\":false,\"launch\":false}\nAdd dial analog 164 208 232 232 {\"seconds\":false}\nAdd outlook weather 164 448 352 112 {\"size\":27}\nAdd outside tile 164 568 352 112 {\"target\":\"cams\"}\nAdd almanac sunmoon 644 448 472 232 {\"size\":24}\n"
+    },
+    {
+      "id": "pack-sessions",
+      "title": "After Hours",
+      "summary": "Follow market quotes, compare New York and Tokyo and open Markets for the charts. Review upcoming events below.",
+      "version": "1.0.0",
+      "category": "full-screen",
+      "source": "RAT 2\nModule Scene\nTitle After Hours\nBar {\"dock\":\"top\",\"wallpaper\":\"synth-horizon\",\"feed\":false,\"lamps\":false,\"launch\":false}\nAdd quotes markets 764 208 472 232 {\"size\":32}\nAdd zones worldclock 764 448 472 232 {\"cities\":\"NEW YORK,TOKYO\"}\nAdd close event 44 568 472 112 {\"size\":26}\nAdd date date 44 208 352 112 {\"size\":28}\n"
+    },
+    {
       "id": "pond",
       "title": "Koi window",
       "summary": "Three koi and a clock",

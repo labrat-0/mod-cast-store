@@ -22,6 +22,7 @@ CATEGORIES = {"bar", "dev", "finance", "full-screen", "games", "home", "icons", 
 # The TV's World clocks cities (ToolFeatures.brs worldClockZones), for worldclock widgets.
 CITIES = {"LOCAL", "UTC", "BERLIN", "TOKYO", "SYDNEY", "NEW YORK", "CHICAGO", "DENVER", "PHOENIX", "LOS ANGELES",
           "ANCHORAGE", "HONOLULU", "MOSCOW", "NEW DELHI", "HANOI", "BEIJING", "SAO PAULO", "RIO DE JANEIRO"}
+WALLPAPERS = ['profile', 'dtla-night', 'dtla-sunset', 'spacex-0', 'spacex-3', 'spacex-6', 'aurora', 'deep-ocean', 'ember', 'forest-mist', 'ice', 'nebula', 'neon-dusk', 'synth-horizon']
 BAR_SIZES = {"compact", "normal", "large"}
 # Rail icon styles packaged in the MOD//CAST TV app (0.173). An icon pack names one.
 ICON_STYLES = {"dots", "clear", "lines", "pixel", "ink", "halftone", "scan", "chrome", "spectrum"}
@@ -98,8 +99,9 @@ def validate(source):
         head, marker, tail = line.partition("{")
         props = json.loads(marker + tail, object_pairs_hook=unique) if marker else {}
         if head.strip() == "Bar":
-            require(bar is None and props and props.keys() <= BAR | {"dock", "size"}, f"Invalid bar on line {n}")
+            require(bar is None and props and props.keys() <= BAR | {"dock", "size", "wallpaper"}, f"Invalid bar on line {n}")
             require(props.get("size", "normal") in BAR_SIZES, "Bar size is compact, normal or large")
+            require(props.get("wallpaper", "profile") in WALLPAPERS, "Unknown workspace wallpaper")
             dock = props.get("dock", "top")
             require(dock in ("top", "left", "right"), "Invalid dock")
             require(all(type(props[k]) is bool for k in props.keys() & BAR), "Invalid bar toggle")
@@ -118,8 +120,9 @@ def validate(source):
         widgets.append(dict(id=ident, type=kind, x=x, y=y, w=w, h=h, props=props))
     # A bar mod (0.173) is a layout with only its Bar line.
     require((widgets or bar) and len(widgets) <= 12, "Include 1 to 12 widgets, or a Bar line")
+    side, top = {"normal": (128,48), "compact": (109,41), "large": (154,58)}[(bar or {}).get("size","normal")]
     for w in widgets:
-        require({"left": w["x"] >= 224, "right": w["x"] + w["w"] <= 1056, "top": w["y"] >= 48}[dock],
+        require({"left": w["x"] >= side, "right": w["x"] + w["w"] <= 1280-side, "top": w["y"] >= top}[dock],
                 f"{w['id']} overlaps the bar")
     scene = dict(spec=1, widgets=widgets)
     if bar:

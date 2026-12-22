@@ -1,0 +1,8 @@
+RAT 2
+Module Scene
+Title After Hours
+Bar {"dock":"top","wallpaper":"synth-horizon","feed":false,"lamps":false,"launch":false}
+Add quotes markets 764 208 472 232 {"size":32}
+Add zones worldclock 764 448 472 232 {"cities":"NEW YORK,TOKYO"}
+Add close event 44 568 472 112 {"size":26}
+Add date date 44 208 352 112 {"size":28}

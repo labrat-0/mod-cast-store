@@ -46,6 +46,13 @@ function customize(plugin) {
   function controls() {
     fields.replaceChildren();selector.replaceChildren();
     field('Layout title',title,v=>title=v,null,true).maxLength=22;
+    if(!icons){
+      field('Workspace wallpaper',draft.bar?.wallpaper||'unchanged',v=>{
+        if(v==='unchanged'){
+          if(draft.bar){delete draft.bar.wallpaper;if(!Object.keys(draft.bar).length)draft.bar=null}
+        }else{draft.bar??={};draft.bar.wallpaper=v}
+      },['unchanged',...wallpapers],true);
+    }
     if(icons){
       field('Rail style',style,v=>style=v,plugins.filter(p=>p.source.includes('Module Icons')).map(p=>p.source.split('\n')[3].slice(6)),true);
       return;
@@ -113,7 +120,7 @@ function customize(plugin) {
     if(!/^[A-Za-z0-9][A-Za-z0-9 -]{0,21}$/.test(title))return 'Start the title with a letter or digit. Use up to 22 letters, digits, spaces or dashes.';
     const ws=draft.widgets;
     if(ws.filter(w=>w.type==='pip').length>1)return 'Only one video can play at a time.';
-    const side=({compact:190,large:269})[draft.bar?.size]||224;
+    const side=({compact:109,large:154})[draft.bar?.size]||128;
     for(const w of ws){
       const p=w.props;
       if(w.x+w.w>1280||w.y+w.h>720)return w.id+' extends outside the screen.';
@@ -139,7 +146,7 @@ function customize(plugin) {
       node.classList.toggle('chosen',i===selected);
       node.onclick=()=>{selected=i;controls();draw()};
     });
-    preview.replaceChildren(canvas);
+    preview.replaceChildren(canvas,artCredit(draft.bar?.wallpaper));
     const lines=['RAT 2',icons?'Module Icons':'Module Scene','Title '+title];
     if(icons)lines.push('Style '+style);
     if(draft.bar)lines.push('Bar '+JSON.stringify(draft.bar));

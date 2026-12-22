@@ -6,7 +6,9 @@ A local library of TV layouts. Each plugin is one plain UTF-8 `.rat` file. An ag
 
 ## Full workspace mod packs
 
-In Store, choose New workspace and then Mod packs. On the phone use Widgets, Marketplace, Mod packs. A pack docks the bar at the top and fills four rows under the shortcut row. Each pack is one undoable edit. Change a component with the agent or press REPLAY in the workspace to move or resize it.
+In Store, choose New workspace and then Mod packs. On the phone use Widgets, Marketplace, Mod packs. Each pack fits below eight shortcut tiles. Scenic packs can dock the bar on either side and leave space for the wallpaper. Each pack is one undoable edit. Change a component with the agent or press REPLAY in the workspace to move or resize it.
+
+Scenic packs require the TV and phone builds that support Bar.wallpaper. Select a panel in Preview to read its contents and see what OK opens. Enlarge preview on desktop to inspect the TV layout. Choose a wallpaper and then Customize to export your changes. Screens use sample data and the TV uses the active profile’s colors. See [photo credits](REFERENCES.md#workspace-photographs).
 
 Discover shows one featured layout and a short shelf. Use the arrows to step through features. Press **/** to search, or choose **Catalog** and filter by category and format. Bookmark original plugins in **Saved** on this browser. Bookmarks do not save edits.
 
@@ -14,6 +16,12 @@ Open a card to see a sample TV layout and a request to copy into your agent. Try
 
 | Pack | Category | Workspace |
 | --- | --- | --- |
+| [Golden Hour](plugins/pack-dusk.rat) | full-screen | Review the next event, local time and weather over the Los Angeles skyline. |
+| [Pacific Handoff](plugins/pack-handoff.rat) | full-screen | Check LA and Tokyo times and the agenda before handing off work. |
+| [Night Launch](plugins/pack-orbit.rat) | full-screen | Follow a mission countdown, open Space or browse live cameras. |
+| [Quiet Studio](plugins/pack-grove.rat) | full-screen | Work for 40 minutes with three tasks, the next event and the radio tuner nearby. |
+| [Aurora Watch](plugins/pack-coast.rat) | full-screen | Review daylight and the forecast, then open live cameras. |
+| [After Hours](plugins/pack-sessions.rat) | full-screen | Compare city times and open a market chart from a quote. |
 | [Workplace](plugins/pack-work.rat) | full-screen | Plan a work block with your calendar, a 50 minute timer, priority list and the next meeting across time zones. |
 | [Weekly review](plugins/pack-review.rat) | productivity | See the whole month and upcoming events while reviewing goals and choosing the next milestone. |
 | [Release desk](plugins/pack-ship.rat) | dev | Run a deployment with UTC time, service status, a rollout checklist and an elapsed verification clock. |

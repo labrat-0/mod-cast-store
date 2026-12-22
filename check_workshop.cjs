@@ -21,11 +21,39 @@ const assert = require('node:assert/strict');
     await page.waitForSelector('.hero');
     assert.equal(await page.locator('.shelf .entry').count(),5);
     await page.getByText('Preview',{exact:true}).click();
+    await page.locator('.detail .event').click();
+    assert.match(await page.locator('.explain').innerText(),/Calendar/);
+    assert.match(await page.locator('.reading').innerText(),/Project review/);
+    await page.getByText('Enlarge preview',{exact:true}).click();
+    await page.getByText('Show details',{exact:true}).click();
+    await page.locator('.try select').selectOption('spacex-6');
+    await page.locator('.detail .main').click();
+    assert.match(await page.locator('#bench pre').textContent(),/"wallpaper":"spacex-6"/);
+    await page.getByLabel('Workspace wallpaper').selectOption('aurora');
+    assert.match(await page.locator('#bench pre').textContent(),/"wallpaper":"aurora"/);
+    await page.keyboard.press('Escape');
+    await page.getByLabel('Show Night aquarium').click();
+    await page.getByText('Preview',{exact:true}).click();
     await page.locator('.try button').first().click();
     assert.equal(await page.locator('.detail .koi img').count(),1);
     await page.locator('.detail .main').click();
     assert.match(await page.locator('#bench pre').textContent(),/"fish":1/);
     await page.keyboard.press('Escape');
+    const overflow=await page.evaluate(async()=>{
+      const issues=[];
+      for(const p of plugins.filter(p=>parse(p.source).bar?.wallpaper)){
+        details(p);
+        const dialog=document.querySelector('dialog[open]');
+        dialog.classList.add('wide-view');
+        await document.fonts.ready;
+        for(const n of dialog.querySelectorAll('.w,.tvbar,.tvbar .part')){
+          if(n.scrollWidth>n.clientWidth+1||n.scrollHeight>n.clientHeight+1)issues.push(p.id+' '+n.className);
+        }
+        dialog.close();
+      }
+      return issues;
+    });
+    assert.deepEqual(overflow,[]);
     const sources=await page.evaluate(()=>plugins.map(p=>{
       details(p);
       document.querySelector('dialog[open] .main').click();
@@ -38,7 +66,9 @@ const assert = require('node:assert/strict');
     await page.getByText('Mod packs',{exact:true}).click();
     assert.equal(await page.locator('.entry').count(),10);
     await page.getByLabel('Next page').click();
-    assert.equal(await page.locator('.entry').count(),5);
+    assert.equal(await page.locator('.entry').count(),10);
+    await page.getByLabel('Next page').click();
+    assert.equal(await page.locator('.entry').count(),plugins.filter(p=>p.id.startsWith('pack-')).length-20);
     await page.keyboard.press('/');
     await page.keyboard.type('Match broadcast');
     await page.locator('.entry .open').first().click();
@@ -71,6 +101,7 @@ const assert = require('node:assert/strict');
     assert.equal(await page.locator('#bench').evaluate(el=>el.scrollWidth-el.clientWidth),0);
     await page.keyboard.press('Escape');
     await page.locator('nav [data-tab=home]').click();
+    for(let i=0;i<2;i++)await page.getByLabel('Next feature').click();
     await page.locator('.hero .save').click();
     await page.reload();
     await page.waitForSelector('.hero');

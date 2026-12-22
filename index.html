@@ -81,7 +81,7 @@ const RAIL = ['today', 'watch', 'radio', 'academy', 'space', 'tools', 'store', '
 const TARGETS = { store: 'STORE', status: 'STATUS', markets: 'MARKETS', today: 'DAILY', watch: 'WATCH', listen: 'LISTEN', academy: 'LEARN', space: 'SPACE', tools: 'TOOLS',
   settings: 'SETUP', latest: 'LATEST', cams: 'LIVE CAMS', weather: 'WEATHER', clocks: 'WORLD CLOCKS', 'radio-tuner': 'RADIO TUNER', 'music-player': 'MUSIC PLAYER' };
 const SAMPLE = { analog: '', lcd: '21:08', sunmoon: '', clock: '21:08', date: 'MON 21 DEC', weather: '14°  CLOUDY', nowplaying: 'NOW PLAYING', launch: 'T-02:14:00', focus: '25:00', seconds: '00:42',
-  event: 'NEXT · STANDUP 09:30', weekday: 'MONDAY', dayprogress: 'TODAY 63%', yearprogress: '2026 97%',
+  event: '09:30\nProject review', weekday: 'MONDAY', dayprogress: 'TODAY 63%', yearprogress: '2026 97%',
   track: '♪ NOW ON AIR', utc: '05:08 UTC', headlines: 'LIVE FEED', markets: 'NASDAQ / $21,480\n+172.40  +0.81%', pip: '▶ VIDEO', pet: 'RAT', plant: '✿', image: 'PICTURE', panel: '' };
 const CAPTION = { sunmoon: 'SUN & MOON', weather: 'WEATHER', markets: 'MARKETS', utc: 'UTC', headlines: 'LIVE', track: 'ON AIR', launch: 'LAUNCH', event: 'NEXT EVENT',
   dayprogress: 'TODAY', yearprogress: 'THIS YEAR', focus: 'FOCUS', seconds: 'ELAPSED', nowplaying: 'NOW PLAYING' };
@@ -109,13 +109,19 @@ function screen(p, scene) {
   const s = el('div', 'screen');
   s.setAttribute('role', 'img');
   s.setAttribute('aria-label', `Preview of ${p.title} on the TV screen`);
+  const paper = scene.bar?.wallpaper;
+  if(paper && paper!=='profile' && wallpapers.includes(paper)){
+    s.classList.add('scenic');
+    s.style.backgroundImage='linear-gradient(#03060a30,#03060a30),url("'+wallAsset(paper)+'")';
+  }
   const bar = el('div', 'tvbar ' + (scene.dock === 'top' ? 'top' : 'side'));
   if (scene.dock === 'left') bar.style.left = 0; else if (scene.dock === 'right') bar.style.right = 0;
   const scale=({compact:0.85,large:1.2})[scene.bar?.size]||1;
-  const side=Math.round(224*scale)/12.8,top=Math.round(48*scale)/7.2;
+  const side=Math.round(128*scale)/12.8,top=Math.round(48*scale)/7.2;
   if(scene.dock==='top')bar.style.height=top+'%';
   else bar.style.width=side+'%';
-  bar.style.fontSize=(2.1*scale)+'cqw';
+  bar.style.fontSize=((scene.dock==='top'?1.65:1.36)*scale)+'cqw';
+  if(scene.dock!=='top')bar.style.setProperty('--scale',scale);
   // The bar's six parts, in order, without the ones this layout turns off.
   const on = Object.assign({ brand: true, weather: true, feed: true, lamps: true, launch: true, clock: true }, scene.bar || {});
   const PART = { brand: null, weather: '☀ 14°', feed: 'LIVE · NASDAQ +0.8%', lamps: '● ● ● ●', launch: 'T-2H', clock: '21:08' };
@@ -126,8 +132,9 @@ function screen(p, scene) {
     bar.append(part);
   }
   s.append(bar);
-  if(p.id.startsWith('pack-') && scene.dock==='top' && !scene.widgets.some(w=>w.y<208)){
+  if(p.id.startsWith('pack-') && !scene.widgets.some(w=>w.y<208)){
     const rail=el('div','packrail');
+    if(scene.dock==='left')rail.style.left=(164/12.8)+'%';
     for(const id of RAIL){
       const img=el('img');img.loading='lazy';img.alt='';img.src=asset('assets/icons/clear/rail-'+id+'.png');rail.append(img);
     }
@@ -147,6 +154,11 @@ function screen(p, scene) {
     const n = el('div', 'w ' + w.type);
     n.style.left = (w.x / 12.8) + '%'; n.style.top = (w.y / 7.2) + '%';
     n.style.width = (w.w / 12.8) + '%'; n.style.height = (w.h / 7.2) + '%';
+    if(w.type==='tile'){
+      const symbol=el('img','target-icon');symbol.alt='';
+      const dest=({latest:'today',cams:'watch','radio-tuner':'radio','music-player':'radio',listen:'radio'})[props.target]||props.target;
+      symbol.src=asset('assets/icons/clear/rail-'+(RAIL.includes(dest)?dest:'tools')+'.png');n.append(symbol);
+    }
     const size = Math.max(16, Math.min(120, props.size || (w.type === 'clock' ? 48 : 22)));
     n.style.fontSize = (size / 12.8 * .82) + 'cqw';
     const role = props.role || 'ink';
@@ -161,6 +173,7 @@ function screen(p, scene) {
     if (w.type === 'clock' && props.format === '12') text = '9:08 PM';
     if (w.type === 'lcd') text = (props.format === '12' ? '\u00a09:08' : '21:08') + (props.seconds ? ':42' : '');
     if (w.type === 'analog') text = '';
+    if (w.type === 'launch' && w.w<400)text='T−02:14:00';
     if (w.type === 'sunmoon') text = 'SUNRISE 06:55  SUNSET 16:47\nDaylight left 4h 47m\nMOON Waxing gibbous 78%';
     if (w.type === 'lcd') {
       // The TV fills the box with the digits; so does the preview.
@@ -200,6 +213,11 @@ function screen(p, scene) {
         const zone = zones[cityList.indexOf(city.trim().toUpperCase())]||undefined;
         const time = new Intl.DateTimeFormat('en-GB',{hour:'2-digit', minute:'2-digit',timeZone:zone}).format(new Date());
         const cityNode = el('span',null,city.trim()+'\n');
+        if(w.h>=200){
+          const dial=el('i','face'),[hour,minute]=time.split(':').map(Number);
+          dial.style.setProperty('--hour',(hour*30+minute/2)+'deg');dial.style.setProperty('--minute',(minute*6)+'deg');
+          cityNode.prepend(dial);
+        }
         cityNode.append(el('b',null,time));strip.append(cityNode);
       }
       n.append(strip);

@@ -24,8 +24,31 @@ function action(label,fn,cls='action',symbol,only=false){
 const named=p=>p.title.replace(/\b\w/g,v=>v.toUpperCase());
 const isPack=p=>p.id.startsWith('pack-');
 const kind=p=>isPack(p)?'Mod pack':p.category==='icons'?'Icon set':p.category==='bar'?'Bar mod':'Layout';
-const popular=['focus','pack-radio','world-desk','night-lcd','pack-countdown'];
-const features=['pack-night','pack-work','pack-radio','pack-countdown','night-lcd'];
+const wallpapers=['profile','dtla-night','dtla-sunset','spacex-0','spacex-3','spacex-6','aurora','deep-ocean','ember','forest-mist','ice','nebula','neon-dusk','synth-horizon'];
+const wallAsset=id=>asset('assets/art/'+({'spacex-0':'rocket','synth-horizon':'horizon'}[id]||id)+'.jpg');
+const credits={
+ 'dtla-sunset':['Kevin Stanchfield','CC BY 2.0','Downtown_LA_at_Sunset..jpg','by/2.0'],
+ 'dtla-night':['Camiloarenivar','CC BY-SA 4.0','Downtown_Los_Angeles_at_Night.jpg','by-sa/4.0'],
+ 'spacex-3':['Charles & Maggie Boyer','CC0'],
+ 'spacex-0':['SpaceX','CC0'],'spacex-6':['SpaceX','CC0']
+};
+function artCredit(id){
+ const c=credits[id],line=el('small','credit');
+ if(c){
+   const [name,license,file,path]=c;
+   if(!file)line.textContent=name+' · '+license;
+   else{
+     const source=el('a',null,name),terms=el('a',null,license);
+     source.href='https://commons.wikimedia.org/wiki/File:'+file;
+     terms.href='https://creativecommons.org/licenses/'+path+'/';
+     for(const link of [source,terms]){link.target='_blank';link.rel='noopener'}
+     line.append('Photo · ',source,' · ',terms,' · TV crop');
+   }
+ }
+ return line;
+}
+const popular=['pack-orbit','pack-handoff','pack-grove','pack-coast','pack-sessions'];
+const features=['pack-dusk','pack-orbit','pack-coast','pack-night','pack-work'];
 const stories={
  'pack-night':'A living koi pond, an analog clock and the next event on your calendar. Built for a quieter evening.',
  'pack-work':'Set a focus timer, check off priorities and see your meetings alongside three city clocks.',
@@ -60,7 +83,11 @@ function art(p,large=false){
  const id=p.id;const scene=parse(p.source);
  const image=(file,cls='cover')=>{const pic=el('img',cls);pic.src=asset('assets/art/'+file);pic.alt='';a.append(pic)};
  function graphic(content){const g=document.createElementNS('http://www.w3.org/2000/svg','svg');g.classList.add('graphic');g.setAttribute('viewBox','0 0 360 200');g.innerHTML=content;a.append(g)}
- if(['pack-night','aquarium','pond'].includes(id)){a.classList.add('fishart');image('koi.svg')}
+ if(scene.bar?.wallpaper){
+   a.classList.add('landscape');
+   if(large){const pic=el('img','cover');pic.src=wallAsset(scene.bar.wallpaper);pic.alt='';a.append(pic)}
+   else a.append(previewScreen(p,scene));
+ }else if(['pack-night','aquarium','pond'].includes(id)){a.classList.add('fishart');image('koi.svg')}
  else if(['night-lcd','lcd-clock','night','quiet'].includes(id)){
    image('horizon.jpg');const t=el('strong','poster digital',localTime());a.append(t);
  }else if(['pack-radio','listening-room','sound','airplay'].includes(id)){
@@ -141,7 +168,10 @@ function hero(){
    if(label)Array.from(next.querySelectorAll('button')).find(b=>b.getAttribute('aria-label')===label)?.focus({preventScroll:true});
  };
  features.forEach((id,i)=>{const dot=action('Show '+(plugins.find(x=>x.id===id)?.title||id),()=>choose(i),'dot',null,true);dot.setAttribute('aria-current',String(i===featured));dots.append(dot)});
- area.append(cover,body,dots,pager(featured,features.length,choose,false));return area;
+ area.append(cover,body,dots,pager(featured,features.length,choose,false));
+ const credit=artCredit(parse(p.source).bar?.wallpaper);
+ if(credit.hasChildNodes())area.append(credit);
+ return area;
 }
 function entry(p){
  const c=el('article','entry'),open=action('',()=>details(p),'open');
@@ -224,19 +254,59 @@ function details(p){
  const d=sheet(named(p)),scene=parse(p.source),view=el('div','view'),stage=el('section'),info=el('section');
  d.style.setProperty('--c',HUES[p.category]||'#ff774f');
  const types=new Set(scene.widgets.map(w=>w.type));
- const note=el('small',null,'TV layout · Sample data · Changes stay in this preview until you customize.');
- stage.append(el('div'),note);
- const draw=()=>stage.firstChild.replaceWith(previewScreen(p,scene));
+ const note=el('small',null,'TV layout · Sample data · Preview changes carry over to Customize.');
+ const explain=el('div','explain');
+ const routes={weather:'Weather',sunmoon:'Weather',markets:'Markets',headlines:'Service status',analog:'World clocks',clock:'World clocks',lcd:'World clocks',utc:'World clocks',worldclock:'World clocks',agenda:'Calendar',event:'Calendar',month:'Calendar',weekday:'Calendar',date:'Calendar'};
+ const examples={weather:'Review the forecast and open nearby live cameras.',sunmoon:'Review the forecast and daylight conditions.',markets:'Browse market groups and inspect the price chart.',agenda:'Review your day and manage events.',event:'Review upcoming appointments.',worldclock:'Compare local times across cities.',focus:'See the remaining time from across the room.',checklist:'Read your entire list. Ask the agent to check off a task.',launch:'Enlarge the countdown. Open Space for mission details.',tile:'Open this destination with the TV remote.'};
+ let active='';
+ explain.setAttribute('aria-live','polite');
+ function showAction(w,node){
+   active=w.id;
+   const value=Array.from(node.querySelectorAll(':scope > span:not(.k,.sky,.moon,.dotbar,.ghost),.zone-strip>span')).map(part=>part.textContent.trim()).filter(Boolean).join('   ·   ');
+
+   const target=w.type==='tile'?TARGETS[w.props.target]:routes[w.type]||(['track','nowcard','nowplaying'].includes(w.type)?'Music player during playback':'Full screen');
+   explain.replaceChildren(el('div','reading',value),el('strong',null,'OK  →  '+target),el('div',null,examples[w.type]||'Use the TV remote to open this panel.'));
+ }
+ const selectable=scene.widgets.filter(w=>!['panel','pip'].includes(w.type));
+ if(selectable.length)explain.textContent='Select a panel to see what OK opens on the TV.';
+
+ const expand=action('Enlarge preview',()=>{
+   const wide=d.classList.toggle('wide-view');expand.textContent=wide?'Show details':'Enlarge preview';
+   expand.setAttribute('aria-pressed',String(wide));d.scrollTop=0;
+ },'browse');
+ const toolbar=el('div','preview-tools');toolbar.append(note,expand);
+ const attribution=el('div');
+ stage.append(el('div'),toolbar,explain,attribution);
+ const draw=()=>{
+   const canvas=previewScreen(p,scene);
+   if(selectable.length)canvas.setAttribute('role','group');
+   canvas.querySelectorAll('.w').forEach((node,i)=>{
+     const w=scene.widgets[i];if(!selectable.includes(w))return;
+     node.setAttribute('role','button');node.tabIndex=0;node.setAttribute('aria-label','Open '+w.id);
+     node.onclick=()=>{canvas.querySelector('.picked')?.classList.remove('picked');node.classList.add('picked');showAction(w,node)};
+     if(active===w.id)node.click();
+     node.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();node.click()}};
+   });
+   stage.firstChild.replaceWith(canvas);
+   attribution.replaceChildren(artCredit(scene.bar?.wallpaper));
+ };
  draw();
  const buttons=el('div','buttons');
  buttons.append(action('Customize',()=>{
-   const source=p.source.replace(/^Add [^\n]+/gm,line=>{
+   const source=p.source.replace(/^Bar .+$/m,()=> 'Bar '+JSON.stringify(scene.bar)).replace(/^Add [^\n]+/gm,line=>{
      const w=scene.widgets.find(item=>item.id===line.split(/\s+/)[1]);
      return line.split('{')[0].trimEnd()+' '+JSON.stringify(w.props);
    });
    d.close();customize({...p,source});
  },'action main','tune'),save(p,'action'));
  info.append(el('div','eyebrow',p.category+' / '+kind(p)),el('p',null,p.summary),buttons);
+ if(scene.bar?.wallpaper){
+   const swap=el('div','try'),label=el('label',null,'Wallpaper '),pick=el('select');
+   for(const wall of wallpapers)pick.add(new Option(wall.replaceAll('-',' '),wall));
+   pick.value=scene.bar.wallpaper;
+   pick.onchange=()=>{scene.bar.wallpaper=pick.value;draw()};
+   label.append(pick);swap.append(label);stage.append(swap);
+ }
  const tips=[
  ['pip','Start a video separately and dock it. The video slot positions the playing stream.'],
  ['score','Scores are manual. Try “Add one point to Home.”'],
