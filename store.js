@@ -256,7 +256,7 @@ function details(p){
  const types=new Set(scene.widgets.map(w=>w.type));
  const note=el('small',null,'TV layout · Sample data · Preview changes carry over to Customize.');
  const explain=el('div','explain');
- const routes={weather:'Weather',sunmoon:'Weather',markets:'Markets',headlines:'Service status',analog:'World clocks',clock:'World clocks',lcd:'World clocks',utc:'World clocks',worldclock:'World clocks',agenda:'Calendar',event:'Calendar',month:'Calendar',weekday:'Calendar',date:'Calendar'};
+ const routes={weather:'Weather',sunmoon:'Weather',markets:'Markets',headlines:'Service status',analog:'World clocks',clock:'World clocks',lcd:'World clocks',utc:'World clocks',worldclock:'World clocks',agenda:'Calendar',event:'Calendar',month:'Calendar',weekday:'Calendar',date:'Calendar',mission:'Mission control',flight:'The launch',tuner:'Radio tuner',cam:'The live video',spacestats:'Space analytics'};
  const examples={weather:'Review the forecast and open nearby live cameras.',sunmoon:'Review the forecast and daylight conditions.',markets:'Browse market groups and inspect the price chart.',agenda:'Review your day and manage events.',event:'Review upcoming appointments.',worldclock:'Compare local times across cities.',focus:'See the remaining time from across the room.',checklist:'Read your entire list. Ask the agent to check off a task.',launch:'Enlarge the countdown. Open Space for mission details.',tile:'Open this destination with the TV remote.'};
  let active='';
  explain.setAttribute('aria-live','polite');

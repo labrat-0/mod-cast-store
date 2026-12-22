@@ -15,9 +15,12 @@ TARGETS = {"store", "status", "markets", "today", "watch", "listen", "academy", 
 EXTRA = {
     "clock": {"format", "seconds"}, "analog": {"seconds"}, "worldclock": {"cities"}, "lcd": {"format", "seconds"}, "focus": {"minutes"},
     "tile": {"target"}, "quote": {"text"}, "text": {"text"}, "checklist": {"text"}, "score": {"text", "value"}, "pet": {"name"}, "plant": {"name"},
-    "koi": {"fish", "pond"}, "image": {"uri"}, "panel": set(), "pip": set(), "custom": {"draw", "open"}
+    "koi": {"fish", "pond"}, "image": {"uri"}, "panel": set(), "pip": set(),
+    # 0.175: the TV's tools as widgets.
+    "mission": set(), "flight": set(), "tuner": set(), "spacestats": set(), "cam": {"city"},
+    "custom": {"draw", "open"}
 }
-MINIMUM = {"custom": (112, 80), "worldclock": (232, 112), "agenda": (232, 112), "nowcard": (352, 112), "analog": (96, 96), "lcd": (160, 56), "sunmoon": (232, 112), "tile": (88, 80), "pip": (160, 90), "pet": (40, 64), "plant": (40, 64), "koi": (96, 64)}
+MINIMUM = {"custom": (112, 80), "mission": (352, 112), "flight": (232, 232), "tuner": (352, 112), "spacestats": (352, 112), "cam": (232, 112), "worldclock": (232, 112), "agenda": (232, 112), "nowcard": (352, 112), "analog": (96, 96), "lcd": (160, 56), "sunmoon": (232, 112), "tile": (88, 80), "pip": (160, 90), "pet": (40, 64), "plant": (40, 64), "koi": (96, 64)}
 CATEGORIES = {"bar", "dev", "finance", "full-screen", "games", "home", "icons", "media", "news", "pets",
               "productivity", "sport", "system", "time", "world"}
 # The TV's World clocks cities (ToolFeatures.brs worldClockZones), for worldclock widgets.
@@ -123,6 +126,9 @@ def validate_props(kind, props):
         if kind == "checklist" and isinstance(words, str):
             words = words.replace("\n", " ")
         require(short(words, {"checklist": 240, "score": 24}.get(kind, 80)), "Invalid text")
+    if kind == "cam" and "city" in props:
+        # The TV shows its nearest cam when it has none in this city.
+        require(isinstance(props["city"], str) and re.fullmatch(r"[A-Za-z][A-Za-z .'-]{0,23}", props["city"]), "Name one Live cams city")
     if kind == "worldclock" and "cities" in props:
         names = props["cities"].split(",") if isinstance(props["cities"], str) else []
         require(1 <= len(names) <= 4 and all(n.strip().upper() in CITIES for n in names), "Choose up to four World clocks cities")
