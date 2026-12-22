@@ -144,6 +144,24 @@ class CatalogTests(unittest.TestCase):
         self.assertTrue({"tile", "event", "seconds", "weekday", "quote", "month",
                          "dayprogress", "yearprogress", "track", "utc", "headlines"} <= types)
 
+    def test_custom_widgets(self):
+        def build(draw, more=None, size="472 232"):
+            props = json.dumps({"draw": draw} | (more or {}))
+            return validate(f"RAT 2\nModule Scene\nTitle Test\nAdd x custom 44 208 {size} {props}")
+        good = ["text 0 0 100 20 muted RACE DAY", "text 0 22 70 40 ink {until:2026-12-31} {clock}",
+                "ring 72 20 28 50 good day", "bar 0 88 100 10 warn 40", "lamp 90 0 10 14 bad", "icon 0 60 10 20 watch"]
+        self.assertEqual(build(good, {"open": "clocks"}), "Test")
+        for part in ["script 0 0 10 10 ink", "text 0 0 101 10 ink Hi", "text 0 0 100 40 #ff0000 Hi", "text 0 0 100 40 ink",
+                     "text 0 0 100 40 ink {secret}", "text 0 0 100 40 ink {clock", "text 0 0 100 40 ink {until:2026-02-30}",
+                     "text 0 0 100 40 ink https://example.com", "bar 0 0 100 10 ink 101", "bar 0 0 100 10 ink cpu",
+                     "icon 0 0 20 20 ../rat", "block 0 0 10 10 ink extra", 7]:
+            with self.subTest(part=part), self.assertRaises(ValueError):
+                build([part])
+        for draw, more, size in [([], None, "472 232"), ("text", None, "472 232"), (["lamp 0 0 9 9 ink"] * 17, None, "472 232"),
+                                 (["bar 0 0 90 9 ink day"] * 5, None, "472 232"), (good, {"open": "https://x.y"}, "472 232"), (good, None, "100 60")]:
+            with self.subTest(draw=draw, more=more), self.assertRaises(ValueError):
+                build(draw, more, size)
+
     def test_valid_minimum(self):
         self.assertEqual(validate('RAT 2\nModule Scene\nTitle Mini\nAdd x panel 0 48 40 24 {}'), "Mini")
 
