@@ -23,6 +23,9 @@ def build():
         html = html.replace('assets/'+asset, data(ROOT/'assets'/asset))
     icons = {p.relative_to(ROOT).as_posix(): data(p) for p in (ROOT/'assets/icons').glob('*/*.png')}
     icons.update({p.relative_to(ROOT).as_posix(): data(p) for p in (ROOT/'assets/art').glob('*')})
+    for slug in ('outdoor', 'airwaves', 'launchpad'):
+        name = f'assets/previews/pack-{slug}.jpg'
+        icons[name] = data(ROOT / name)
     html = html.replace('const RAIL =', 'const assets = '+json.dumps(icons)+';\nconst RAIL =')
     start = html.index("    const res = await fetch('catalog.json'")
     end = html.index("    if (data.spec",start)

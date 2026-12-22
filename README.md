@@ -2,8 +2,8 @@
 
 <a href="https://ratlabs.tech/mod-cast-store/"><img src=".github/ratlabs-banner.svg" alt="RatLabs · MOD//CAST Store" width="100%"></a>
 
-![mods](https://img.shields.io/badge/mods-90-24283b?style=for-the-badge&labelColor=1a1b26&color=24283b)
-![packs](https://img.shields.io/badge/workspace_packs-21-24283b?style=for-the-badge&labelColor=1a1b26&color=24283b)
+![mods](https://img.shields.io/badge/mods-98-24283b?style=for-the-badge&labelColor=1a1b26&color=24283b)
+![packs](https://img.shields.io/badge/workspace_packs-24-24283b?style=for-the-badge&labelColor=1a1b26&color=24283b)
 ![categories](https://img.shields.io/badge/categories-15-24283b?style=for-the-badge&labelColor=1a1b26&color=24283b)
 [![ratlabs](https://img.shields.io/badge/ratlabs-lab-24283b?style=for-the-badge&labelColor=1a1b26&color=24283b)](https://ratlabs.tech)
 
@@ -35,10 +35,17 @@ Every mod is one readable <code>.rat</code> file. Install it from the TV, the ph
 
 ## The workspace packs
 
-Twenty-one complete screens, each one undoable edit. Scenic packs bring their own photograph
+Twenty-four complete screens, each one undoable edit. Scenic packs bring their own photograph
 and dock the bar out of its way.
 
+The first three layouts use TV 0.175 or later. Previews show sample data. Camera pictures refresh every minute.
+
 <table>
+<tr>
+<td width="33%" valign="top"><a href="plugins/pack-outdoor.rat"><img src="assets/previews/pack-outdoor.jpg" alt="Before You Leave with sample data"></a><br><b>Before You Leave</b><br><sub>Check the nearest camera, local weather, daylight and next calendar event. Select the picture to play the live stream.</sub></td>
+<td width="33%" valign="top"><a href="plugins/pack-airwaves.rat"><img src="assets/previews/pack-airwaves.jpg" alt="Radio Bulletin with sample data"></a><br><b>Radio Bulletin</b><br><sub>Listen to your station alongside rotating TV updates, market moves and a clock. Select the tuner to change stations.</sub></td>
+<td width="33%" valign="top"><a href="plugins/pack-launchpad.rat"><img src="assets/previews/pack-launchpad.jpg" alt="Launch Desk with sample data"></a><br><b>Launch Desk</b><br><sub>See the next SpaceX mission and launch statistics beside a simulated ascent. Select the countdown for Mission control.</sub></td>
+</tr>
 <tr>
 <td width="33%" valign="top"><a href="plugins/pack-dusk.rat"><img src="assets/previews/pack-dusk.jpg" alt="Golden Hour on the TV: Check the sky and your next commitment over Los Angeles."></a><br><b>Golden Hour</b><br><sub>Check the sky and your next commitment over Los Angeles.</sub></td>
 <td width="33%" valign="top"><a href="plugins/pack-orbit.rat"><img src="assets/previews/pack-orbit.jpg" alt="Night Launch on the TV: Watch the launch countdown over a real Starlink arc."></a><br><b>Night Launch</b><br><sub>Watch the launch countdown over a real Starlink arc.</sub></td>
@@ -118,7 +125,7 @@ Open a card to see a sample TV layout and a request to copy into your agent. Try
 
 ## New TV layouts
 
-The catalog holds 90 plugins across 15 categories, including screen layouts, bar mods that move or trim the top bar, and icon packs for the rail. Everything on the TV is a mod: install it, arrange it with the remote, undo it. The first six entries below reinterpret ideas from OmaLauncher for a TV remote and the MOD//CAST agent. See the [reference notes](REFERENCES.md) for credits, licenses and behavior differences. All ten fit below the shortcut row and add at most three widgets.
+The catalog holds 98 plugins across 15 categories, including screen layouts, bar mods that move or trim the top bar, and icon packs for the rail. Everything on the TV is a mod: install it, arrange it with the remote, undo it. The first six entries below reinterpret ideas from OmaLauncher for a TV remote and the MOD//CAST agent. See the [reference notes](REFERENCES.md) for credits, licenses and behavior differences. All ten fit below the shortcut row and add at most three widgets.
 
 | Plugin | Category | What it adds |
 | --- | --- | --- |
