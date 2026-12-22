@@ -1,0 +1,7 @@
+RAT 2
+Module Scene
+Title Ops room
+Add ops-zones worldclock 44 208 712 232 {"cities":"UTC,NEW YORK,BERLIN,TOKYO","border":1}
+Add ops-news headlines 764 208 472 232 {"size":20,"border":1}
+Add ops-status tile 44 448 232 112 {"target":"status"}
+Add ops-lcd lcd 284 448 472 232 {"seconds":true}

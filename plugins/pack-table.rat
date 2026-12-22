@@ -1,0 +1,8 @@
+RAT 2
+Module Scene
+Title Tabletop tournament
+Bar {"dock":"top"}
+Add north score 44 208 352 472 {"text":"North","size":60,"border":2}
+Add timer focus 404 208 472 232 {"minutes":2,"size":48,"border":2}
+Add rules text 404 448 472 232 {"text":"First to 21. Win by two.","role":"text","size":28}
+Add south score 884 208 352 472 {"text":"South","size":60,"role":"text","border":2}

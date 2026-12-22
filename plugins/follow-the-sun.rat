@@ -1,0 +1,6 @@
+RAT 2
+Module Scene
+Title Follow the sun
+Add sun-east worldclock 44 208 592 232 {"cities":"TOKYO,BEIJING,NEW DELHI","border":1}
+Add sun-west worldclock 644 208 592 232 {"cities":"BERLIN,NEW YORK,LOS ANGELES","border":1}
+Add sun-here sunmoon 284 448 712 232 {"size":22}

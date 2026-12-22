@@ -1,0 +1,8 @@
+RAT 2
+Module Scene
+Title Night aquarium
+Bar {"dock":"top"}
+Add water koi 44 208 832 472 {"fish":3,"pond":true}
+Add dial analog 884 208 352 232 {"seconds":false,"role":"muted"}
+Add moon sunmoon 884 448 352 112 {"size":16,"role":"muted"}
+Add next event 884 568 352 112 {"size":18,"role":"muted"}

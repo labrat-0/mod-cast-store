@@ -1,0 +1,6 @@
+RAT 2
+Module Scene
+Title World desk
+Add desk-cities worldclock 164 208 952 232 {"cities":"LOCAL,NEW YORK,BERLIN,TOKYO","border":1}
+Add desk-sky sunmoon 164 448 592 232 {"size":20,"border":1}
+Add desk-day date 764 448 352 232 {"size":28,"role":"muted"}

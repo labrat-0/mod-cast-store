@@ -92,6 +92,17 @@ class CatalogTests(unittest.TestCase):
         self.assertGreaterEqual(len(bars), 4)
         self.assertTrue(all("\nAdd " not in p["source"] for p in bars))
 
+    def test_rich_widgets_and_bar_size(self):
+        # 0.173: world clocks take real cities, the bar has three sizes.
+        validate('RAT 2\nModule Scene\nTitle Zones\nAdd z worldclock 44 208 472 232 {"cities":"tokyo,LOCAL"}')
+        validate('RAT 2\nModule Scene\nTitle Big\nBar {"size":"large"}')
+        for bad in ['RAT 2\nModule Scene\nTitle Zones\nAdd z worldclock 44 208 472 232 {"cities":"Atlantis"}',
+                    'RAT 2\nModule Scene\nTitle Zones\nAdd z worldclock 44 208 472 232 {"cities":"UTC,TOKYO,BERLIN,LOCAL,MOSCOW"}',
+                    'RAT 2\nModule Scene\nTitle Huge\nBar {"size":"huge"}',
+                    'RAT 2\nModule Scene\nTitle Card\nAdd n nowcard 44 208 232 112 {}']:
+            with self.subTest(source=bad), self.assertRaises(ValueError):
+                validate(bad)
+
     def test_grid_collection(self):
         # Every preset uses complete grid cells and reserves the shortcut row for
         # tiles (the original ten moved onto the grid in 1.1.0), so the TV can

@@ -1,0 +1,7 @@
+RAT 2
+Module Scene
+Title Day planner
+Add plan-agenda agenda 44 208 472 352 {"border":1}
+Add plan-focus focus 524 208 352 232 {"minutes":25,"size":40,"border":2}
+Add plan-tasks checklist 884 208 352 352 {"text":"[ ] Top priority\n[ ] Inbox to zero\n[ ] One small win","size":22,"role":"text","border":1}
+Add plan-day dayprogress 524 448 352 112 {"size":20}

@@ -1,0 +1,43 @@
+.acts {display:flex;gap:6px;flex-wrap:wrap}
+.acts button {letter-spacing:.045em;flex:1 0 auto;padding:10px 7px}
+.acts .remix {color:var(--c);background:color-mix(in srgb,var(--c) 7%,#080a0c)}
+#bench {--c:var(--ink);color:var(--text);background:#161719;max-width:min(1120px,96vw);width:96vw;max-height:94dvh;margin:auto;padding:clamp(12px,2vw,24px);border:1px solid #38434b;border-radius:16px;overscroll-behavior:contain}
+#bench::backdrop {background:#000b;backdrop-filter:blur(6px)}
+body:has(#bench[open]) {overflow:hidden}
+#bench .benchgrid {display:grid;grid-template-columns:minmax(0,1fr) 305px;gap:18px}
+#bench .titleline {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+#bench h2 {font:700 24px var(--display);letter-spacing:-.035em}
+#bench .titleline button {flex:none}
+#bench p {color:#adb9c6;font-size:12px;margin:10px 0}
+#bench .screen {border:1px solid #344149;border-radius:8px}
+#bench .w {cursor:pointer}
+#bench .chosen {outline:2px solid var(--c);outline-offset:-2px}
+#bench .fields {display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+#bench .wide {grid-column:1/-1}
+#bench label {display:grid;gap:4px;min-width:0;font-size:13px;letter-spacing:.01em;color:#b9c6d3}
+#bench :is(input,textarea,select) {width:100%;min-width:0;border:1px solid #303c44;border-radius:6px;padding:9px;background:#232528;color:#fff;font:13px var(--mono)}
+#bench :focus-visible {outline:2px solid var(--c);outline-offset:2px}
+#bench textarea {resize:vertical}
+#bench .btn {min-height:40px;font-size:13px;letter-spacing:0;text-transform:none}
+#bench .primary {color:#080909;background:var(--c);font-weight:bold}
+#bench button:disabled {opacity:.4;cursor:not-allowed}
+#bench .error {color:#ff9d8a}
+#bench details {margin:12px 0;color:#bdc8d1}
+#bench summary {cursor:pointer}
+#bench pre {display:block;white-space:pre-wrap;overflow-wrap:anywhere}
+#bench .selector {margin:10px 0}
+#bench .selector button[aria-pressed=true] {color:var(--c);border-color:var(--c)}
+#bench section {min-width:0}
+@media(max-width:760px) {
+  #bench .benchgrid {grid-template-columns:100%;gap:10px}
+  #bench :is(input,textarea,select) {font-size:16px}
+  #bench h2 {font-size:15px}
+  #bench .selector button {font-size:12px}
+}
+.zone-strip {display:flex;align-items:center;justify-content:space-evenly;width:100%;gap:.4cqw;font:1.5cqw var(--mono)}
+.zone-strip b {font:700 2.6cqw var(--bold);line-height:1.6}
+.w.agenda,.w.nowcard {text-align:left;line-height:1.7;justify-items:start;padding-left:2cqw}
+.w.nowcard {font-size:1.45cqw!important}
+.packrail {position:absolute;top:12.22%;left:3.4375%;display:flex;gap:.625cqw}
+.packrail img {width:8.75cqw;height:8.75cqw;padding:1.8cqw;background:#10161b;border:1px solid #263138;border-radius:.8cqw}
+.w.agenda {font-size:1.88cqw!important;white-space:pre;line-height:2.25}

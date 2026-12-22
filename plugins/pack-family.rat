@@ -1,0 +1,8 @@
+RAT 2
+Module Scene
+Title Family landing
+Bar {"dock":"top"}
+Add calendar agenda 44 208 592 352 {}
+Add sky weather 44 568 592 112 {"size":24}
+Add message text 644 208 592 232 {"text":"Dinner at 6. Leave a note if you will be late.","size":28,"border":2}
+Add leaving checklist 644 448 592 232 {"text":"[ ] Lunch and water\n[ ] Keys and passes\n[ ] Windows and lights","role":"text","size":22}

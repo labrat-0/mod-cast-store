@@ -1,0 +1,8 @@
+RAT 2
+Module Scene
+Title Morning brief
+Add brief-agenda agenda 44 208 592 352 {"border":1}
+Add brief-time lcd 644 208 592 232 {"seconds":true}
+Add brief-sky weather 644 448 352 112 {"size":22}
+Add brief-day dayprogress 1004 448 232 112 {"size":20}
+Add brief-sun sunmoon 44 568 592 112 {"size":16,"role":"muted"}

@@ -1,0 +1,8 @@
+RAT 2
+Module Scene
+Title Service desk
+Bar {"dock":"top"}
+Add open-status tile 44 208 352 232 {"target":"status"}
+Add open-settings tile 44 448 352 232 {"target":"settings"}
+Add feed headlines 404 208 832 232 {"size":26}
+Add diagnosis checklist 404 448 832 232 {"text":"[ ] Review reported incidents\n[ ] Test a different channel\n[ ] Confirm recovery on the original source","role":"text","size":22}

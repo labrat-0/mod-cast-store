@@ -1,0 +1,8 @@
+RAT 2
+Module Scene
+Title Launch control
+Bar {"dock":"top"}
+Add video pip 44 208 832 472 {"border":2}
+Add launch launch 884 208 352 232 {"size":20,"border":1}
+Add utc utc 884 448 352 112 {"size":30}
+Add open-space tile 884 568 352 112 {"target":"space"}

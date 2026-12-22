@@ -1,0 +1,8 @@
+RAT 2
+Module Scene
+Title Workshop studio
+Bar {"dock":"top"}
+Add video pip 44 208 832 472 {"border":2}
+Add timer focus 884 208 352 112 {"minutes":15,"size":48,"border":2}
+Add practice checklist 884 328 352 232 {"text":"[ ] Watch one demo\n[ ] Repeat it unaided\n[ ] Note a question","role":"text","size":22}
+Add open-academy tile 884 568 352 112 {"target":"academy"}
