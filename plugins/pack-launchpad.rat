@@ -1,0 +1,8 @@
+RAT 2
+Module Scene
+Title Launch Desk
+Bar {"dock":"top"}
+Add ascent flight 44 208 352 472 {}
+Add schedule mission 404 208 832 232 {}
+Add numbers spacestats 404 448 832 112 {}
+Add universal utc 404 568 832 112 {"size":30}

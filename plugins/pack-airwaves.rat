@@ -1,0 +1,8 @@
+RAT 2
+Module Scene
+Title Radio Bulletin
+Bar {"dock":"top"}
+Add broadcast tuner 44 208 712 232 {}
+Add dial lcd 764 208 472 232 {"seconds":true}
+Add bulletin headlines 44 448 712 232 {"size":22,"role":"text"}
+Add quotes markets 764 448 472 232 {"size":22}

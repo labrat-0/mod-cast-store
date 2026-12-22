@@ -83,7 +83,9 @@ function art(p,large=false){
  const id=p.id;const scene=parse(p.source);
  const image=(file,cls='cover')=>{const pic=el('img',cls);pic.src=asset('assets/art/'+file);pic.alt='';a.append(pic)};
  function graphic(content){const g=document.createElementNS('http://www.w3.org/2000/svg','svg');g.classList.add('graphic');g.setAttribute('viewBox','0 0 360 200');g.innerHTML=content;a.append(g)}
- if(scene.bar?.wallpaper){
+ if(['pack-outdoor','pack-airwaves','pack-launchpad'].includes(id)){
+   const pic=el('img','cover');pic.src=asset('assets/previews/'+id+'.jpg');pic.alt='';a.append(pic);
+ }else if(scene.bar?.wallpaper){
    a.classList.add('landscape');
    if(large){const pic=el('img','cover');pic.src=wallAsset(scene.bar.wallpaper);pic.alt='';a.append(pic)}
    else a.append(previewScreen(p,scene));
@@ -256,7 +258,7 @@ function details(p){
  const types=new Set(scene.widgets.map(w=>w.type));
  const note=el('small',null,'TV layout · Sample data · Preview changes carry over to Customize.');
  const explain=el('div','explain');
- const routes={weather:'Weather',sunmoon:'Weather',markets:'Markets',headlines:'Service status',analog:'World clocks',clock:'World clocks',lcd:'World clocks',utc:'World clocks',worldclock:'World clocks',agenda:'Calendar',event:'Calendar',month:'Calendar',weekday:'Calendar',date:'Calendar'};
+ const routes={weather:'Weather',sunmoon:'Weather',markets:'Markets',headlines:'Service status',analog:'World clocks',clock:'World clocks',lcd:'World clocks',utc:'World clocks',worldclock:'World clocks',agenda:'Calendar',event:'Calendar',month:'Calendar',weekday:'Calendar',date:'Calendar',mission:'Mission control',flight:'The launch',tuner:'Radio tuner',cam:'The live video',spacestats:'Space analytics'};
  const examples={weather:'Review the forecast and open nearby live cameras.',sunmoon:'Review the forecast and daylight conditions.',markets:'Browse market groups and inspect the price chart.',agenda:'Review your day and manage events.',event:'Review upcoming appointments.',worldclock:'Compare local times across cities.',focus:'See the remaining time from across the room.',checklist:'Read your entire list. Ask the agent to check off a task.',launch:'Enlarge the countdown. Open Space for mission details.',tile:'Open this destination with the TV remote.'};
  let active='';
  explain.setAttribute('aria-live','polite');

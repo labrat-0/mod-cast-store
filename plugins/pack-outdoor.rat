@@ -1,0 +1,8 @@
+RAT 2
+Module Scene
+Title Before You Leave
+Bar {"dock":"top"}
+Add street cam 44 208 712 472 {}
+Add forecast weather 764 208 472 112 {"size":24}
+Add light sunmoon 764 328 472 232 {"size":20}
+Add next-event event 764 568 472 112 {"size":18}

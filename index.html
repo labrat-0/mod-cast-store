@@ -204,6 +204,8 @@ function screen(p, scene) {
     }
     if(w.type==='pip'&&p.id==='pack-countdown')n.style.backgroundImage='linear-gradient(#0003,#0007),url("'+asset('assets/art/rocket.jpg')+'")';
     if (w.type === 'agenda') text = 'AGENDA\n09:30    Project review\n12:00    Lunch\n15:15    Team sync';
+    const tools = {mission:'T-02:08:15:42\nStarlink Group 12-4\nThu 08:15',flight:'342 km\nTHERMOSPHERE',tuner:'ON AIR  FM 94.3\nGroove Salad',cam:(props.city||'Nearest cam')+'\nLIVE STILL',spacestats:'9,412  STARLINK\n640  LAUNCHES\n571  LANDINGS'};
+    if (tools[w.type]) text = tools[w.type];
     if (w.type === 'nowcard') text = '▶   NOW PLAYING\nField recordings\n03:14   ━━━╸────    08:30';
     if (w.type === 'worldclock') {
       const zones = ['','UTC','Europe/Berlin','Asia/Tokyo','Australia/Sydney','America/New_York','America/Chicago','America/Denver','America/Phoenix','America/Los_Angeles','America/Anchorage','Pacific/Honolulu','Europe/Moscow','Asia/Kolkata','Asia/Ho_Chi_Minh','Asia/Shanghai','America/Sao_Paulo','America/Sao_Paulo'];
