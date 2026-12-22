@@ -1,6 +1,84 @@
-# MOD//CAST Store
+<div align="center">
 
-**Browse the store: [ratlabs.tech/mod-cast-store](https://ratlabs.tech/mod-cast-store/)** · Feed for apps and agents: [catalog.json](https://ratlabs.tech/mod-cast-store/catalog.json)
+<a href="https://ratlabs.tech/mod-cast-store/"><img src=".github/ratlabs-banner.svg" alt="RatLabs · MOD//CAST Store" width="100%"></a>
+
+![mods](https://img.shields.io/badge/mods-90-24283b?style=for-the-badge&labelColor=1a1b26&color=24283b)
+![packs](https://img.shields.io/badge/workspace_packs-21-24283b?style=for-the-badge&labelColor=1a1b26&color=24283b)
+![categories](https://img.shields.io/badge/categories-15-24283b?style=for-the-badge&labelColor=1a1b26&color=24283b)
+[![ratlabs](https://img.shields.io/badge/ratlabs-lab-24283b?style=for-the-badge&labelColor=1a1b26&color=24283b)](https://ratlabs.tech)
+
+</div>
+
+<h1 align="center">Mods for your TV.</h1>
+
+<p align="center"><b>Layouts, bar mods, icon packs and whole workspaces for <a href="https://github.com/labrat-0/mod-cast">MOD//CAST</a>.</b><br>
+Every mod is one readable <code>.rat</code> file. Install it from the TV, the phone or an AI, arrange it with the remote, undo it in one press.</p>
+
+<p align="center">
+<a href="https://ratlabs.tech/mod-cast-store/"><img alt="Browse the store" src="https://img.shields.io/badge/browse-the_store-ff7a3d?style=for-the-badge&labelColor=0e0e0e"></a>
+<a href="https://ratlabs.tech/mod-cast-store/catalog.json"><img alt="Feed for apps and agents" src="https://img.shields.io/badge/feed-catalog.json-39ff88?style=for-the-badge&labelColor=0e0e0e"></a>
+<a href="LANGUAGE.md"><img alt="Write a mod" src="https://img.shields.io/badge/write_a_mod-.rat_guide-e8e8e8?style=for-the-badge&labelColor=0e0e0e"></a>
+</p>
+
+<p align="center"><a href="https://ratlabs.tech/mod-cast-store/"><img src="assets/previews/storefront.jpg" alt="The MOD//CAST Store: a featured Golden Hour mod pack over the Los Angeles skyline, Customize and Preview buttons, and staff picks Night Launch, Pacific Handoff, Quiet Studio, Aurora Watch and After Hours" width="100%"></a></p>
+
+<p align="center">
+<a href="#the-workspace-packs"><b>Workspace packs</b></a> ·
+<a href="#how-it-works"><b>How it works</b></a> ·
+<a href="#full-workspace-mod-packs"><b>Installing packs</b></a> ·
+<a href="#new-tv-layouts"><b>All layouts</b></a> ·
+<a href="LANGUAGE.md"><b>.rat guide</b></a> ·
+<a href="REFERENCES.md"><b>Credits</b></a>
+</p>
+
+---
+
+## The workspace packs
+
+Twenty-one complete screens, each one undoable edit. Scenic packs bring their own photograph
+and dock the bar out of its way.
+
+<table>
+<tr>
+<td width="33%" valign="top"><a href="plugins/pack-dusk.rat"><img src="assets/previews/pack-dusk.jpg" alt="Golden Hour on the TV: Check the sky and your next commitment over Los Angeles."></a><br><b>Golden Hour</b><br><sub>Check the sky and your next commitment over Los Angeles.</sub></td>
+<td width="33%" valign="top"><a href="plugins/pack-orbit.rat"><img src="assets/previews/pack-orbit.jpg" alt="Night Launch on the TV: Watch the launch countdown over a real Starlink arc."></a><br><b>Night Launch</b><br><sub>Watch the launch countdown over a real Starlink arc.</sub></td>
+<td width="33%" valign="top"><a href="plugins/pack-handoff.rat"><img src="assets/previews/pack-handoff.jpg" alt="Pacific Handoff on the TV: Coordinate LA and Tokyo."></a><br><b>Pacific Handoff</b><br><sub>Coordinate LA and Tokyo.</sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="plugins/pack-coast.rat"><img src="assets/previews/pack-coast.jpg" alt="Aurora Watch on the TV: Read daylight, weather and local time at a glance."></a><br><b>Aurora Watch</b><br><sub>Read daylight, weather and local time at a glance.</sub></td>
+<td width="33%" valign="top"><a href="plugins/pack-sessions.rat"><img src="assets/previews/pack-sessions.jpg" alt="After Hours on the TV: Follow market quotes, compare New York and Tokyo and open Markets for the charts."></a><br><b>After Hours</b><br><sub>Follow market quotes, compare New York and Tokyo and open Markets for the charts.</sub></td>
+<td width="33%" valign="top"><a href="plugins/pack-grove.rat"><img src="assets/previews/pack-grove.jpg" alt="Quiet Studio on the TV: Start a 40 minute work block."></a><br><b>Quiet Studio</b><br><sub>Start a 40 minute work block.</sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="plugins/pack-work.rat"><img src="assets/previews/pack-work.jpg" alt="Workplace on the TV: Plan a work block with your calendar, a 50 minute timer, priority list and the next meeting across time zones."></a><br><b>Workplace</b><br><sub>Plan a work block with your calendar, a 50 minute timer, priority list and the next meeting across time zones.</sub></td>
+<td width="33%" valign="top"><a href="plugins/pack-family.rat"><img src="assets/previews/pack-family.jpg" alt="Family landing on the TV: Leave a household message beside the family calendar, weather and a shared departure checklist."></a><br><b>Family landing</b><br><sub>Leave a household message beside the family calendar, weather and a shared departure checklist.</sub></td>
+<td width="33%" valign="top"><a href="plugins/pack-review.rat"><img src="assets/previews/pack-review.jpg" alt="Weekly review on the TV: See the whole month and upcoming events while reviewing goals and choosing the next milestone."></a><br><b>Weekly review</b><br><sub>See the whole month and upcoming events while reviewing goals and choosing the next milestone.</sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="plugins/pack-ship.rat"><img src="assets/previews/pack-ship.jpg" alt="Release desk on the TV: Run a deployment with UTC time, service status, a rollout checklist and an elapsed verification clock."></a><br><b>Release desk</b><br><sub>Run a deployment with UTC time, service status, a rollout checklist and an elapsed verification clock.</sub></td>
+<td width="33%" valign="top"><a href="plugins/pack-table.rat"><img src="assets/previews/pack-table.jpg" alt="Tabletop tournament on the TV: Track two scores and time each turn."></a><br><b>Tabletop tournament</b><br><sub>Track two scores and time each turn.</sub></td>
+<td width="33%" valign="top"><a href="plugins/pack-markets.rat"><img src="assets/previews/pack-markets.jpg" alt="Market sessions on the TV: Follow rotating market quotes beside four trading city clocks, the Markets tool and your calendar."></a><br><b>Market sessions</b><br><sub>Follow rotating market quotes beside four trading city clocks, the Markets tool and your calendar.</sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="plugins/pack-cinema.rat"><img src="assets/previews/pack-cinema.jpg" alt="Cinema companion on the TV: Watch docked video next to its artwork and playback details, a local clock and the Watch shortcut."></a><br><b>Cinema companion</b><br><sub>Watch docked video next to its artwork and playback details, a local clock and the Watch shortcut.</sub></td>
+<td width="33%" valign="top"><a href="plugins/pack-lesson.rat"><img src="assets/previews/pack-lesson.jpg" alt="Workshop studio on the TV: Keep a lesson playing beside a practice timer, checkpoints and a shortcut back to Learn."></a><br><b>Workshop studio</b><br><sub>Keep a lesson playing beside a practice timer, checkpoints and a shortcut back to Learn.</sub></td>
+<td width="33%" valign="top"><a href="plugins/pack-radio.rat"><img src="assets/previews/pack-radio.jpg" alt="Radio shift on the TV: Monitor the current station and song, open the tuner and keep an accurate studio clock."></a><br><b>Radio shift</b><br><sub>Monitor the current station and song, open the tuner and keep an accurate studio clock.</sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="plugins/pack-daylight.rat"><img src="assets/previews/pack-daylight.jpg" alt="Daylight field desk on the TV: Compare daylight at home with four city clocks, current conditions and the live camera directory."></a><br><b>Daylight field desk</b><br><sub>Compare daylight at home with four city clocks, current conditions and the live camera directory.</sub></td>
+<td width="33%" valign="top"><a href="plugins/pack-night.rat"><img src="assets/previews/pack-night.jpg" alt="Night aquarium on the TV: A quiet koi window with a dim clock, moon phase and a muted view of upcoming plans."></a><br><b>Night aquarium</b><br><sub>A quiet koi window with a dim clock, moon phase and a muted view of upcoming plans.</sub></td>
+<td width="33%" valign="top"><a href="plugins/pack-check.rat"><img src="assets/previews/pack-check.jpg" alt="Service desk on the TV: Check service status and setup alongside live TV updates and a repeatable troubleshooting list."></a><br><b>Service desk</b><br><sub>Check service status and setup alongside live TV updates and a repeatable troubleshooting list.</sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="plugins/pack-wire.rat"><img src="assets/previews/pack-wire.jpg" alt="News monitor on the TV: Watch a live channel with UTC time, rotating TV updates and a shortcut to the latest videos."></a><br><b>News monitor</b><br><sub>Watch a live channel with UTC time, rotating TV updates and a shortcut to the latest videos.</sub></td>
+<td width="33%" valign="top"><a href="plugins/pack-match.rat"><img src="assets/previews/pack-match.jpg" alt="Match broadcast on the TV: Dock a match beside editable home and away scores with a running elapsed clock."></a><br><b>Match broadcast</b><br><sub>Dock a match beside editable home and away scores with a running elapsed clock.</sub></td>
+<td width="33%" valign="top"><a href="plugins/pack-countdown.rat"><img src="assets/previews/pack-countdown.jpg" alt="Launch control on the TV: Watch a launch feed with a live countdown, UTC time and a shortcut to Space."></a><br><b>Launch control</b><br><sub>Watch a launch feed with a live countdown, UTC time and a shortcut to Space.</sub></td>
+</tr>
+</table>
+
+<sub>Previews come from the MOD//CAST TV sandbox with sample weather, events, media and market data; the TV uses your profile's colors and live data.</sub>
+
+## How it works
 
 A local library of TV layouts. Each plugin is one plain UTF-8 `.rat` file. An agent reads [LANGUAGE.md](LANGUAGE.md), checks the current TV screen with `scene_get`, then uses `market_list` and `market_install` to add a layout. The TV checks the full edit against the active profile. Ask for Undo to restore the previous layout, or save a named workspace to keep the result.
 
@@ -40,7 +118,7 @@ Open a card to see a sample TV layout and a request to copy into your agent. Try
 
 ## New TV layouts
 
-The catalog holds 84 plugins across 15 categories, including screen layouts, bar mods that move or trim the top bar, and icon packs for the rail. Everything on the TV is a mod: install it, arrange it with the remote, undo it. The first six entries below reinterpret ideas from OmaLauncher for a TV remote and the MOD//CAST agent. See the [reference notes](REFERENCES.md) for credits, licenses and behavior differences. All ten fit below the shortcut row and add at most three widgets.
+The catalog holds 90 plugins across 15 categories, including screen layouts, bar mods that move or trim the top bar, and icon packs for the rail. Everything on the TV is a mod: install it, arrange it with the remote, undo it. The first six entries below reinterpret ideas from OmaLauncher for a TV remote and the MOD//CAST agent. See the [reference notes](REFERENCES.md) for credits, licenses and behavior differences. All ten fit below the shortcut row and add at most three widgets.
 
 | Plugin | Category | What it adds |
 | --- | --- | --- |
