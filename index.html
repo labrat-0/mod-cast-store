@@ -10,61 +10,65 @@
 <meta property="og:type" content="website"/>
 <meta property="og:title" content="MOD//CAST Store"/>
 <meta property="og:description" content="TV layouts and widgets for MOD//CAST. Ask your agent to install any of them."/>
-<meta name="theme-color" content="#040506"/>
+<meta property="og:url" content="https://ratlabs.tech/mod-cast-store/"/>
+<meta property="og:image" content="https://ratlabs.tech/mod-cast-store/assets/share.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="A rocket launch cut into white lines beside the words MOD//CAST Store"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="theme-color" content="#0c0f14"/>
 <link rel="icon" type="image/svg+xml" href="assets/rat.svg"/>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png"/>
 <style>
-@font-face { font-family: 'RT Mono'; src: url('assets/fonts/rt-mono.woff') format('woff'); font-display: swap; }
-@font-face { font-family: 'RT Bold'; src: url('assets/fonts/rt-bold.woff') format('woff'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono NF'; src: url('assets/fonts/jetbrains-mono.woff') format('woff'); font-display: swap; }
+@font-face { font-family: 'JetBrains Mono NF Bold'; src: url('assets/fonts/jetbrains-mono-bold.woff') format('woff'); font-weight: 700; font-display: swap; }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-:root { color-scheme: dark; --ink: #7dff9a; --text: #f2f5f7; --soft: #c9d2d9; --dim: #6c7a86; --line: #232b32; --plate: #0a0d10;
-  --mono: 'RT Mono', ui-monospace, Menlo, monospace; --bold: 'RT Bold', ui-monospace, Menlo, monospace; }
-.screen { position: relative; aspect-ratio: 16 / 9; background: #050607; border-bottom: 1px solid var(--line); overflow: hidden; container-type: inline-size; }
-.screen::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle, rgba(201,210,217,.09) .6px, transparent .9px) 0 0 / 4px 4px; }
-.screen::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, rgba(255,255,255,.05), rgba(255,255,255,0) 40%); }
-.tvbar { position: absolute; background: #0c1014; border-color: #1f262c; display: flex; align-items: center; gap: 4%; padding: 0 2%; color: var(--dim); font: 700 2.1cqw/1 var(--bold); letter-spacing: .14em; }
-.tvbar.top { left: 0; right: 0; top: 0; height: 6.67%; border-bottom: 1px solid #1f262c; }
-.tvbar.side { top: 0; bottom: 0; width: 17.5%; flex-direction: column; justify-content: center; border: solid #1f262c; border-width: 0 1px; }
+:root { color-scheme: dark; --mono: 'JetBrains Mono NF', ui-monospace, Menlo, monospace; --bold: 'JetBrains Mono NF Bold', ui-monospace, Menlo, monospace; }
+.screen { position: relative; aspect-ratio: 16 / 9; --c: var(--art); --ink: var(--art); background: var(--ground); border-bottom: 1px solid var(--line); overflow: hidden; container-type: inline-size; }
+.tvbar { position: absolute; background: var(--bg); border-color: var(--line); display: flex; align-items: center; gap: 4%; padding: 0 2%; color: var(--dim); font: 700 2.1cqw/1 var(--bold); letter-spacing: .14em; }
+.tvbar.top { left: 0; right: 0; top: 0; height: 6.67%; border-bottom: 1px solid var(--line); }
+.tvbar.side { top: 0; bottom: 0; width: 17.5%; flex-direction: column; justify-content: center; border: solid var(--line); border-width: 0 1px; }
 .tvbar em { font-style: normal; color: var(--ink); }
 .tvbar .part { color: var(--soft); font-family: var(--mono); font-weight: 400; letter-spacing: .06em; white-space: nowrap; }
 .tvbar .feed { flex: 1; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
 .tvbar.side .feed { flex: none; max-width: 88%; font-size: 1.6cqw; }
 .tvbar.side .lamps { letter-spacing: 0; font-size: 1.6cqw; }
-.tvbar .lamps { color: #7dff9a; letter-spacing: .3em; }
-.room { position: absolute; display: grid; place-items: center; border: 1px dashed #2a333b; border-radius: .9cqw; color: #3a4650; font: 700 2cqw var(--bold); letter-spacing: .3em; background: rgba(14,19,23,.35); }
+.tvbar .lamps { color: var(--ink); letter-spacing: .3em; }
+.room { position: absolute; display: grid; place-items: center; border: 1px dashed var(--line); border-radius: .9cqw; color: var(--dim); font: 700 2cqw var(--bold); letter-spacing: .3em; background: transparent; }
 .w.analog .dial { position: absolute; aspect-ratio: 1; height: 86%; left: 50%; top: 50%; transform: translate(-50%, -50%); }
-.w.analog .dial b { position: absolute; width: 3%; height: 3%; border-radius: 50%; background: #5a6570; transform: translate(-50%, -50%); }
+.w.analog .dial b { position: absolute; width: 3%; height: 3%; border-radius: 50%; background: var(--dim); transform: translate(-50%, -50%); }
 .w.analog .dial b.big { width: 6%; height: 6%; border-radius: 1px; background: var(--c); }
 .w.analog .hand { position: absolute; left: 50%; bottom: 50%; transform-origin: 50% 100%; background: var(--c); border-radius: 2px; }
-.w.lcd .ghost { position: absolute; inset: 0; display: grid; place-items: center; color: #151b1f; }
+.w.lcd .ghost { position: absolute; inset: 0; display: grid; place-items: center; color: color-mix(in srgb, var(--art) 9%, transparent); }
 .w.lcd span { font-family: var(--bold); letter-spacing: .12em; }
 .w .moon { position: absolute; right: 3%; top: 10%; height: min(56%, 9cqw); aspect-ratio: 1; border-radius: 50%;
-  background: radial-gradient(circle, #e8eef2 38%, transparent 42%) 0 0 / 14% 14%; -webkit-mask: linear-gradient(90deg, transparent 22%, #000 22%); mask: linear-gradient(90deg, transparent 22%, #000 22%); }
+  background: radial-gradient(circle, var(--art) 38%, transparent 42%) 0 0 / 14% 14%; -webkit-mask: linear-gradient(90deg, transparent 22%, #000 22%); mask: linear-gradient(90deg, transparent 22%, #000 22%); }
 .w { position: absolute; display: grid; place-items: center; text-align: center; overflow: hidden; padding: 1.2cqw; border-radius: .9cqw;
-  background: rgba(14,19,23,.82); border: 1px solid #222a31; color: var(--soft); font-family: var(--bold); line-height: 1.12; white-space: pre-line; }
-.w.ink { color: var(--c); text-shadow: 0 0 1.4cqw color-mix(in srgb, var(--c) 45%, transparent); }
+  background: color-mix(in srgb, var(--panel) 92%, transparent); border: 1px solid var(--line); color: var(--soft); font-family: var(--bold); line-height: 1.12; white-space: pre-line; }
+.w.ink { color: var(--c); text-shadow: 0 0 1.4cqw color-mix(in srgb, var(--c) 28%, transparent); }
 .w.muted { color: var(--dim); }
 .w.bare { background: none; border-color: transparent; }
-.w.framed { border-color: color-mix(in srgb, var(--c) 40%, #222a31); }
-.w.pip { background: linear-gradient(135deg, #142028, #0a0f13); color: var(--text); }
-.w.panel { background: rgba(20,26,31,.55); }
-.w.tile { border-color: color-mix(in srgb, var(--c) 30%, #222a31); letter-spacing: .12em; }
+.w.framed { border-color: color-mix(in srgb, var(--c) 40%, var(--line)); }
+.w.pip { background: var(--panel); color: var(--text); }
+.w.panel { background: color-mix(in srgb, var(--panel) 60%, transparent); }
+.w.tile { border-color: color-mix(in srgb, var(--c) 30%, var(--line)); letter-spacing: .12em; }
 .icons { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); place-items: center; padding: 6% 8%; gap: 4%; }
 .icons img { width: 62%; aspect-ratio: 1; object-fit: contain; image-rendering: auto; filter: drop-shadow(0 0 6px rgba(0,0,0,.6)); }
 .w .dotbar { position: absolute; left: 7%; right: 7%; bottom: 9%; height: 1.1cqw; display: flex; justify-content: space-between; align-items: center; }
-.w .dotbar b { width: .75cqw; height: .75cqw; border-radius: 50%; background: #2a333b; }
+.w .dotbar b { width: .75cqw; height: .75cqw; border-radius: 50%; background: var(--line); }
 .w .dotbar b.on { background: var(--c); box-shadow: 0 0 .6cqw var(--c); }
-.w .sky { position: absolute; right: 2.4%; top: 6%; font-size: 3.2cqw; color: #ffc46b; }
+.w .sky { position: absolute; right: 2.4%; top: 6%; font-size: 3.2cqw; color: var(--c); }
 .w .k { position: absolute; left: .8cqw; top: .6cqw; font: 1.6cqw/1 var(--mono); letter-spacing: .1em; color: var(--dim); text-transform: uppercase; }
-.btn { flex: 1; padding: 8px 10px; border-radius: 7px; border: 1px solid var(--line); background: #07090b; cursor: pointer; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); }
+.btn { flex: 1; padding: 8px 10px; border-radius: 7px; border: 1px solid var(--line); background: none; cursor: pointer; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); }
 .btn:hover { color: var(--text); border-color: var(--c); box-shadow: 0 0 12px -5px var(--c); }
 .btn.done { color: var(--c); border-color: var(--c); }
-pre { display: none; margin-top: 4px; padding: 10px 12px; background: #000; border: 1px solid var(--line); border-radius: 7px; font: 11px/1.5 var(--mono); color: var(--soft); overflow-x: auto; white-space: pre; }
+pre { display: none; margin-top: 4px; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 7px; font: 11px/1.5 var(--mono); color: var(--soft); overflow-x: auto; white-space: pre; }
 </style>
-<link rel="stylesheet" href="store.css?v=b81b7d0"/>
-<link rel="stylesheet" href="workshop.css"/>
-<script src="feed-preview.js?v=b81b7d0"></script>
-<script src="workshop.js?v=b81b7d0"></script>
+<link rel="stylesheet" href="store.css?v=carved7"/>
+<link rel="stylesheet" href="workshop.css?v=carved7"/>
+<script src="dots.js?v=carved7"></script>
+<script src="feed-preview.js?v=carved7"></script>
+<script src="workshop.js?v=carved7"></script>
 </head>
 <body>
 <header><div class="frame">
@@ -73,17 +77,15 @@ pre { display: none; margin-top: 4px; padding: 10px 12px; background: #000; bord
 <div class="controls"><label class="search"><input type="search" id="q" placeholder="Search" aria-label="Search plugins"/><kbd>/</kbd></label><button id="help" class="circle" aria-label="How to install" title="How to install"></button></div>
 </div></header>
 <main class="frame" id="main"><div class="blank">Opening the store…</div></main>
-<footer class="frame"><span>BY <b>RATLABS</b></span><button id="install">How to install</button><a href="LANGUAGE.md">.rat guide</a><a href="https://github.com/labrat-0/mod-cast-store#contribute-a-plugin">Submit a plugin ↗</a></footer>
+<footer class="frame"><span>BY <b>RATLABS</b></span><button id="install">How to install</button><a href="LANGUAGE.md">.rat guide</a><a href="REFERENCES.md#workspace-photographs">Photo credits</a><a href="https://github.com/labrat-0/mod-cast-store#contribute-a-plugin">Submit a plugin ↗</a></footer>
 <script>
 'use strict';
-const HUES = { productivity: '#7dff9a', home: '#ffc46b', pets: '#ff9ad5', media: '#b48cff', world: '#6fd3ff', time: '#e8f27a',
-  'full-screen': '#9fb4ff', dev: '#5effe0', system: '#c9d2d9', news: '#ff7b6b', games: '#ff6fe0', sport: '#ffa24d', finance: '#59ff7a', icons: '#ff4fa3', bar: '#8fe3ff' };
 const RAIL = ['today', 'watch', 'radio', 'academy', 'space', 'tools', 'store', 'settings'];
 const TARGETS = { store: 'STORE', status: 'STATUS', markets: 'MARKETS', today: 'DAILY', watch: 'WATCH', listen: 'LISTEN', academy: 'LEARN', space: 'SPACE', tools: 'TOOLS',
   settings: 'SETUP', latest: 'LATEST', cams: 'LIVE CAMS', weather: 'WEATHER', clocks: 'WORLD CLOCKS', 'radio-tuner': 'RADIO TUNER', 'music-player': 'MUSIC PLAYER' };
 const SAMPLE = { analog: '', lcd: '21:08', sunmoon: '', clock: '21:08', date: 'MON 21 DEC', weather: '14°  CLOUDY', nowplaying: 'NOW PLAYING', launch: 'T-02:14:00', focus: '25:00', seconds: '00:42',
   event: '09:30\nProject review', weekday: 'MONDAY', dayprogress: 'TODAY 63%', yearprogress: '2026 97%',
-  track: '♪ NOW ON AIR', utc: '05:08 UTC', headlines: 'LIVE FEED', markets: 'NASDAQ / $21,480\n+172.40  +0.81%', pip: '▶ VIDEO', pet: 'RAT', plant: '✿', image: 'PICTURE', panel: '' };
+  track: 'NOW ON AIR', utc: '05:08 UTC', headlines: 'LIVE FEED', markets: 'NASDAQ / $21,480\n+172.40  +0.81%', pip: '▶ VIDEO', pet: 'RAT', plant: '✿', image: 'PICTURE', panel: '' };
 const CAPTION = { sunmoon: 'SUN & MOON', weather: 'WEATHER', markets: 'MARKETS', utc: 'UTC', headlines: 'LIVE', track: 'ON AIR', launch: 'LAUNCH', event: 'NEXT EVENT',
   dayprogress: 'TODAY', yearprogress: 'THIS YEAR', focus: 'FOCUS', seconds: 'ELAPSED', nowplaying: 'NOW PLAYING' };
 const SHARE = { dayprogress: .63, yearprogress: .97, focus: .4 };
@@ -125,11 +127,12 @@ function screen(p, scene) {
   if(scene.dock!=='top')bar.style.setProperty('--scale',scale);
   // The bar's six parts, in order, without the ones this layout turns off.
   const on = Object.assign({ brand: true, weather: true, feed: true, lamps: true, launch: true, clock: true }, scene.bar || {});
-  const PART = { brand: null, weather: '☀ 14°', feed: 'LIVE · NASDAQ +0.8%', lamps: '● ● ● ●', launch: 'T-2H', clock: '21:08' };
+  const PART = { brand: null, weather: ' 14°', feed: 'LIVE · NASDAQ +0.8%', lamps: '● ● ● ●', launch: 'T-2H', clock: '21:08' };
   for (const name of ['brand', 'weather', 'feed', 'lamps', 'launch', 'clock']) {
     if (on[name] === false) continue;
     if (name === 'brand') { const b = el('span'); b.append('MOD', el('em', null, '//'), 'CAST'); bar.append(b); continue; }
     const part = el('span', 'part ' + name, PART[name]);
+    if (name === 'weather') part.prepend(icon('sun'));
     bar.append(part);
   }
   s.append(bar);
@@ -203,7 +206,7 @@ function screen(p, scene) {
       while(cells.length)rows.push(cells.splice(0,7).join(' ').padEnd(20));
       text=rows.join('\n');n.style.fontSize=Math.min(w.w/182,w.h/142)+'cqw';
     }
-    if(w.type==='pip'&&p.id==='pack-countdown')n.style.backgroundImage='linear-gradient(#0003,#0007),url("'+asset('assets/art/rocket.jpg')+'")';
+    if(w.type==='pip'&&p.id==='pack-countdown')dotArt(n,'rocket');
     if (w.type === 'agenda') text = 'AGENDA\n09:30    Project review\n12:00    Lunch\n15:15    Team sync';
     const example = w.type==='bulletin' && bulletinExample(props.channel);
     const tools = {bulletin:example && example.title+'\n'+example.rows[0][1],daystats:'Time left  /  Day 11%\n2h 52m  ·  Week 87%',github:'GitHub inbox\nConnect in phone Widgets',bluesky:'@'+props.handle+'\nPublic posts and reposts',quakes:'USGS  /  M2.5+\nPast 24 hours',mission:'T-02:08:15:42\nStarlink Group 12-4\nThu 08:15',flight:'342 km\nTHERMOSPHERE',tuner:'ON AIR  FM 94.3\nGroove Salad',cam:(props.city||'Nearest cam')+'\nLIVE STILL',spacestats:'9,412  STARLINK\n640  LAUNCHES\n571  LANDINGS'};
@@ -249,7 +252,7 @@ function screen(p, scene) {
       for (let i = 0; i < count; i++) bar.append(el('b', i < Math.round(SHARE[w.type] * count) ? 'on' : null));
       n.append(bar);
     }
-    if (w.type === 'weather' && w.h >= 80 && w.w >= 160) n.append(el('span', 'sky', '☁'));
+    if (w.type === 'weather' && w.h >= 80 && w.w >= 160) { const sky = el('span', 'sky'); sky.append(icon('cloud')); n.append(sky); };
     s.append(n);
   }
   return s;
@@ -271,5 +274,5 @@ function iconScreen(p, style) {
 
 
 </script>
-<script src="store.js?v=b81b7d0"></script>
+<script src="store.js?v=carved7"></script>
 </body></html>

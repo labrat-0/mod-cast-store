@@ -29,12 +29,23 @@ The site preview uses illustrative information. All installed live data comes fr
 
 [Raycast Store](https://www.raycast.com/store) informed search and featured discovery. [Home Assistant Sections](https://www.home-assistant.io/dashboards/sections/) informed grouped controls and previews. Cover illustrations are separate from the device layout. The preview reuses the MOD//CAST pond, koi, pet and plant assets. The horizon is the supplied synth-horizon wallpaper. The launch cover uses the packaged SpaceX photograph spacex-0.jpg (SpaceX, CC0). Space Grotesk is bundled under the SIL Open Font License in assets/fonts/SPACE-LICENSE.txt.
 
+## Typeface
+
+The store uses [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) from [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts), reduced to the characters the page needs. SIL Open Font License 1.1, in `assets/fonts/JETBRAINS-MONO-LICENSE.txt`.
+
 ## Workspace photographs
 
-The web previews reuse the same cropped JPEGs as the TV. The original photographers and licenses follow.
+The web previews reuse the same cropped JPEGs as the TV. Store cards redraw photographs as black and white lines. The original photographers and licenses follow.
 
-* [Downtown LA at Sunset](https://commons.wikimedia.org/wiki/File:Downtown_LA_at_Sunset..jpg) by Kevin Stanchfield, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
-* [Downtown Los Angeles at Night](https://commons.wikimedia.org/wiki/File:Downtown_Los_Angeles_at_Night.jpg) by Camiloarenivar, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The cropped night wallpaper retains the same license.
+* [Downtown LA at Sunset](https://commons.wikimedia.org/wiki/File:Downtown_LA_at_Sunset..jpg) by Kevin Stanchfield, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Changed: cropped for the TV, and redrawn as black and white lines on the store card.
+* [Downtown Los Angeles at Night](https://commons.wikimedia.org/wiki/File:Downtown_Los_Angeles_at_Night.jpg) by Camiloarenivar, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changed: cropped for the TV, and redrawn as black and white lines on the store card. Both versions, and pictures of them, keep the CC BY-SA 4.0 license.
+* Aurora Watch card: [Earth observation from Expedition 23](https://images.nasa.gov/details/iss023e058455), NASA JSC. After Hours card: [iss061e123466](https://images.nasa.gov/details/iss061e123466), NASA JSC. NASA media, not subject to US copyright. Redrawn as lines.
+* Quiet Studio card: [Misty pines](https://polyhaven.com/a/misty_pines) by Greg Zaal, CC0. Redrawn as lines.
 * Starlink night arc by Charles & Maggie Boyer, Falcon Heavy first launch and Falcon 9 long exposure by SpaceX, CC0 via Wikimedia Commons.
+* Game Day banner: [Lion](https://www.artic.edu/artworks/70989), Rosa Bonheur (French, 1822–1899), c. 1880. Art Institute of Chicago, CC0. Cut out, relit, cropped and redrawn as lines.
+* Radio Shift banner: [Bust of Saïd Abdullah of the Darfour People](https://www.artic.edu/artworks/18751), Charles-Henri-Joseph Cordier (French, 1827-1905) Cast by Eck et Durand Fondeur (French, 19th century), 1848. Art Institute of Chicago, CC0. Cut out, relit, cropped and redrawn as lines.
+* Saved page: [Bust of Paris](https://www.artic.edu/artworks/102591), Antonio Canova (Italian, 1757–1822), 1809. Art Institute of Chicago, CC0. Cut out, relit, cropped and redrawn as lines.
+* No-results page: [Siege Helmet](https://www.artic.edu/artworks/112097), Probably Italian, 1610/20. Art Institute of Chicago, CC0. Cut out, relit, cropped and redrawn as lines.
+* Error page: [Asakurajô (Old Man Asakura) Noh mask](https://www.artic.edu/artworks/22591), Japan, 16th century. Art Institute of Chicago, CC0. Cut out, relit, cropped and redrawn as lines.
 
 Aurora, Deep Ocean, Ember, Forest Mist, Ice, Nebula, Neon Dusk and Synth Horizon come from the supplied MOD//CAST generic wallpaper collection.
