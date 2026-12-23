@@ -142,7 +142,8 @@ const assert = require('node:assert/strict');
     assert.equal(await page.locator('#bench').evaluate(el=>el.scrollWidth-el.clientWidth),0);
     await page.keyboard.press('Escape');
     await page.locator('nav [data-tab=home]').click();
-    for(let i=0;i<2;i++)await page.getByLabel('Next feature').click();
+    // Step round to the first feature, the one a reload shows.
+    while(await page.locator('.hero .dot').first().getAttribute('aria-current')!=='true')await page.getByLabel('Next feature').click();
     await page.locator('.hero .save').click();
     await page.reload();
     await page.waitForSelector('.hero');

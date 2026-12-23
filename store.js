@@ -58,8 +58,9 @@ function feedRank(p){
  if(cards.some(w=>['bulletin','bluesky','quakes','github'].includes(w.type)))return isPack(p)?3:2;
  return cards.some(w=>feedTypes.has(w.type))?1:0;
 }
-const features=['pack-countdown','pack-newsroom','pack-gameday','pack-night','pack-radio'];
+const features=['pack-newsroom','pack-gameday','ops-room','pack-countdown','pack-radio','pack-night'];
 const stories={
+ 'ops-room':'UTC and three office dials, live headlines and a shortcut to service status.',
  'pack-night':'A living koi pond, an analog clock and the next event on your calendar. Built for a quieter evening.',
  'pack-work':'Set a focus timer, check off priorities and see your meetings alongside three city clocks.',
  'pack-radio':'Give your station the big screen with track details, a studio clock and a shortcut to the tuner.',
@@ -92,19 +93,21 @@ function pager(n,count,change,number=true){
 }
 // The dot picture behind each plugin. A plugin without its own picture uses its category's.
 const SUBJECT={'pack-orbit':'ascent',
- 'pack-countdown':'rocket',skies:'rocket',flight:'ascent','launch-loop':'ascent','pack-launchpad':'rocket','mission-control':'planet','space-numbers':'planet',
+ 'pack-countdown':'rocket',skies:'rocket',flight:'ascent','launch-loop':'ascent','pack-launchpad':'rocket',
  'pack-gameday':'basketball','feed-nba':'basketball','feed-nfl':'football','feed-nhl':'puck','feed-mlb':'baseball','feed-sports':'basketball','pack-match':'football',match:'football',
  'pack-paddock':'tyre','feed-f1':'tyre','feed-drivers':'tyre','feed-race':'tyre','feed-teams':'tyre',
- 'public-posts':'letter',message:'letter','github-inbox':'brackets','feed-hn':'terminal',earthquakes:'quake','cam-window':'radar','ops-room':'radar','on-call':'radar',
+ message:'letter',earthquakes:'quake',
  'pack-night':'koi',pond:'koi',aquarium:'koi',kitchen:'cup',cook:'cup',garden:'plant',routine:'plant',companion:'pet',reading:'book',course:'book','pack-lesson':'book',rehearse:'book',
  night:'moon','night-lcd':'moon','lcd-clock':'clock','split-flap':'clock','sun-and-moon':'moon',quiet:'moon','analog-desk':'clock','world-clock':'clock',stopwatch:'timer',
  'pack-rhythm':'sun','morning-brief':'sun','follow-the-sun':'sun','pack-daylight':'sun',departure:'cloud','pack-outdoor':'cloud',travel:'globe','pack-family':'house',
- focus:'timer',desk:'timer',stretch:'timer','pack-work':'timer',calendar:'calendar','month-board':'calendar',agenda:'calendar',planning:'calendar','day-planner':'calendar','pack-review':'calendar',
- todo:'list',standup:'list','pack-check':'list',progress:'ring','year-progress':'ring','feed-time':'ring',
- screening:'film','pack-cinema':'film',studio:'film','tuner-card':'mast','pack-airwaves':'mast'
+ focus:'timer',desk:'timer',stretch:'timer',calendar:'calendar','month-board':'calendar',agenda:'calendar',planning:'calendar','day-planner':'calendar','pack-review':'calendar',
+ todo:'list',progress:'ring','year-progress':'ring','feed-time':'ring',
+ screening:'film','pack-cinema':'film',
+ // Lab machines: news, developer, system, radio and space tools.
+ 'dispatch':'rack-cables','pack-wire':'patch-board','pack-airwaves':'scope','feed-world':'server-aisle','feed-tech':'chip-die','pack-newsroom':'rack-cables','feed-hn':'socket','public-posts':'chip-city','standup':'chip-pins','on-call':'rack-cables','ops-room':'control-panel','pack-ship':'chip-city','github-inbox':'circuit','daily':'circuit','launcher':'slots','pack-check':'socket','studio':'patch-board','sound':'scope','airplay':'slots','tuner-card':'scope','mission-control':'server-aisle','space-numbers':'test-chamber','cam-window':'vacuum-chamber','pack-work':'patch-board'
 };
-const BY_CATEGORY={news:'mast',sport:'basketball',media:'vinyl',world:'globe',time:'clock',finance:'market',home:'house',productivity:'list',dev:'terminal',games:'dice',pets:'pet',system:'grid','full-screen':'ring',bar:'grid',icons:'grid'};
-const BANNER={'pack-gameday':'lion','pack-radio':'listener'};
+const BY_CATEGORY={news:'server-aisle',sport:'basketball',media:'vinyl',world:'globe',time:'clock',finance:'market',home:'house',productivity:'list',dev:'chip-die',games:'dice',pets:'pet',system:'slots','full-screen':'ring',bar:'grid',icons:'grid'};
+const BANNER={'ops-room':'lab-panel','pack-newsroom':'lab-rack','pack-gameday':'lion','pack-radio':'listener'};
 const subject=p=>SUBJECT[p.id]||BY_CATEGORY[p.category]||'grid';
 // Short sample readings for the small layout on a card, longest first. The full preview has the real panels.
 const READING={

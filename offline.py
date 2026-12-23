@@ -15,12 +15,12 @@ def data(path):
 def build():
     html = (ROOT/'index.html').read_text()
     html = html.replace('font-src \'self\'', 'font-src \'self\' data:')
-    html = html.replace('<link rel="stylesheet" href="workshop.css?v=carved7"/>', '<style>'+ (ROOT/'workshop.css').read_text() + '</style>')
-    html = html.replace('<script src="workshop.js?v=carved7"></script>', '<script>'+ (ROOT/'workshop.js').read_text() + '</script>')
-    html = html.replace('<link rel="stylesheet" href="store.css?v=carved7"/>', '<style>'+ (ROOT/'store.css').read_text() + '</style>')
-    html = html.replace('<script src="dots.js?v=carved7"></script>', '<script>'+ (ROOT/'dots.js').read_text() + '</script>')
-    html = html.replace('<script src="feed-preview.js?v=carved7"></script>', '<script>'+ (ROOT/'feed-preview.js').read_text() + '</script>')
-    html = html.replace('<script src="store.js?v=carved7"></script>', '<script>'+ (ROOT/'store.js').read_text() + '</script>')
+    html = html.replace('<link rel="stylesheet" href="workshop.css?v=lab1"/>', '<style>'+ (ROOT/'workshop.css').read_text() + '</style>')
+    html = html.replace('<script src="workshop.js?v=lab1"></script>', '<script>'+ (ROOT/'workshop.js').read_text() + '</script>')
+    html = html.replace('<link rel="stylesheet" href="store.css?v=lab1"/>', '<style>'+ (ROOT/'store.css').read_text() + '</style>')
+    html = html.replace('<script src="dots.js?v=lab1"></script>', '<script>'+ (ROOT/'dots.js').read_text() + '</script>')
+    html = html.replace('<script src="feed-preview.js?v=lab1"></script>', '<script>'+ (ROOT/'feed-preview.js').read_text() + '</script>')
+    html = html.replace('<script src="store.js?v=lab1"></script>', '<script>'+ (ROOT/'store.js').read_text() + '</script>')
     for asset in ['rat.svg', 'icon-32.png', 'fonts/jetbrains-mono.woff', 'fonts/jetbrains-mono-bold.woff']:
         html = html.replace('assets/'+asset, data(ROOT/'assets'/asset))
     icons = {p.relative_to(ROOT).as_posix(): data(p) for p in (ROOT/'assets/icons').glob('*/*.png')}

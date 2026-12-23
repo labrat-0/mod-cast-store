@@ -242,6 +242,11 @@ const PICTURES={
 };
 // Packaged art, read as brightness. rocket: SpaceX photo, CC0. The rest is original.
 const PLATES={
+ // Lab machines: rack photo by Derrick Coetzee, CC0. Drawn with waves, running light and quiet static.
+ 'lab-rack':{file:'lab-rack-cables.jpg',gain:1.05,focus:.5,y:.5,low:.28,lab:true},
+ 'lab-panel':{file:'lab-control-panel.jpg',gain:1.5,focus:.45,y:.5,low:.28,lab:'light'},
+ // Lab pictures on cards. Sources are in REFERENCES.md.
+ 'chip-die':{file:'card-chip-die.jpg',gain:1.2,focus:0.5,y:.5,low:.3},'chip-city':{file:'card-chip-city.jpg',gain:1.2,focus:0.5,y:.5,low:.3},'chip-pins':{file:'card-chip-pins.jpg',gain:1.2,focus:0.5,y:.5,low:.3},'circuit':{file:'card-circuit.jpg',gain:1.2,focus:0.5,y:.5,low:.3},'control-panel':{file:'card-control-panel.jpg',gain:1.2,focus:0.45,y:.5,low:.3},'patch-board':{file:'card-patch-board.jpg',gain:1.2,focus:0.6,y:.5,low:.3},'rack-cables':{file:'card-rack-cables.jpg',gain:1.2,focus:0.5,y:.5,low:.3},'scope':{file:'card-scope.jpg',gain:1.2,focus:0.2,y:.5,low:.3},'server-aisle':{file:'card-server-aisle.jpg',gain:1.2,focus:0.5,y:.5,low:.3},'slots':{file:'card-slots.jpg',gain:1.2,focus:0.5,y:.5,low:.3},'socket':{file:'card-socket.jpg',gain:1.2,focus:0.5,y:.5,low:.3},'test-chamber':{file:'card-test-chamber.jpg',gain:1.2,focus:0.5,y:.5,low:.3},'vacuum-chamber':{file:'card-vacuum-chamber.jpg',gain:1.2,focus:0.5,y:.5,low:.3},
  // Statues and masks, Art Institute of Chicago open access, CC0. See REFERENCES.md.
  lion:{file:'statue-lion.jpg',gain:1.1,focus:.5,y:.5,low:.4,wide:{y:.45}},paris:{file:'statue-paris.jpg',gain:1,focus:.5,y:.3,low:.4},helmet:{file:'statue-helmet.jpg',gain:1.05,focus:.5,y:.5,low:.4},
  mask:{file:'statue-mask.jpg',gain:1,focus:.5,y:.5,low:.4},listener:{file:'statue-listen.jpg',gain:1,focus:.5,y:.3,low:.4},
@@ -271,38 +276,131 @@ void main(){
  float p=(px.y+px.x*.12)/sp-h*relief+edge*ripple*.45*sin(TAU*(w*5.+px.x/(sp*7.)+flow))-flow;
  float aa=clamp(fwidth(p)*1.6,.04,.9),tri=abs(fract(p)-.5)*2.,duty=mix(.3,.84,smoothstep(.12,.8,l));
  float v=1.-smoothstep(duty-aa,duty+aa,tri);
- float q=fract(px.x/(sp*dash)+floor(p)*.382),dl=mix(.6,1.15,smoothstep(.1,.32,l)),da=1.5/(sp*dash);
+ float q=fract(px.x/(sp*dash)+(floor(p)+flow)*.382),dl=mix(.6,1.15,smoothstep(.1,.32,l)),da=1.5/(sp*dash);
  v*=dl>1.?1.:smoothstep(0.,da,q)*(1.-smoothstep(dl-da,dl,q));
  v*=mix(low,1.,smoothstep(.04,.34,l));
  o=vec4(mix(vec3(4.,5.,6.),vec3(244.,248.,255.),clamp(v,0.,1.))/255.,1.);
 }`;
+// Lab banner, adapted from Darkroom's `wavecrash`, `carve` and `hush` layers. Pass 1: waves run at each other and bend the picture.
+const HASH='float hash(vec2 p){vec3 a=fract(vec3(p.xyx)*.1031);a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}\n';
+const WAVES=`#version 300 es
+precision highp float;
+uniform sampler2D pic;uniform vec2 size,small;uniform float unit,phase,bands;out vec4 o;
+const float TAU=6.2831853;
+float form(float k,float u){
+ float f=fract(u),s=sin(TAU*u);
+ if(k<.5)return s;
+ if(k<1.5)return clamp(s*7.,-1.,1.);
+ if(k<2.5)return f<.86?f/.43-1.:1.-(f-.86)/.07;
+ if(k<3.5){float a=(f-.45)/.035,b=(f-.54)/.03,c=(f-.2)/.07;return clamp(1.15*exp(-a*a)-.75*exp(-b*b)+.22*exp(-c*c)-.05,-1.,1.);}
+ if(k<4.5)return s*sin(TAU*u*5.)*.95;
+ return abs(f-.5)*4.-1.;
+}
+float sq(float x){return x*x;}
+void main(){
+ vec2 px=gl_FragCoord.xy*size/small,push=vec2(0.);
+ float bh=size.y/bands,len=210.*unit,th=17.*unit,glow=0.,line=0.,trav=phase*6.;
+ for(int i=0;i<3;i++){
+  float r=float(i);if(r>=bands)break;
+  float t=fract(phase+r*.37),cy=(r+.5)*bh,mx=size.x*(.5+.17*sin(r*2.4+.6)),go=smoothstep(0.,.42,t);go*=go;
+  float hit=exp(-sq((t-.44)/.05)),after=smoothstep(.42,.5,t),leave=smoothstep(.72,1.,t),x=px.x,dm=abs(x-mx);
+  float xl=mix(-len,mx,go),xr=mix(size.x+len,mx,go),a=mod(r*2.,6.),b=mod(r*2.+1.,6.),c=mod(r*2.+3.,6.);
+  float el=1.-smoothstep(xl-len*.5,xl,x),er=smoothstep(xr,xr+len*.5,x),grow=smoothstep(.42,.72,t);
+  float spread=after*(1.-smoothstep(size.x*.5*grow,size.x*.75*grow+1.,dm));
+  float A=bh*.31,e=1.5/len,y[2];
+  for(int j=0;j<2;j++){
+   float d=float(j)*e;
+   y[j]=mix(form(a,x/len-trav+d)*el+form(b,x/len+trav+d)*er,form(c,dm/len-trav+d),spread)*(1.+hit*1.1*exp(-dm/(len*.9)));
+  }
+  float slope=(y[1]-y[0])*A/1.5,d=abs(px.y-cy-y[0]*A)/sqrt(1.+slope*slope),edge=size.x*.5*(1.-leave);
+  float on=max(max(el,er)*(1.-after),spread*(1.-leave*smoothstep(edge-len,edge+len,size.x*.5-dm)));
+  line=max(line,on*(1.-smoothstep(th*.6,th,d)));glow=max(glow,on*exp(-d/(th*2.2))*.5);
+  vec2 q=px-vec2(mx,cy);float R=length(q),sh=exp(-sq((R-smoothstep(.43,.85,t)*size.x*.55)/(len*.22)))*step(.43,t)*(1.-smoothstep(.6,.85,t));
+  push+=normalize(q+.001)*sh*len*.22;glow=max(glow,sh*.42);line=max(line,hit*(1.-smoothstep(0.,len*.42,R)));
+  push.y+=y[0]*on*exp(-d/(th*5.))*th*1.2;
+ }
+ float l=texture(pic,(px-push)/size).r*mix(.78,1.,min(1.,glow*1.6));
+ l*=1.-smoothstep(.15,.6,glow)*(1.-line)*.55;
+ o=vec4(vec3(clamp(max(l,line)+glow*.18,0.,1.)),1.);
+}`;
+// Pass 2: light runs through the machine, the lines are cut, and soft static gathers in the picture and in drifting shapes.
+const LAB=CARVE.replace('void main(){',HASH+`uniform float unit,phase;
+float live(vec2 p,float l){
+ vec2 d=abs(p-size*vec2(.5,.48));float lane=hash(vec2(floor((d.x>d.y?p.y:p.x)/(26.*unit)),d.x>d.y?1.:2.));
+ float t=fract((d.x+d.y)/(420.*unit)+lane*.55-phase*(1.+floor(lane*1.99))),head=smoothstep(.72,.97,t)*(1.-smoothstep(.97,1.,t));
+ return clamp(l*(.62+.38*head)+head*smoothstep(.05,.3,l)*.75,0.,1.);
+}
+float poly(vec2 p,float n){float a=atan(p.x,p.y),b=TAU/n;return cos(floor(.5+a/b)*b-a)*length(p);}
+float shape(vec2 p,float k){k=mod(k,4.);return k<.5?length(p):k<1.5?poly(p,3.)*1.5:k<2.5?poly(p,4.)*1.12:poly(p,6.)*1.05;}
+float grain(vec2 c,float k){k=mod(k,30.);return hash(c+vec2(k*17.3,k*5.7));}
+float hush(vec2 p,float v,float h){
+ // Each grain changes at its own moment, so the static never pulses as a whole.
+ vec2 c=floor(p/max(1.,3.*unit));float k=phase*30.+hash(c+3.)*30.,n=mix(grain(c,floor(k)),grain(c,floor(k)+1.),smoothstep(0.,1.,fract(k))),inside=0.,rim=0.,near=smoothstep(.12,.55,h);
+ for(int i=0;i<3;i++){
+  float r=float(i),a=TAU*(phase+r/3.),w=sin(TAU*phase+r)*.5,s=phase*4.+r;
+  vec2 q=mat2(cos(w),-sin(w),sin(w),cos(w))*(p-size*vec2(.5+.33*sin(a),.5+.24*sin(a*2.+r*2.1)));
+  float d=mix(shape(q,floor(s)+r),shape(q,floor(s)+1.+r),smoothstep(.55,1.,fract(s)))/(size.y*.3*(r<1.?1.:.68));
+  inside=max(inside,1.-smoothstep(.9,1.02,d));d=(d-.96)/.05;rim=max(rim,exp(-d*d));
+ }
+ float want=.12+.3*near+.7*(.42*inside+.38*rim),dot0=smoothstep(.92-want*.8,1.1-want*.8,n);
+ return v*(1.-.12*(1.-n)*near)+.45*dot0*(.45+.4*want+.35*max(inside*.7,rim))*(1.-v);
+}
+void main(){`).replace('h=blur(px,R)','h=blur(px,R);l=live(px,l);float z=0.').replace(' o=vec4',' v=hush(px,v,h);\n o=vec4');
 let carver;
 function carveGL(){
  if(carver!==undefined)return carver;
  const c=document.createElement('canvas'),g=c.getContext('webgl2',{antialias:false,preserveDrawingBuffer:true});
  if(!g)return carver=null;
- const prog=g.createProgram();
- for(const [type,code] of [[g.VERTEX_SHADER,'#version 300 es\nvoid main(){gl_Position=vec4(vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.),0.,1.);}'],[g.FRAGMENT_SHADER,CARVE]]){
-  const sh=g.createShader(type);g.shaderSource(sh,code);g.compileShader(sh);
-  if(!g.getShaderParameter(sh,g.COMPILE_STATUS)){console.error(g.getShaderInfoLog(sh));return carver=null}
-  g.attachShader(prog,sh);
- }
- g.linkProgram(prog);g.useProgram(prog);g.bindTexture(g.TEXTURE_2D,g.createTexture());
+ const prog=program(g,CARVE,['size','sp','R','relief','ripple','dash','low','flow']);if(!prog)return carver=null;
+ g.bindTexture(g.TEXTURE_2D,g.createTexture());
  for(const [k,v] of [[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR]])g.texParameteri(g.TEXTURE_2D,k,v);
- const u={};for(const n of ['size','sp','R','relief','ripple','dash','low','flow'])u[n]=g.getUniformLocation(prog,n);
  c.addEventListener('webglcontextlost',()=>{carver=undefined;setTimeout(repaintDots,300)});
- return carver={c,g,u,loaded:null};
+ return carver={c,g,prog,loaded:null};
+}
+function program(g,code,names){
+ const id=g.createProgram(),u={};
+ for(const [type,text] of [[g.VERTEX_SHADER,'#version 300 es\nvoid main(){gl_Position=vec4(vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.),0.,1.);}'],[g.FRAGMENT_SHADER,code]]){
+  const sh=g.createShader(type);g.shaderSource(sh,text);g.compileShader(sh);
+  if(!g.getShaderParameter(sh,g.COMPILE_STATUS)){console.error(g.getShaderInfoLog(sh));return null}
+  g.attachShader(id,sh);
+ }
+ g.linkProgram(id);for(const n of names)u[n]=g.getUniformLocation(id,n);
+ return {id,u};
+}
+// The waves are soft, so they are drawn at half size and the lines are cut from them at full size.
+function labWaves(k,W,H,unit,phase,waves){
+ const {g}=k,w=Math.ceil(W/2),h=Math.ceil(H/2);
+ if(k.lab===undefined){
+  const wave=program(g,WAVES,['size','small','unit','phase','bands']),cut=program(g,LAB,['size','sp','R','relief','ripple','dash','low','flow','unit','phase']);
+  k.lab=wave&&cut?{wave,cut,pic:g.getParameter(g.TEXTURE_BINDING_2D),tex:g.createTexture(),fbo:g.createFramebuffer()}:null;
+ }
+ const l=k.lab;if(!l)return null;
+ if(l.w!==w||l.h!==h){
+  g.bindTexture(g.TEXTURE_2D,l.tex);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,w,h,0,g.RGBA,g.UNSIGNED_BYTE,null);
+  for(const [n,v] of [[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR]])g.texParameteri(g.TEXTURE_2D,n,v);
+  g.bindFramebuffer(g.FRAMEBUFFER,l.fbo);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,l.tex,0);
+  g.bindTexture(g.TEXTURE_2D,l.pic);l.w=w;l.h=h;
+ }
+ g.bindFramebuffer(g.FRAMEBUFFER,l.fbo);g.viewport(0,0,w,h);g.useProgram(l.wave.id);
+ const u=l.wave.u;g.uniform2f(u.size,W,H);g.uniform2f(u.small,w,h);g.uniform1f(u.unit,unit);g.uniform1f(u.phase,phase);
+ // Two waves on a phone, three on wider screens, none where only light runs through the machine.
+ g.uniform1f(u.bands,!waves?0:W/unit<800?2:3);g.drawArrays(g.TRIANGLES,0,3);
+ g.bindFramebuffer(g.FRAMEBUFFER,null);g.bindTexture(g.TEXTURE_2D,l.tex);
+ return l;
 }
 function carve(canvas,flow=0){
  const k=carveGL(),{source,hero,picture}=canvas.dots,low=PLATES[picture]?.low||.3;if(!k||!source)return false;
- const {g,u}=k,W=canvas.width,H=canvas.height,dpr=devicePixelRatio||1;
+ const {g}=k,W=canvas.width,H=canvas.height,dpr=devicePixelRatio||1;
  if(k.c.width!==W||k.c.height!==H){k.c.width=W;k.c.height=H}
  g.viewport(0,0,W,H);
  if(k.loaded!==source){g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,source);k.loaded=source}
- g.uniform2f(u.size,W,H);
+ // The lab banner repeats every 8 seconds.
+ const unit=.7*dpr,phase=flow/4%1,lab=hero===true&&PLATES[picture]?.lab?labWaves(k,W,H,unit,phase,PLATES[picture].lab===true):null,{id,u}=lab?lab.cut:k.prog;
+ g.viewport(0,0,W,H);g.useProgram(id);g.uniform2f(u.size,W,H);
+ if(lab){g.uniform1f(u.unit,unit);g.uniform1f(u.phase,phase);flow=phase*2}
  // Line spacing is a set width in CSS pixels, drawn on exact device pixels.
- for(const [n,v] of Object.entries(hero?{sp:(hero==='page'?4:5.6)*dpr,R:(hero==='page'?3.4:4.8)*dpr,relief:5,ripple:.8,dash:2.4,low}:{sp:Math.max(3,2.5*dpr),R:1.8*dpr,relief:3.2,ripple:.6,dash:2.2,low}))g.uniform1f(u[n],v);
- g.uniform1f(u.flow,flow);g.drawArrays(g.TRIANGLES,0,3);
+ for(const [n,v] of Object.entries(lab?{sp:5.6*dpr,R:4.2*dpr,relief:3,ripple:.5,dash:2.6,low}:hero?{sp:(hero==='page'?4:5.6)*dpr,R:(hero==='page'?3.4:4.8)*dpr,relief:5,ripple:.8,dash:2.4,low}:{sp:Math.max(3,2.5*dpr),R:1.8*dpr,relief:3.2,ripple:.6,dash:2.2,low}))g.uniform1f(u[n],v);
+ g.uniform1f(u.flow,flow);g.drawArrays(g.TRIANGLES,0,3);if(lab)g.bindTexture(g.TEXTURE_2D,lab.pic);
  canvas.getContext('2d').drawImage(k.c,0,0);return true;
 }
 // The picture in plain gray, before it is cut into lines. Cards keep the subject above the layout.
@@ -346,7 +444,7 @@ async function paintDots(canvas){
  Object.assign(canvas.style,{width:W/dpr+'px',height:H/dpr+'px',left:(Math.floor(X)-X)/dpr-host.clientLeft+'px',top:(Math.floor(Y)-Y)/dpr-host.clientTop+'px'});
  canvas.width=W;canvas.height=H;
  canvas.dots.source=graySource(picture,image,W,H,hero,!hero&&host.classList.contains('high'));
- carve(canvas,hero?flowNow:0);
+ carve(canvas,hero?flowNow:canvas.dots.flow||0);
  canvas.dataset.painted=picture;
 }
 // The banner's lines flow over a still subject: two line spacings every 4 seconds.
@@ -359,11 +457,14 @@ function flowFrame(now){
  if(now-flowLast<1000/24-2)return;
  const late=now-flowLast,gap=Math.min(100,late);flowLast=now;
  if(flowPaused||calm.matches||document.hidden||document.querySelector('dialog[open]'))return;
+ // The card under the pointer or keyboard focus flows too.
+ const near=document.querySelector('.entry:is(:hover,:focus-within) .art>canvas');
+ if(near?.dots?.source&&flowSlow<=12)carve(near,near.dots.flow=((near.dots.flow||0)+gap/2000)%840);
  const c=document.querySelector('.heroArt canvas');if(!c?.dots?.source)return;
  const r=c.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
  // A device that cannot keep up shows the still picture.
  if(flowSlow>12)return;
- flowSlow=late>110&&late<1000?flowSlow+1:Math.max(0,flowSlow-1);
+ flowSlow=late>90&&late<1000?flowSlow+1:Math.max(0,flowSlow-1);
  flowNow=(flowNow+gap/2000)%840;carve(c,flowNow);
 }
 requestAnimationFrame(flowFrame);
