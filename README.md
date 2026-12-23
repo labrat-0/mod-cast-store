@@ -1,11 +1,11 @@
 <div align="center">
 
-<a href="https://ratlabs.tech/mod-cast-store/"><img src=".github/ratlabs-banner.svg" alt="RatLabs · MOD//CAST Store" width="100%"></a>
+<a href="https://ratlabs.tech/mod-cast-store/"><img src="assets/banner.png" alt="MOD//CAST Store beside a rocket launch cut into white lines" width="100%"></a>
 
-![mods](https://img.shields.io/badge/mods-118-24283b?style=for-the-badge&labelColor=1a1b26&color=24283b)
-![packs](https://img.shields.io/badge/workspace_packs-28-24283b?style=for-the-badge&labelColor=1a1b26&color=24283b)
-![categories](https://img.shields.io/badge/categories-15-24283b?style=for-the-badge&labelColor=1a1b26&color=24283b)
-[![ratlabs](https://img.shields.io/badge/ratlabs-lab-24283b?style=for-the-badge&labelColor=1a1b26&color=24283b)](https://ratlabs.tech)
+![mods](https://img.shields.io/badge/mods-118-2f3744?style=for-the-badge&labelColor=0c0f14&color=2f3744)
+![packs](https://img.shields.io/badge/workspace_packs-28-2f3744?style=for-the-badge&labelColor=0c0f14&color=2f3744)
+![categories](https://img.shields.io/badge/categories-15-2f3744?style=for-the-badge&labelColor=0c0f14&color=2f3744)
+[![ratlabs](https://img.shields.io/badge/ratlabs-lab-2f3744?style=for-the-badge&labelColor=0c0f14&color=2f3744)](https://ratlabs.tech)
 
 </div>
 
@@ -15,12 +15,12 @@
 Every mod is one readable <code>.rat</code> file. Install it from the TV, the phone or an AI, arrange it with the remote, undo it in one press.</p>
 
 <p align="center">
-<a href="https://ratlabs.tech/mod-cast-store/"><img alt="Browse the store" src="https://img.shields.io/badge/browse-the_store-ff7a3d?style=for-the-badge&labelColor=0e0e0e"></a>
-<a href="https://ratlabs.tech/mod-cast-store/catalog.json"><img alt="Feed for apps and agents" src="https://img.shields.io/badge/feed-catalog.json-39ff88?style=for-the-badge&labelColor=0e0e0e"></a>
-<a href="LANGUAGE.md"><img alt="Write a mod" src="https://img.shields.io/badge/write_a_mod-.rat_guide-e8e8e8?style=for-the-badge&labelColor=0e0e0e"></a>
+<a href="https://ratlabs.tech/mod-cast-store/"><img alt="Browse the store" src="https://img.shields.io/badge/browse-the_store-edf3fb?style=for-the-badge&labelColor=0c0f14"></a>
+<a href="https://ratlabs.tech/mod-cast-store/catalog.json"><img alt="Feed for apps and agents" src="https://img.shields.io/badge/feed-catalog.json-edf3fb?style=for-the-badge&labelColor=0c0f14"></a>
+<a href="LANGUAGE.md"><img alt="Write a mod" src="https://img.shields.io/badge/write_a_mod-.rat_guide-edf3fb?style=for-the-badge&labelColor=0c0f14"></a>
 </p>
 
-<p align="center"><a href="https://ratlabs.tech/mod-cast-store/"><img src="assets/previews/storefront.jpg" alt="The MOD//CAST Store: a featured Golden Hour mod pack over the Los Angeles skyline, Customize and Preview buttons, and staff picks Night Launch, Pacific Handoff, Quiet Studio, Aurora Watch and After Hours" width="100%"></a></p>
+<p align="center"><a href="https://ratlabs.tech/mod-cast-store/"><img src="assets/previews/storefront.jpg" alt="The MOD//CAST Store: a featured Launch Control mod pack with a rocket launch cut into white lines, Preview and Customize buttons, and a row of staff picks" width="100%"></a></p>
 
 <p align="center">
 <a href="#the-workspace-packs"><b>Workspace packs</b></a> ·
@@ -88,29 +88,29 @@ The first four layouts require a build with bulletin and Time Left support. Prev
 <td width="33%" valign="top"><a href="plugins/pack-grove.rat"><img src="assets/previews/pack-grove.jpg" alt="Quiet Studio on the TV: Start a 40 minute work block."></a><br><b>Quiet Studio</b><br><sub>Start a 40 minute work block.</sub></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="plugins/pack-work.rat"><img src="assets/previews/pack-work.jpg" alt="Workplace on the TV: Plan a work block with your calendar, a 50 minute timer, priority list and the next meeting across time zones."></a><br><b>Workplace</b><br><sub>Plan a work block with your calendar, a 50 minute timer, priority list and the next meeting across time zones.</sub></td>
-<td width="33%" valign="top"><a href="plugins/pack-family.rat"><img src="assets/previews/pack-family.jpg" alt="Family landing on the TV: Leave a household message beside the family calendar, weather and a shared departure checklist."></a><br><b>Family landing</b><br><sub>Leave a household message beside the family calendar, weather and a shared departure checklist.</sub></td>
-<td width="33%" valign="top"><a href="plugins/pack-review.rat"><img src="assets/previews/pack-review.jpg" alt="Weekly review on the TV: See the whole month and upcoming events while reviewing goals and choosing the next milestone."></a><br><b>Weekly review</b><br><sub>See the whole month and upcoming events while reviewing goals and choosing the next milestone.</sub></td>
+<td width="33%" valign="top"><a href="plugins/pack-work.rat"><img src="assets/previews/pack-work.jpg" alt="Workplace layout preview: Plan a work block with your calendar, a 50 minute timer, priority list and the next meeting across time zones."></a><br><b>Workplace</b><br><sub>Plan a work block with your calendar, a 50 minute timer, priority list and the next meeting across time zones.</sub></td>
+<td width="33%" valign="top"><a href="plugins/pack-family.rat"><img src="assets/previews/pack-family.jpg" alt="Family landing layout preview: Leave a household message beside the family calendar, weather and a shared departure checklist."></a><br><b>Family landing</b><br><sub>Leave a household message beside the family calendar, weather and a shared departure checklist.</sub></td>
+<td width="33%" valign="top"><a href="plugins/pack-review.rat"><img src="assets/previews/pack-review.jpg" alt="Weekly review layout preview: See the whole month and upcoming events while reviewing goals and choosing the next milestone."></a><br><b>Weekly review</b><br><sub>See the whole month and upcoming events while reviewing goals and choosing the next milestone.</sub></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="plugins/pack-ship.rat"><img src="assets/previews/pack-ship.jpg" alt="Release desk on the TV: Run a deployment with UTC time, service status, a rollout checklist and an elapsed verification clock."></a><br><b>Release desk</b><br><sub>Run a deployment with UTC time, service status, a rollout checklist and an elapsed verification clock.</sub></td>
-<td width="33%" valign="top"><a href="plugins/pack-table.rat"><img src="assets/previews/pack-table.jpg" alt="Tabletop tournament on the TV: Track two scores and time each turn."></a><br><b>Tabletop tournament</b><br><sub>Track two scores and time each turn.</sub></td>
-<td width="33%" valign="top"><a href="plugins/pack-markets.rat"><img src="assets/previews/pack-markets.jpg" alt="Market sessions on the TV: Follow rotating market quotes beside four trading city clocks, the Markets tool and your calendar."></a><br><b>Market sessions</b><br><sub>Follow rotating market quotes beside four trading city clocks, the Markets tool and your calendar.</sub></td>
+<td width="33%" valign="top"><a href="plugins/pack-ship.rat"><img src="assets/previews/pack-ship.jpg" alt="Release desk layout preview: Run a deployment with UTC time, service status, a rollout checklist and an elapsed verification clock."></a><br><b>Release desk</b><br><sub>Run a deployment with UTC time, service status, a rollout checklist and an elapsed verification clock.</sub></td>
+<td width="33%" valign="top"><a href="plugins/pack-table.rat"><img src="assets/previews/pack-table.jpg" alt="Tabletop tournament layout preview: Track two scores and time each turn."></a><br><b>Tabletop tournament</b><br><sub>Track two scores and time each turn.</sub></td>
+<td width="33%" valign="top"><a href="plugins/pack-markets.rat"><img src="assets/previews/pack-markets.jpg" alt="Market sessions layout preview: Follow rotating market quotes beside four trading city clocks, the Markets tool and your calendar."></a><br><b>Market sessions</b><br><sub>Follow rotating market quotes beside four trading city clocks, the Markets tool and your calendar.</sub></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="plugins/pack-cinema.rat"><img src="assets/previews/pack-cinema.jpg" alt="Cinema companion on the TV: Watch docked video next to its artwork and playback details, a local clock and the Watch shortcut."></a><br><b>Cinema companion</b><br><sub>Watch docked video next to its artwork and playback details, a local clock and the Watch shortcut.</sub></td>
-<td width="33%" valign="top"><a href="plugins/pack-lesson.rat"><img src="assets/previews/pack-lesson.jpg" alt="Workshop studio on the TV: Keep a lesson playing beside a practice timer, checkpoints and a shortcut back to Learn."></a><br><b>Workshop studio</b><br><sub>Keep a lesson playing beside a practice timer, checkpoints and a shortcut back to Learn.</sub></td>
-<td width="33%" valign="top"><a href="plugins/pack-radio.rat"><img src="assets/previews/pack-radio.jpg" alt="Radio shift on the TV: Monitor the current station and song, open the tuner and keep an accurate studio clock."></a><br><b>Radio shift</b><br><sub>Monitor the current station and song, open the tuner and keep an accurate studio clock.</sub></td>
+<td width="33%" valign="top"><a href="plugins/pack-cinema.rat"><img src="assets/previews/pack-cinema.jpg" alt="Cinema companion layout preview: Watch docked video next to its artwork and playback details, a local clock and the Watch shortcut."></a><br><b>Cinema companion</b><br><sub>Watch docked video next to its artwork and playback details, a local clock and the Watch shortcut.</sub></td>
+<td width="33%" valign="top"><a href="plugins/pack-lesson.rat"><img src="assets/previews/pack-lesson.jpg" alt="Workshop studio layout preview: Keep a lesson playing beside a practice timer, checkpoints and a shortcut back to Learn."></a><br><b>Workshop studio</b><br><sub>Keep a lesson playing beside a practice timer, checkpoints and a shortcut back to Learn.</sub></td>
+<td width="33%" valign="top"><a href="plugins/pack-radio.rat"><img src="assets/previews/pack-radio.jpg" alt="Radio shift layout preview: Monitor the current station and song, open the tuner and keep an accurate studio clock."></a><br><b>Radio shift</b><br><sub>Monitor the current station and song, open the tuner and keep an accurate studio clock.</sub></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="plugins/pack-daylight.rat"><img src="assets/previews/pack-daylight.jpg" alt="Daylight field desk on the TV: Compare daylight at home with four city clocks, current conditions and the live camera directory."></a><br><b>Daylight field desk</b><br><sub>Compare daylight at home with four city clocks, current conditions and the live camera directory.</sub></td>
-<td width="33%" valign="top"><a href="plugins/pack-night.rat"><img src="assets/previews/pack-night.jpg" alt="Night aquarium on the TV: A quiet koi window with a dim clock, moon phase and a muted view of upcoming plans."></a><br><b>Night aquarium</b><br><sub>A quiet koi window with a dim clock, moon phase and a muted view of upcoming plans.</sub></td>
-<td width="33%" valign="top"><a href="plugins/pack-check.rat"><img src="assets/previews/pack-check.jpg" alt="Service desk on the TV: Check service status and setup alongside live TV updates and a repeatable troubleshooting list."></a><br><b>Service desk</b><br><sub>Check service status and setup alongside live TV updates and a repeatable troubleshooting list.</sub></td>
+<td width="33%" valign="top"><a href="plugins/pack-daylight.rat"><img src="assets/previews/pack-daylight.jpg" alt="Daylight field desk layout preview: Compare daylight at home with four city clocks, current conditions and the live camera directory."></a><br><b>Daylight field desk</b><br><sub>Compare daylight at home with four city clocks, current conditions and the live camera directory.</sub></td>
+<td width="33%" valign="top"><a href="plugins/pack-night.rat"><img src="assets/previews/pack-night.jpg" alt="Night aquarium layout preview: A quiet koi window with a dim clock, moon phase and a muted view of upcoming plans."></a><br><b>Night aquarium</b><br><sub>A quiet koi window with a dim clock, moon phase and a muted view of upcoming plans.</sub></td>
+<td width="33%" valign="top"><a href="plugins/pack-check.rat"><img src="assets/previews/pack-check.jpg" alt="Service desk layout preview: Check service status and setup alongside live TV updates and a repeatable troubleshooting list."></a><br><b>Service desk</b><br><sub>Check service status and setup alongside live TV updates and a repeatable troubleshooting list.</sub></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="plugins/pack-wire.rat"><img src="assets/previews/pack-wire.jpg" alt="News monitor on the TV: Watch a live channel with UTC time, rotating TV updates and a shortcut to the latest videos."></a><br><b>News monitor</b><br><sub>Watch a live channel with UTC time, rotating TV updates and a shortcut to the latest videos.</sub></td>
-<td width="33%" valign="top"><a href="plugins/pack-match.rat"><img src="assets/previews/pack-match.jpg" alt="Match broadcast on the TV: Dock a match beside editable home and away scores with a running elapsed clock."></a><br><b>Match broadcast</b><br><sub>Dock a match beside editable home and away scores with a running elapsed clock.</sub></td>
-<td width="33%" valign="top"><a href="plugins/pack-countdown.rat"><img src="assets/previews/pack-countdown.jpg" alt="Launch control on the TV: Watch a launch feed with a live countdown, UTC time and a shortcut to Space."></a><br><b>Launch control</b><br><sub>Watch a launch feed with a live countdown, UTC time and a shortcut to Space.</sub></td>
+<td width="33%" valign="top"><a href="plugins/pack-wire.rat"><img src="assets/previews/pack-wire.jpg" alt="News monitor layout preview: Watch a live channel with UTC time, rotating TV updates and a shortcut to the latest videos."></a><br><b>News monitor</b><br><sub>Watch a live channel with UTC time, rotating TV updates and a shortcut to the latest videos.</sub></td>
+<td width="33%" valign="top"><a href="plugins/pack-match.rat"><img src="assets/previews/pack-match.jpg" alt="Match broadcast layout preview: Dock a match beside editable home and away scores with a running elapsed clock."></a><br><b>Match broadcast</b><br><sub>Dock a match beside editable home and away scores with a running elapsed clock.</sub></td>
+<td width="33%" valign="top"><a href="plugins/pack-countdown.rat"><img src="assets/previews/pack-countdown.jpg" alt="Launch control layout preview: Watch a launch feed with a live countdown, UTC time and a shortcut to Space."></a><br><b>Launch control</b><br><sub>Watch a launch feed with a live countdown, UTC time and a shortcut to Space.</sub></td>
 </tr>
 </table>
 

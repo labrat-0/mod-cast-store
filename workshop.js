@@ -1,7 +1,6 @@
 // Edits are local. Only known components from the reviewed catalog can be inserted.
 function customize(plugin) {
   const dlg = el('dialog'); dlg.id = 'bench'; dlg.setAttribute('aria-labelledby','bench-title');
-  dlg.style.setProperty('--c', HUES[plugin.category] || '#7dff9a');
   const initial = parse(plugin.source);
   const draft = structuredClone(initial);
   const icons = plugin.source.startsWith('RAT 2\nModule Icons');

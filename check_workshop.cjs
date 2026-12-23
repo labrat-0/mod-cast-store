@@ -19,8 +19,19 @@ const assert = require('node:assert/strict');
     await page.goto(pathToFileURL(file).href);
     const plugins=JSON.parse(fs.readFileSync('catalog.json')).plugins;
     await page.waitForSelector('.hero');
-    assert.equal(await page.locator('.shelf .entry').count(),5);
-    await page.getByText('Preview',{exact:true}).click();
+    assert.equal(await page.locator('.shelf .entry').count(),10);
+    await page.waitForFunction(()=>document.querySelectorAll('canvas[data-painted]').length>=10);
+    const art=await page.evaluate(()=>plugins.filter(p=>!PICTURES[subject(p)]&&!PLATES[subject(p)]).map(p=>p.id));
+    assert.deepEqual(art,[]);
+    // Dots stay one canvas pixel to one device pixel.
+    assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll('canvas[data-painted]')].filter(c=>Math.abs(c.getBoundingClientRect().width*devicePixelRatio-c.width)>.05).length),0);
+    assert.equal(await page.locator('.inks').count(),0);
+    // Banner motion can be paused, and the choice is kept.
+    await page.getByRole('button',{name:'Pause banner motion'}).click();
+    assert.equal(await page.evaluate(()=>localStorage.getItem('mod.still')),'1');
+    await page.reload();
+    await page.getByRole('button',{name:'Play banner motion'}).waitFor();
+    await page.evaluate(()=>details(plugins.find(p=>p.id==='pack-dusk')));
     await page.locator('.detail .event').click();
     assert.match(await page.locator('.explain').innerText(),/Calendar/);
     assert.match(await page.locator('.reading').innerText(),/Project review/);
