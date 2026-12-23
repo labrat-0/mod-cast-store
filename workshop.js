@@ -86,6 +86,11 @@ function customize(plugin) {
       if('text' in p)field('Text',p.text,v=>p.text=v,null,true).maxLength=({checklist:240,score:24})[w.type]||80;
       if(['plant','pet'].includes(w.type))field('Name',p.name||'',v=>p.name=v,null,true).maxLength=16;
       if(w.type==='worldclock')field('Cities · up to four',p.cities||'LOCAL,NEW YORK,BERLIN,TOKYO',v=>p.cities=v.toUpperCase(),null,true).maxLength=80;
+      if(w.type==='bulletin'){
+        const choose=field('Feed',p.channel,v=>p.channel=v,Object.keys(bulletinSamples),true);
+        for(const option of choose.options)option.textContent=bulletinSamples[option.value][0];
+      }
+      if(w.type==='bluesky')field('Public Bluesky handle',p.handle||'',v=>p.handle=v.trim().replace(/^@/,'').toLowerCase(),null,true).maxLength=65;
       if(w.type==='cam')field('City · blank for the nearest',p.city||'',v=>{if(v.trim())p.city=v.trim();else delete p.city},null,true).maxLength=24;
       if(w.type==='tile')field('Destination',p.target,v=>p.target=v,Object.keys(TARGETS),true);
       for(const [kind,k,label,lo,hi] of [['focus','minutes','Minutes',1,180],['score','value','Points',0,9999],['koi','fish','Fish',1,3]])if(w.type===kind){
@@ -94,7 +99,7 @@ function customize(plugin) {
       if(['clock','lcd'].includes(w.type))field('Hours',p.format||'24',v=>p.format=v,['12','24']);
       if(['clock','analog','lcd'].includes(w.type))field('Seconds',p.seconds?'on':'off',v=>p.seconds=v==='on',['on','off']);
       if(w.type==='koi')field('Pond',p.pond===false?'off':'on',v=>p.pond=v==='on',['on','off']);
-      if(!['tile','panel','koi','image','pet','plant','pip','mission','flight','tuner','cam','spacestats'].includes(w.type)){
+      if(!['tile','panel','koi','image','pet','plant','pip','mission','flight','tuner','cam','spacestats','bluesky','quakes','github','bulletin','daystats'].includes(w.type)){
         field('Ink',p.role||'ink',v=>p.role=v,['ink','text','muted']);
         if(!['worldclock','agenda','nowcard','lcd','analog'].includes(w.type))field('Font size',p.size||32,v=>p.size=+v,range(16,120));
       }
@@ -127,6 +132,9 @@ function customize(plugin) {
       if(w.x+w.w>1280||w.y+w.h>720)return w.id+' extends outside the screen.';
       if(w.y<208&&w.type!=='tile')return 'Leave row 1 for shortcuts.';
       if((draft.bar?.dock==='left'&&w.x<side)||(draft.bar?.dock==='right'&&w.x+w.w>1280-side))return w.id+' overlaps the bar.';
+      if(['bluesky','quakes','github','bulletin','daystats'].includes(w.type)&&(w.w<472||w.h<232))return 'Use four columns and two rows or more for feeds.';
+      if(w.type==='bulletin'&&!Object.hasOwn(bulletinSamples,p.channel))return 'Choose a feed.';
+      if(w.type==='bluesky'&&!validPublicHandle(p.handle))return 'Enter a public handle such as bsky.app.';
       if(w.w<({agenda:232,nowcard:352,worldclock:232,pip:160,lcd:160,sunmoon:232,mission:352,flight:232,tuner:352,cam:232,spacestats:352}[w.type]||40)||(w.type==='flight'&&w.h<232))return 'Widen '+w.id+' to fit its content.';
       const conflict=ws.find(o=>o!==w&&w.type!=='panel'&&o.type!=='panel'&&w.x<o.x+o.w&&o.x<w.x+w.w&&w.y<o.y+o.h&&o.y<w.y+w.h);
       if(conflict)return w.id+' overlaps '+conflict.id+'. Move or resize one.';

@@ -784,6 +784,166 @@
       "version": "1.0.0",
       "category": "world",
       "source": "RAT 2\nModule Scene\nTitle Launch Desk\nBar {\"dock\":\"top\"}\nAdd ascent flight 44 208 352 472 {}\nAdd schedule mission 404 208 832 232 {}\nAdd numbers spacestats 404 448 832 112 {}\nAdd universal utc 404 568 832 112 {\"size\":30}\n"
+    },
+    {
+      "id": "public-posts",
+      "title": "Bluesky Feed",
+      "summary": "Follow a public Bluesky account. Set its handle in Widgets for recent posts and reposts. Updates every five minutes.",
+      "version": "1.0.0",
+      "category": "news",
+      "source": "RAT 2\nModule Scene\nTitle Bluesky Feed\nAdd posts bluesky 44 208 592 472 {\"handle\":\"bsky.app\"}\n"
+    },
+    {
+      "id": "earthquakes",
+      "title": "Earthquakes",
+      "summary": "USGS reports of magnitude 2.5 or higher from the past day. Updates every five minutes. For information only.",
+      "version": "1.0.0",
+      "category": "world",
+      "source": "RAT 2\nModule Scene\nTitle Earthquakes\nAdd reports quakes 644 208 592 472 {}\n"
+    },
+    {
+      "id": "github-inbox",
+      "title": "GitHub Inbox",
+      "summary": "Share unread GitHub counts from your phone. See reviews, mentions and assignments without showing repository names.",
+      "version": "1.0.0",
+      "category": "dev",
+      "source": "RAT 2\nModule Scene\nTitle GitHub Inbox\nAdd inbox github 44 208 592 232 {}\n"
+    },
+    {
+      "id": "feed-hn",
+      "title": "Hacker News",
+      "summary": "Read the Hacker News front page in ranked order. Checks RSS every 15 minutes.",
+      "version": "1.0.0",
+      "category": "dev",
+      "source": "RAT 2\nModule Scene\nTitle Hacker News\nAdd hn bulletin 44 208 592 472 {\"channel\":\"hn\"}\n"
+    },
+    {
+      "id": "feed-world",
+      "title": "World News",
+      "summary": "Follow world headlines from BBC News, with publication times in UTC. Checks RSS every 15 minutes.",
+      "version": "1.0.0",
+      "category": "news",
+      "source": "RAT 2\nModule Scene\nTitle World News\nAdd world bulletin 44 208 592 472 {\"channel\":\"world\"}\n"
+    },
+    {
+      "id": "feed-tech",
+      "title": "Tech Report",
+      "summary": "Latest technology headlines from BBC News. Checks RSS every 15 minutes.",
+      "version": "1.0.0",
+      "category": "news",
+      "source": "RAT 2\nModule Scene\nTitle Tech Report\nAdd tech bulletin 44 208 592 472 {\"channel\":\"tech\"}\n"
+    },
+    {
+      "id": "feed-sports",
+      "title": "Sports Desk",
+      "summary": "See the latest BBC Sport headlines. Checks RSS every 15 minutes.",
+      "version": "1.0.0",
+      "category": "sport",
+      "source": "RAT 2\nModule Scene\nTitle Sports Desk\nAdd sports bulletin 44 208 592 472 {\"channel\":\"sports\"}\n"
+    },
+    {
+      "id": "feed-f1",
+      "title": "Formula One News",
+      "summary": "Follow the teams, drivers and race weekends through BBC Sport. Checks RSS every 15 minutes.",
+      "version": "1.0.0",
+      "category": "sport",
+      "source": "RAT 2\nModule Scene\nTitle Formula One News\nAdd f1 bulletin 44 208 592 472 {\"channel\":\"f1\"}\n"
+    },
+    {
+      "id": "feed-drivers",
+      "title": "F1 Driver Standings",
+      "summary": "Compare season points and wins in championship order. Jolpica data shows the season and round.",
+      "version": "1.0.0",
+      "category": "sport",
+      "source": "RAT 2\nModule Scene\nTitle F1 Driver Standings\nAdd drivers bulletin 44 208 592 472 {\"channel\":\"drivers\"}\n"
+    },
+    {
+      "id": "feed-race",
+      "title": "F1 Race Results",
+      "summary": "Review the latest published Grand Prix classification and points from Jolpica, including between race weekends.",
+      "version": "1.0.0",
+      "category": "sport",
+      "source": "RAT 2\nModule Scene\nTitle F1 Race Results\nAdd race bulletin 44 208 592 472 {\"channel\":\"race\"}\n"
+    },
+    {
+      "id": "feed-teams",
+      "title": "F1 Team Standings",
+      "summary": "Track the F1 constructors’ championship by points and wins from Jolpica. Updates every 15 minutes.",
+      "version": "1.0.0",
+      "category": "sport",
+      "source": "RAT 2\nModule Scene\nTitle F1 Team Standings\nAdd teams bulletin 44 208 592 472 {\"channel\":\"teams\"}\n"
+    },
+    {
+      "id": "feed-nfl",
+      "title": "NFL Scoreboard",
+      "summary": "Follow the NFL slate with kickoff times, scores and finals from ESPN. Checks every minute.",
+      "version": "1.0.0",
+      "category": "sport",
+      "source": "RAT 2\nModule Scene\nTitle NFL Scoreboard\nAdd nfl bulletin 44 208 592 472 {\"channel\":\"nfl\"}\n"
+    },
+    {
+      "id": "feed-nhl",
+      "title": "NHL Scoreboard",
+      "summary": "See NHL matchups, period updates and final scores from ESPN. Checks every minute.",
+      "version": "1.0.0",
+      "category": "sport",
+      "source": "RAT 2\nModule Scene\nTitle NHL Scoreboard\nAdd nhl bulletin 44 208 592 472 {\"channel\":\"nhl\"}\n"
+    },
+    {
+      "id": "feed-mlb",
+      "title": "MLB Scoreboard",
+      "summary": "Check MLB start times, innings and scores from ESPN. Updates every minute.",
+      "version": "1.0.0",
+      "category": "sport",
+      "source": "RAT 2\nModule Scene\nTitle MLB Scoreboard\nAdd mlb bulletin 44 208 592 472 {\"channel\":\"mlb\"}\n"
+    },
+    {
+      "id": "pack-gameday",
+      "title": "Game Day",
+      "summary": "Keep NBA, NFL, NHL and MLB scores together. Each board checks ESPN every minute. Scores may be delayed.",
+      "version": "1.0.0",
+      "category": "sport",
+      "source": "RAT 2\nModule Scene\nTitle Game Day\nBar {\"dock\":\"top\"}\nAdd nba bulletin 44 208 592 232 {\"channel\":\"nba\"}\nAdd nfl bulletin 644 208 592 232 {\"channel\":\"nfl\"}\nAdd nhl bulletin 44 448 592 232 {\"channel\":\"nhl\"}\nAdd mlb bulletin 644 448 592 232 {\"channel\":\"mlb\"}\n"
+    },
+    {
+      "id": "feed-nba",
+      "title": "NBA Scoreboard",
+      "summary": "Follow scheduled games, scores and finals from ESPN. Checks every minute. Scores can be delayed.",
+      "version": "1.0.0",
+      "category": "sport",
+      "source": "RAT 2\nModule Scene\nTitle NBA Scoreboard\nAdd nba bulletin 44 208 592 472 {\"channel\":\"nba\"}\n"
+    },
+    {
+      "id": "feed-time",
+      "title": "Time Left",
+      "summary": "Check time remaining today, this week, this month and this year. Uses the TV clock. Weeks start Monday.",
+      "version": "1.0.0",
+      "category": "time",
+      "source": "RAT 2\nModule Scene\nTitle Time Left\nAdd remaining daystats 44 208 592 232 {}\n"
+    },
+    {
+      "id": "pack-newsroom",
+      "title": "Newsroom",
+      "summary": "Scan world, tech and sports headlines with Hacker News. Each panel updates every 15 minutes.",
+      "version": "1.0.0",
+      "category": "news",
+      "source": "RAT 2\nModule Scene\nTitle Newsroom\nBar {\"dock\":\"top\"}\nAdd world bulletin 44 208 592 232 {\"channel\":\"world\"}\nAdd hackers bulletin 644 208 592 232 {\"channel\":\"hn\"}\nAdd tech bulletin 44 448 592 232 {\"channel\":\"tech\"}\nAdd sports bulletin 644 448 592 232 {\"channel\":\"sports\"}\n"
+    },
+    {
+      "id": "pack-paddock",
+      "title": "F1 Paddock",
+      "summary": "Keep Formula One news, driver standings and the last race result together beside a UTC clock.",
+      "version": "1.0.0",
+      "category": "sport",
+      "source": "RAT 2\nModule Scene\nTitle F1 Paddock\nBar {\"dock\":\"top\"}\nAdd paddock bulletin 44 208 592 232 {\"channel\":\"f1\"}\nAdd championship bulletin 644 208 592 232 {\"channel\":\"drivers\"}\nAdd result bulletin 44 448 592 232 {\"channel\":\"race\"}\nAdd utc utc 644 448 592 232 {\"size\":40}\n"
+    },
+    {
+      "id": "pack-rhythm",
+      "title": "Daily Rhythm",
+      "summary": "Plan your day with time remaining, your agenda, local weather and daylight hours.",
+      "version": "1.0.0",
+      "category": "home",
+      "source": "RAT 2\nModule Scene\nTitle Daily Rhythm\nBar {\"dock\":\"top\"}\nAdd remaining daystats 44 208 592 232 {}\nAdd schedule agenda 644 208 592 232 {}\nAdd outlook weather 44 448 592 232 {\"size\":28}\nAdd daylight sunmoon 644 448 592 232 {\"size\":20}\n"
     }
   ]
 }

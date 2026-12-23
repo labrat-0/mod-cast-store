@@ -1,0 +1,4 @@
+RAT 2
+Module Scene
+Title F1 Race Results
+Add race bulletin 44 208 592 472 {"channel":"race"}

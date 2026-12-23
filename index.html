@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self';"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://public.api.bsky.app https://earthquake.usgs.gov;"/>
 <title>MOD//CAST Store · TV layouts and widgets</title>
 <meta name="description" content="The MOD//CAST Store: TV layouts and widgets written in .rat. Browse by category, preview each screen, and ask your MOD//CAST agent to install one."/>
 <link rel="canonical" href="https://ratlabs.tech/mod-cast-store/"/>
@@ -63,6 +63,7 @@ pre { display: none; margin-top: 4px; padding: 10px 12px; background: #000; bord
 </style>
 <link rel="stylesheet" href="store.css"/>
 <link rel="stylesheet" href="workshop.css"/>
+<script src="feed-preview.js"></script>
 <script src="workshop.js"></script>
 </head>
 <body>
@@ -204,7 +205,8 @@ function screen(p, scene) {
     }
     if(w.type==='pip'&&p.id==='pack-countdown')n.style.backgroundImage='linear-gradient(#0003,#0007),url("'+asset('assets/art/rocket.jpg')+'")';
     if (w.type === 'agenda') text = 'AGENDA\n09:30    Project review\n12:00    Lunch\n15:15    Team sync';
-    const tools = {mission:'T-02:08:15:42\nStarlink Group 12-4\nThu 08:15',flight:'342 km\nTHERMOSPHERE',tuner:'ON AIR  FM 94.3\nGroove Salad',cam:(props.city||'Nearest cam')+'\nLIVE STILL',spacestats:'9,412  STARLINK\n640  LAUNCHES\n571  LANDINGS'};
+    const example = w.type==='bulletin' && bulletinExample(props.channel);
+    const tools = {bulletin:example && example.title+'\n'+example.rows[0][1],daystats:'Time left  /  Day 11%\n2h 52m  ·  Week 87%',github:'GitHub inbox\nConnect in phone Widgets',bluesky:'@'+props.handle+'\nPublic posts and reposts',quakes:'USGS  /  M2.5+\nPast 24 hours',mission:'T-02:08:15:42\nStarlink Group 12-4\nThu 08:15',flight:'342 km\nTHERMOSPHERE',tuner:'ON AIR  FM 94.3\nGroove Salad',cam:(props.city||'Nearest cam')+'\nLIVE STILL',spacestats:'9,412  STARLINK\n640  LAUNCHES\n571  LANDINGS'};
     if (tools[w.type]) text = tools[w.type];
     if (w.type === 'nowcard') text = '▶   NOW PLAYING\nField recordings\n03:14   ━━━╸────    08:30';
     if (w.type === 'worldclock') {

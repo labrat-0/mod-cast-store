@@ -103,6 +103,30 @@ class CatalogTests(unittest.TestCase):
             with self.subTest(source=bad), self.assertRaises(ValueError):
                 validate(bad)
 
+    def test_fixed_feeds(self):
+        base = 'RAT 2\nModule Scene\nTitle Desk\nAdd updates bulletin 44 208 472 232 '
+        for channel in ['world','hn','tech','sports','f1','drivers','teams','race','nba','nfl','nhl','mlb']:
+            self.assertEqual(validate(base + json.dumps(dict(channel=channel))), 'Desk')
+        for bad in [None, 7, ['hn'], 'https://example.org', 'hn&secret', '']:
+            with self.assertRaises(ValueError):
+                validate(base + json.dumps(dict(channel=bad)))
+
+    def test_inbox_has_no_credentials(self):
+        base = 'RAT 2\nModule Scene\nTitle Inbox\nAdd inbox github 44 208 472 232 '
+        self.assertEqual(validate(base + '{}'), 'Inbox')
+        for field in ['token', 'url', 'session', 'handle', 'reviews']:
+            with self.assertRaises(ValueError):
+                validate(base + json.dumps({field: 'private'}))
+
+    def test_public_streams(self):
+        base = 'RAT 2\nModule Scene\nTitle Updates\nAdd posts bluesky 44 208 472 232 '
+        self.assertEqual(validate(base + '{"handle":"bsky.app"}'), 'Updates')
+        for bad in ['https://host.test', 'name', 'a..app', 'a.b?limit=8', 'a.test/key', '127.0.0.1', 123]:
+            with self.assertRaises(ValueError):
+                validate(base + json.dumps(dict(handle=bad)))
+        with self.assertRaises(ValueError):
+            validate(base.replace('bluesky', 'quakes') + '{"url":"https://host.test"}')
+
     def test_tool_widgets(self):
         # 0.175: Mission control, The launch, Radio tuner, Live cam and Space analytics.
         for good in ['mission 44 208 352 112 {}', 'flight 44 208 232 232 {"plate":false}', 'tuner 44 208 352 112 {"border":1}',

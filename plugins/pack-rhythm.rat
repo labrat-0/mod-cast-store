@@ -1,0 +1,8 @@
+RAT 2
+Module Scene
+Title Daily Rhythm
+Bar {"dock":"top"}
+Add remaining daystats 44 208 592 232 {}
+Add schedule agenda 644 208 592 232 {}
+Add outlook weather 44 448 592 232 {"size":28}
+Add daylight sunmoon 644 448 592 232 {"size":20}

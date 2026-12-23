@@ -104,8 +104,38 @@ These put a TV tool in a workspace (TV 0.175 or later). OK opens the full tool a
 
 Example: Add tokyo cam 44 208 352 232 {"city":"Tokyo"}. The city is a name from Watch > Live cams around the world. Without one, or with a city that has no cam, the TV shows the nearest cam. Launch times are published schedules.
 
+## GitHub inbox
+
+    Add inbox github 44 208 592 232 {}
+
+Use at least 472 by 232. Only plate and border are accepted. A paired phone with permission to personalize the TV can share the four counts for the most recent 100 unread threads. The TV adds a plus sign if GitHub reports more pages. The card stays disconnected until the viewer starts sharing from the phone.
+
+## Public feeds
+
+With feed-capable builds, add either card in a space at least 472 by 232. Each checks for updates every five minutes while visible. OK enlarges the card. Bluesky includes public reposts with the original author. Enter the account handle in the phone widget editor. The handle is part of the shared layout. No password or private timeline is involved. USGS times are UTC. This display is for browsing and does not provide emergency alerts.
+
+    Add posts bluesky 44 208 592 472 {"handle":"bsky.app"}
+    Add reports quakes 644 208 592 472 {}
+
 ## Scenic workspaces
 
 Use Bar {"dock":"right","wallpaper":"dtla-sunset"} in a named workspace. The picture sits behind all cards and uses no widget slots. The setting follows this workspace and participates in Undo. Omit wallpaper to keep the current choice. Set it to profile to use the profile wallpaper. Allowed names are profile, dtla-night, dtla-sunset, spacex-0, spacex-3, spacex-6, aurora, deep-ocean, ember, forest-mist, ice, nebula, neon-dusk, synth-horizon. No paths or external URLs. Requires the workspace wallpaper update on TV and, for agent installs, phone.
 
 Keep a clear view through the middle. Use short words and plates for contrast. For side docks use columns 2 through 9 to allow either edge. OK on agenda, event or date opens Calendar. Weather and sunmoon open Weather. Clocks open World clocks. Markets opens Markets. Headlines opens service status. BACK returns from tools. An audio card opens the music player while audio is active. Other readouts enlarge on OK. PiP only positions existing video.
+
+### Headlines, sports and time remaining
+
+    Add frontpage bulletin 44 208 592 472 {"channel":"hn"}
+    Add remaining daystats 644 208 592 232 {}
+
+Both need at least 472 × 232. The TV accepts a fixed channel identifier. It never follows article links or accepts a URL here.
+
+| Channel | Source | Refresh while open |
+| --- | --- | --- |
+| hn | Hacker News front page RSS | 15 min |
+| world, tech | BBC World and Technology RSS | 15 min |
+| sports, f1 | BBC Sport and Formula 1 RSS | 15 min |
+| drivers, teams, race | Jolpica F1 current standings and most recent results | 15 min |
+| nba, nfl, nhl, mlb | ESPN scoreboards | 1 min |
+
+Lists page every 12 seconds. Stale headlines and F1 results disappear after an hour without a successful refresh. Scores disappear after three minutes. Daystats uses the local calendar, starts weeks on Monday and updates each minute.

@@ -47,7 +47,13 @@ function artCredit(id){
  }
  return line;
 }
-const popular=['pack-orbit','pack-handoff','pack-grove','pack-coast','pack-sessions'];
+const popular=['pack-newsroom','pack-gameday','pack-paddock','pack-orbit','pack-rhythm'];
+const feedTypes=new Set(['bulletin','bluesky','quakes','github','markets','headlines','weather','cam','mission','spacestats']);
+function feedRank(p){
+ const cards=parse(p.source).widgets;
+ if(cards.some(w=>['bulletin','bluesky','quakes','github'].includes(w.type)))return isPack(p)?3:2;
+ return cards.some(w=>feedTypes.has(w.type))?1:0;
+}
 const features=['pack-dusk','pack-orbit','pack-coast','pack-night','pack-work'];
 const stories={
  'pack-night':'A living koi pond, an analog clock and the next event on your calendar. Built for a quieter evening.',
@@ -83,8 +89,23 @@ function art(p,large=false){
  const id=p.id;const scene=parse(p.source);
  const image=(file,cls='cover')=>{const pic=el('img',cls);pic.src=asset('assets/art/'+file);pic.alt='';a.append(pic)};
  function graphic(content){const g=document.createElementNS('http://www.w3.org/2000/svg','svg');g.classList.add('graphic');g.setAttribute('viewBox','0 0 360 200');g.innerHTML=content;a.append(g)}
- if(['pack-outdoor','pack-airwaves','pack-launchpad'].includes(id)){
+ if(['pack-outdoor','pack-airwaves','pack-launchpad','pack-newsroom','pack-paddock','pack-rhythm','pack-gameday'].includes(id)){
    const pic=el('img','cover');pic.src=asset('assets/previews/'+id+'.jpg');pic.alt='';a.append(pic);
+ }else if(scene.widgets.length===1 && ['bulletin','bluesky','quakes','github','daystats'].includes(scene.widgets[0].type)){
+   const {type,props}=scene.widgets[0], key=props.channel;
+   const sample={
+     bluesky:{title:'Bluesky',rows:feedSamples.bluesky},
+     quakes:{title:'USGS  /  M2.5+',rows:feedSamples.quakes},
+     github:{title:'GitHub Inbox',rows:[['12 unread','4 reviews, 2 mentions, 1 assigned, 5 other']]},
+     daystats:{title:'Time Left',rows:[['Day  /  11%','2h 52m today']]}
+   };
+   const {title,rows}=sample[type]||bulletinExample(key);
+   const sport=['nba','nfl','mlb','nhl'].includes(key), race=['drivers','race','teams','f1'].includes(key);
+   a.classList.add('feed-poster');
+   a.style.setProperty('--accent',sport||type==='github'?'#96f5bf':race||type==='quakes'?'#ff967e':key==='hn'?'#ffb15d':'#95cfff');
+   const head=el('div');
+   head.append(el('strong',null,title),el('span',null,'SAMPLE'));
+   a.append(head,el('small',null,rows[0][0]),el('b',null,rows[0][1]));
  }else if(scene.bar?.wallpaper){
    a.classList.add('landscape');
    if(large){const pic=el('img','cover');pic.src=wallAsset(scene.bar.wallpaper);pic.alt='';a.append(pic)}
@@ -194,13 +215,14 @@ function render(){
    main.append(hero(),line,shelf);return;
  }
  const words=$('q').value.toLowerCase().trim().split(/\s+/);
- const matches=plugins.filter(p=>(tab!=='saved'||saved.has(p.id))&&(category==='all'||category===p.category)&&(filter==='all'||kind(p)===filter)&&words.every(w=>(p.title+' '+p.id+' '+p.summary+' '+p.category+' '+kind(p)+' '+p.source).toLowerCase().includes(w)));
+ const matches=plugins.filter(p=>(tab!=='saved'||saved.has(p.id))&&(category==='all'||category===p.category)&&(filter==='all'||kind(p)===filter||(filter==='feeds'&&feedRank(p)>0))&&words.every(w=>(p.title+' '+p.id+' '+p.summary+' '+p.category+' '+kind(p)+' '+p.source).toLowerCase().includes(w)));
+ if(filter==='feeds')matches.sort((a,b)=>feedRank(b)-feedRank(a));
  const size=cols*2,count=Math.max(1,Math.ceil(matches.length/size));
  page=Math.min(count-1,page);
  line.append(el('h2',null,(tab==='saved'?'Saved':'Catalog')+' · '+matches.length));
  if(count>1)line.append(pager(page,count,i=>{page=i;render()}));
  const sub=el('div','subnav');
- for(const [type,label] of [['all','All'],['Mod pack','Mod packs'],['Layout','Layouts'],['Bar mod','Bars'],['Icon set','Icons']]){
+ for(const [type,label] of [['all','All'],['feeds','Live feeds'],['Mod pack','Mod packs'],['Layout','Layouts'],['Bar mod','Bars'],['Icon set','Icons']]){
    const b=action(label,()=>{filter=type;page=0;render()},'');b.setAttribute('aria-pressed',String(type===filter));sub.append(b)
  }
  const select=el('select');select.setAttribute('aria-label','Category');
@@ -310,6 +332,12 @@ function details(p){
    label.append(pick);swap.append(label);stage.append(swap);
  }
  const tips=[
+ ['bulletin','Choose Customize to switch feeds. Scores refresh every minute. Headlines and F1 data refresh every 15 minutes.'],
+ ['daystats','Time remaining uses the TV clock. Weeks start on Monday.'],
+ ['github','Open Widgets on the paired phone, select GitHub Inbox and tap Connect GitHub. Enter the token only on that screen. Keep it open to share counts.'],
+ ['bluesky','Choose Customize to change the public handle. Posts and reposts refresh every five minutes.'],
+ ['quakes','Times are UTC. USGS reports refresh every five minutes. Use local alert services for emergencies.'],
+ ['cam','The camera still refreshes once a minute. Select it on the TV to play the stream.'],
  ['pip','Start a video separately and dock it. The video slot positions the playing stream.'],
  ['score','Scores are manual. Try “Add one point to Home.”'],
  ['agenda','Add meetings to the TV calendar to populate the agenda.'],
@@ -362,6 +390,8 @@ function details(p){
    }
    if(controls.childElementCount)stage.append(controls);
  }
- // Controls stay in place when a widget repaints.
+ if(scene.widgets.length===1 && ['bluesky','quakes','github','bulletin'].includes(scene.widgets[0].type)){
+   feedPreview(d,stage,scene.widgets[0],draw);
+ }
  d.showModal();
 }
