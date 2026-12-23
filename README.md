@@ -20,7 +20,7 @@ Every mod is one readable <code>.rat</code> file. Install it from the TV, the ph
 <a href="LANGUAGE.md"><img alt="Write a mod" src="https://img.shields.io/badge/write_a_mod-.rat_guide-edf3fb?style=for-the-badge&labelColor=0c0f14"></a>
 </p>
 
-<p align="center"><a href="https://ratlabs.tech/mod-cast-store/"><img src="assets/previews/storefront.jpg" alt="The MOD//CAST Store: a featured Launch Control mod pack with a rocket launch cut into white lines, Preview and Customize buttons, and a row of staff picks" width="100%"></a></p>
+<p align="center"><a href="https://ratlabs.tech/mod-cast-store/"><img src="assets/previews/storefront.jpg" alt="The MOD//CAST Store: a featured Newsroom mod pack with waves colliding over a server rack, cut into white lines, Preview and Customize buttons, and a row of staff picks" width="100%"></a></p>
 
 <p align="center">
 <a href="#the-workspace-packs"><b>Workspace packs</b></a> ·

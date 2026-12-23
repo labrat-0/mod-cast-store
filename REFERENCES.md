@@ -48,4 +48,24 @@ The web previews reuse the same cropped JPEGs as the TV. Store cards redraw phot
 * No-results page: [Siege Helmet](https://www.artic.edu/artworks/112097), Probably Italian, 1610/20. Art Institute of Chicago, CC0. Cut out, relit, cropped and redrawn as lines.
 * Error page: [Asakurajô (Old Man Asakura) Noh mask](https://www.artic.edu/artworks/22591), Japan, 16th century. Art Institute of Chicago, CC0. Cut out, relit, cropped and redrawn as lines.
 
+### Lab pictures
+
+Cropped, darkened and redrawn as lines.
+
+* chip-die: [Intel-pentium-ii-dixon-die-shot-high-resolution-stitched](https://commons.wikimedia.org/wiki/File:Intel-pentium-ii-dixon-die-shot-high-resolution-stitched.jpg), Martijn Boer, Public domain.
+* chip-city: [Freescale MPC8245 integrated processor die shot - 38190302045](https://commons.wikimedia.org/wiki/File:Freescale_MPC8245_integrated_processor_die_shot_-_38190302045.jpg), Martijn Boer, Public domain.
+* rack-cables: [Rear of rack at NERSC data center - closeup](https://commons.wikimedia.org/wiki/File:Rear_of_rack_at_NERSC_data_center_-_closeup.jpg), Derrick Coetzee from Berkeley, CA, USA, CC0.
+* control-panel: [TOSBAC 3400 control panel](https://commons.wikimedia.org/wiki/File:TOSBAC_3400_control_panel.jpg), Darklanlan, CC0.
+* patch-board: [Heath Electronic Analog Computer at CHM](https://commons.wikimedia.org/wiki/File:Heath_Electronic_Analog_Computer_at_CHM.jpg), Tomwsulcer, CC0.
+* server-aisle: [Discover Supercomputer 5](https://images.nasa.gov/details/GSFC_20171208_Archive_e002027), NASA GSFC, NASA media, not subject to US copyright.
+* slots: [Motherboard Circuits](https://stocksnap.io/photo/motherboard-circuits-ZWJROMU2JB), Lenharth Systems, CC0 1.0.
+* socket: [Technology Motherboard](https://stocksnap.io/photo/technology-motherboard-WPVZRVZJTB), Lenharth Systems, CC0 1.0.
+* chip-pins: [Cpu Processor](https://stocksnap.io/photo/cpu-processor-9YQOWPBCGM), Tim Sullivan, CC0 1.0.
+* circuit: [Computer Circuit Board Macro](https://www.rawpixel.com/image/5966842/computer-circuit-board-macro), Unknown, CC0 1.0, via rawpixel.
+* test-chamber: [Environmental Testing](https://images.nasa.gov/details/PIA04419), NASA JPL, NASA media, not subject to US copyright.
+* vacuum-chamber: [1301127](https://images.nasa.gov/details/1301127), EMMETT GIVEN, NASA media, not subject to US copyright.
+* scope: [Tube and beam control knobs of Dual-beam Cathode Ray Oscillograph 322-A, DuMont Laboratories, c. 1950s](https://commons.wikimedia.org/wiki/File:Tube_and_beam_control_knobs_of_Dual-beam_Cathode_Ray_Oscillograph_322-A,_DuMont_Laboratories,_c._1950s.jpg), Daderot, CC0.
+
+### Preview wallpapers
+
 Aurora, Deep Ocean, Ember, Forest Mist, Ice, Nebula, Neon Dusk and Synth Horizon come from the supplied MOD//CAST generic wallpaper collection.
