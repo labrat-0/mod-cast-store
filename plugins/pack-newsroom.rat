@@ -1,0 +1,8 @@
+RAT 2
+Module Scene
+Title Newsroom
+Bar {"dock":"top"}
+Add world bulletin 44 208 592 232 {"channel":"world"}
+Add hackers bulletin 644 208 592 232 {"channel":"hn"}
+Add tech bulletin 44 448 592 232 {"channel":"tech"}
+Add sports bulletin 644 448 592 232 {"channel":"sports"}

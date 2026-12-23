@@ -39,6 +39,14 @@ const assert = require('node:assert/strict');
     await page.locator('.detail .main').click();
     assert.match(await page.locator('#bench pre').textContent(),/"fish":1/);
     await page.keyboard.press('Escape');
+    await page.evaluate(()=>details(plugins.find(p=>p.id==='feed-hn')));
+    assert.match(await page.locator('.feed-card').innerText(),/Hacker News/);
+    await page.getByText('TV layout',{exact:true}).click();
+    await page.getByText('Show card',{exact:true}).click();
+    await page.locator('.detail .main').click();
+    await page.getByLabel('Feed',{exact:true}).selectOption('race');
+    assert.match(await page.locator('#bench pre').textContent(),/"channel":"race"/);
+    await page.keyboard.press('Escape');
     const overflow=await page.evaluate(async()=>{
       const issues=[];
       for(const p of plugins.filter(p=>parse(p.source).bar?.wallpaper)){
@@ -63,6 +71,12 @@ const assert = require('node:assert/strict');
       return source;
     }));
     await page.locator('nav [data-tab=catalog]').click();
+    await page.getByText('Live feeds',{exact:true}).click();
+    assert.match(await page.locator('.library').innerText(),/Game Day/i);
+    await page.fill('#q','NFL scoreboard');
+    assert.equal(await page.locator('.entry').count(),1);
+    assert.match(await page.locator('.feed-poster').textContent(),/NFL/);
+    await page.fill('#q','');
     await page.getByText('Mod packs',{exact:true}).click();
     assert.equal(await page.locator('.entry').count(),10);
     await page.getByLabel('Next page').click();
@@ -75,6 +89,22 @@ const assert = require('node:assert/strict');
     await page.getByLabel('Increase Home').click();
     await page.locator('.detail .main').click();
     assert.match(await page.locator('#bench pre').textContent(),/"value":1/);
+    await page.keyboard.press('Escape');
+    await page.getByText('All',{exact:true}).click();
+    await page.fill('#q','Bluesky Feed');
+    await page.locator('.entry .open').first().click();
+    await page.locator('.detail .main').click();
+    const handle=page.getByLabel('Public Bluesky handle');
+    await handle.fill('https://example.test');
+    assert.equal(await page.getByText('Download',{exact:true}).isDisabled(),true);
+    await handle.fill('@Example.Bsky.Social');
+    assert.match(await page.locator('#bench pre').textContent(),/"handle":"example.bsky.social"/);
+    assert.equal(await page.getByText('Download',{exact:true}).isEnabled(),true);
+    const feedDownload=page.waitForEvent('download');
+    await page.getByText('Download',{exact:true}).click();
+    const feedSource=fs.readFileSync(await (await feedDownload).path(),'utf8');
+    assert.match(feedSource,/"handle":"example.bsky.social"/);
+    sources.push(feedSource);
     await page.keyboard.press('Escape');
     await page.fill('#q','Workplace');
     await page.locator('.entry .open').first().click();
@@ -120,6 +150,46 @@ const assert = require('node:assert/strict');
       await page.waitForTimeout(100);
       assert.equal(await page.evaluate(()=>document.body.scrollWidth),width);
     }
+    // Serve the real storefront locally through Playwright. Intercept all provider calls.
+    const online=await browser.newPage({viewport:{width:360,height:800}});
+    online.setDefaultTimeout(5000);
+    online.on('pageerror',e=>errors.push(e.message));
+    const requests=[];
+    await online.route('**/*',route=>{
+      const url=new URL(route.request().url());
+      if(url.hostname==='preview.test'){
+        const file=path.join(__dirname,url.pathname==='/'?'index.html':url.pathname);
+        return fs.existsSync(file)?route.fulfill({path:file}):route.abort();
+      }
+      requests.push(url.hostname);
+      const json=url.hostname==='public.api.bsky.app' ?
+        {feed:[{post:{record:{text:'private test phrase',createdAt:'2026-12-22'},author:{handle:'example.test'}}}]} :
+        {features:[{properties:{time:10000,title:'M 3.0 - Sample district'}}]};
+      return route.fulfill({json,headers:{'Access-Control-Allow-Origin':'*'}});
+    });
+    await online.goto('https://preview.test/');
+    await online.waitForSelector('.hero');
+    const open=id=>online.evaluate(id=>details(plugins.find(p=>p.id===id)),id);
+    await open('github-inbox');
+    await online.getByText('Show disconnected').click();
+    assert.match(await online.locator('.feed-card').innerText(),/Connect GitHub/);
+    await online.keyboard.press('Escape');
+    await open('public-posts');
+    await online.getByLabel('Preview public handle').fill('@example.test');
+    assert.deepEqual(requests,[]);
+    await online.getByRole('button',{name:'Load latest'}).click();
+    await online.getByText('private test phrase').waitFor();
+    await online.locator('.detail .main').click();
+    const exported=await online.locator('#bench pre').textContent();
+    assert.match(exported,/"handle":"example.test"/);
+    assert.doesNotMatch(exported,/private test phrase/);
+    await online.keyboard.press('Escape');
+    await open('earthquakes');
+    await online.getByRole('button',{name:'Load latest'}).click();
+    await online.getByText('M 3.0 - Sample district').waitFor();
+    assert.deepEqual(requests,['public.api.bsky.app','earthquake.usgs.gov']);
+    assert.ok(await online.locator('dialog[open]').evaluate(d=>d.scrollWidth<=d.clientWidth));
+    await online.close();
     assert.deepEqual(errors,[]);
     execFileSync('python3',['-c','import sys,json,catalog; [catalog.validate(s) for s in json.load(sys.stdin)]'],{input:JSON.stringify(sources)});
     console.log('PASS',plugins.length,'exports, collision guard, timer, download, component swap and mobile width');

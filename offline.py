@@ -18,12 +18,13 @@ def build():
     html = html.replace('<link rel="stylesheet" href="workshop.css"/>', '<style>'+ (ROOT/'workshop.css').read_text() + '</style>')
     html = html.replace('<script src="workshop.js"></script>', '<script>'+ (ROOT/'workshop.js').read_text() + '</script>')
     html = html.replace('<link rel="stylesheet" href="store.css"/>', '<style>'+ (ROOT/'store.css').read_text() + '</style>')
+    html = html.replace('<script src="feed-preview.js"></script>', '<script>'+ (ROOT/'feed-preview.js').read_text() + '</script>')
     html = html.replace('<script src="store.js"></script>', '<script>'+ (ROOT/'store.js').read_text() + '</script>')
     for asset in ['fonts/space.ttf','rat.svg', 'icon-32.png', 'fonts/rt-mono.woff', 'fonts/rt-bold.woff']:
         html = html.replace('assets/'+asset, data(ROOT/'assets'/asset))
     icons = {p.relative_to(ROOT).as_posix(): data(p) for p in (ROOT/'assets/icons').glob('*/*.png')}
     icons.update({p.relative_to(ROOT).as_posix(): data(p) for p in (ROOT/'assets/art').glob('*')})
-    for slug in ('outdoor', 'airwaves', 'launchpad'):
+    for slug in ('outdoor', 'airwaves', 'launchpad', 'newsroom', 'paddock', 'rhythm', 'gameday'):
         name = f'assets/previews/pack-{slug}.jpg'
         icons[name] = data(ROOT / name)
     html = html.replace('const RAIL =', 'const assets = '+json.dumps(icons)+';\nconst RAIL =')

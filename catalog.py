@@ -16,9 +16,10 @@ EXTRA = {
     "tile": {"target"}, "quote": {"text"}, "text": {"text"}, "checklist": {"text"}, "score": {"text", "value"}, "pet": {"name"}, "plant": {"name"},
     "koi": {"fish", "pond"}, "image": {"uri"}, "panel": set(), "pip": set(),
     # 0.175: the TV's tools as widgets.
-    "mission": set(), "flight": set(), "tuner": set(), "spacestats": set(), "cam": {"city"}
+    "mission": set(), "flight": set(), "tuner": set(), "spacestats": set(), "cam": {"city"},
+    "bluesky": {"handle"}, "quakes": set(), "github": set(), "daystats": set(), "bulletin": {"channel"}
 }
-MINIMUM = {"mission": (352, 112), "flight": (232, 232), "tuner": (352, 112), "spacestats": (352, 112), "cam": (232, 112), "worldclock": (232, 112), "agenda": (232, 112), "nowcard": (352, 112), "analog": (96, 96), "lcd": (160, 56), "sunmoon": (232, 112), "tile": (88, 80), "pip": (160, 90), "pet": (40, 64), "plant": (40, 64), "koi": (96, 64)}
+MINIMUM = {"bulletin": (472, 232), "daystats": (472, 232), "github": (472, 232), "bluesky": (472, 232), "quakes": (472, 232), "mission": (352, 112), "flight": (232, 232), "tuner": (352, 112), "spacestats": (352, 112), "cam": (232, 112), "worldclock": (232, 112), "agenda": (232, 112), "nowcard": (352, 112), "analog": (96, 96), "lcd": (160, 56), "sunmoon": (232, 112), "tile": (88, 80), "pip": (160, 90), "pet": (40, 64), "plant": (40, 64), "koi": (96, 64)}
 CATEGORIES = {"bar", "dev", "finance", "full-screen", "games", "home", "icons", "media", "news", "pets",
               "productivity", "sport", "system", "time", "world"}
 # The TV's World clocks cities (ToolFeatures.brs worldClockZones), for worldclock widgets.
@@ -76,6 +77,12 @@ def validate_props(kind, props):
         if kind == "checklist" and isinstance(words, str):
             words = words.replace("\n", " ")
         require(short(words, {"checklist": 240, "score": 24}.get(kind, 80)), "Invalid text")
+    if kind == "bulletin":
+        require(props.get("channel") in ("hn","world","tech","sports","f1","drivers","teams","race","nba","nfl","nhl","mlb"), "Choose a supported feed")
+    if kind == "bluesky":
+        handle = props.get("handle")
+        require(short(handle, 64) and re.fullmatch(r"([a-z0-9]([a-z0-9-]*[a-z0-9])?[.])+[a-z][a-z0-9-]*[a-z0-9]", handle, re.I | re.ASCII),
+                "Use a public Bluesky handle")
     if kind == "cam" and "city" in props:
         # The TV shows its nearest cam when it has none in this city.
         require(isinstance(props["city"], str) and re.fullmatch(r"[A-Za-z][A-Za-z .'-]{0,23}", props["city"]), "Name one Live cams city")

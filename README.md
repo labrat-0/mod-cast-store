@@ -2,8 +2,8 @@
 
 <a href="https://ratlabs.tech/mod-cast-store/"><img src=".github/ratlabs-banner.svg" alt="RatLabs · MOD//CAST Store" width="100%"></a>
 
-![mods](https://img.shields.io/badge/mods-98-24283b?style=for-the-badge&labelColor=1a1b26&color=24283b)
-![packs](https://img.shields.io/badge/workspace_packs-24-24283b?style=for-the-badge&labelColor=1a1b26&color=24283b)
+![mods](https://img.shields.io/badge/mods-118-24283b?style=for-the-badge&labelColor=1a1b26&color=24283b)
+![packs](https://img.shields.io/badge/workspace_packs-28-24283b?style=for-the-badge&labelColor=1a1b26&color=24283b)
 ![categories](https://img.shields.io/badge/categories-15-24283b?style=for-the-badge&labelColor=1a1b26&color=24283b)
 [![ratlabs](https://img.shields.io/badge/ratlabs-lab-24283b?style=for-the-badge&labelColor=1a1b26&color=24283b)](https://ratlabs.tech)
 
@@ -33,14 +33,45 @@ Every mod is one readable <code>.rat</code> file. Install it from the TV, the ph
 
 ---
 
+## GitHub Inbox
+
+![GitHub Inbox with sample counts](assets/previews/github-inbox.jpg)
+
+[GitHub Inbox](plugins/github-inbox.rat) shows unread counts for reviews, mentions, assignments and other threads. On a compatible TV, open the workspace, then select the card in **Widgets** on the paired phone and choose **Connect GitHub**. Use a classic token with only the notifications scope. Enter it on the phone only. Keep that screen open for updates. Leaving stops sharing. If the connection drops the TV clears counts within three minutes. The token is never saved in the layout.
+
+## Public feeds
+
+Open **Catalog → Live feeds** for scoreboards, news, account widgets, weather, markets and cameras. Use the category selector or search within this list.
+
+![Bluesky and earthquake cards with simulated posts and reports](assets/previews/public-feeds.jpg)
+
+With the updated TV and phone apps, try [Bluesky Feed](plugins/public-posts.rat) and [Earthquakes](plugins/earthquakes.rat). Place them side by side or select one to enlarge it. In Widgets, open Bluesky Feed and enter a public handle to follow its posts and reposts. The handle travels with the layout. Earthquakes shows the latest [USGS reports](https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php) of magnitude 2.5 or greater from the past day in UTC. Both refresh every five minutes. Use official local alert services for emergency warnings.
+
+In the online store, choose **Load latest** to request one snapshot directly from Bluesky or USGS. Only the handle carries over to Customize. The offline workshop uses sample data.
+
+## News, sport and time
+
+Try [Hacker News](plugins/feed-hn.rat), [BBC World](plugins/feed-world.rat), [Technology](plugins/feed-tech.rat), [Sport](plugins/feed-sports.rat) or [Formula 1](plugins/feed-f1.rat). Choose **Customize → Feed** to change sources. Longer lists turn pages every 12 seconds.
+
+The TV checks headlines, [F1 driver standings](plugins/feed-drivers.rat), [team standings](plugins/feed-teams.rat) and [last race results](plugins/feed-race.rat) every 15 minutes while open. The [NBA](plugins/feed-nba.rat), [NFL](plugins/feed-nfl.rat), [NHL](plugins/feed-nhl.rat) and [MLB](plugins/feed-mlb.rat) scoreboards check ESPN every minute. Updates depend on the publisher and can lag behind play. [Time Left](plugins/feed-time.rat) uses local time to show what remains of the day, week, month and year.
+
 ## The workspace packs
 
-Twenty-four complete screens, each one undoable edit. Scenic packs bring their own photograph
+Twenty-eight complete screens, each one undoable edit. Scenic packs bring their own photograph
 and dock the bar out of its way.
 
-The first three layouts use TV 0.175 or later. Previews show sample data. Camera pictures refresh every minute.
+The first four layouts require a build with bulletin and Time Left support. Previews show sample data. Camera pictures refresh every minute.
+
+[![Game Day with sample scores](assets/previews/pack-gameday.jpg)](plugins/pack-gameday.rat)
+
+**Game Day** keeps four scoreboards on screen. Each rotates through the schedule independently. The last games still appear when a new score arrives mid-cycle.
 
 <table>
+<tr>
+<td width="33%" valign="top"><a href="plugins/pack-newsroom.rat"><img src="assets/previews/pack-newsroom.jpg" alt="Newsroom with sample data"></a><br><b>Newsroom</b><br><sub>World, technology, sport and Hacker News headlines.</sub></td>
+<td width="33%" valign="top"><a href="plugins/pack-paddock.rat"><img src="assets/previews/pack-paddock.jpg" alt="F1 Paddock with sample data"></a><br><b>F1 Paddock</b><br><sub>Formula 1 news, standings, last race results and UTC.</sub></td>
+<td width="33%" valign="top"><a href="plugins/pack-rhythm.rat"><img src="assets/previews/pack-rhythm.jpg" alt="Daily Rhythm with sample data"></a><br><b>Daily Rhythm</b><br><sub>Time remaining, calendar, weather and daylight.</sub></td>
+</tr>
 <tr>
 <td width="33%" valign="top"><a href="plugins/pack-outdoor.rat"><img src="assets/previews/pack-outdoor.jpg" alt="Before You Leave with sample data"></a><br><b>Before You Leave</b><br><sub>Check the nearest camera, local weather, daylight and next calendar event. Select the picture to play the live stream.</sub></td>
 <td width="33%" valign="top"><a href="plugins/pack-airwaves.rat"><img src="assets/previews/pack-airwaves.jpg" alt="Radio Bulletin with sample data"></a><br><b>Radio Bulletin</b><br><sub>Listen to your station alongside rotating TV updates, market moves and a clock. Select the tuner to change stations.</sub></td>
@@ -125,7 +156,7 @@ Open a card to see a sample TV layout and a request to copy into your agent. Try
 
 ## New TV layouts
 
-The catalog holds 98 plugins across 15 categories, including screen layouts, bar mods that move or trim the top bar, and icon packs for the rail. Everything on the TV is a mod: install it, arrange it with the remote, undo it. The first six entries below reinterpret ideas from OmaLauncher for a TV remote and the MOD//CAST agent. See the [reference notes](REFERENCES.md) for credits, licenses and behavior differences. All ten fit below the shortcut row and add at most three widgets.
+The catalog holds 118 plugins across 15 categories, including screen layouts, bar mods that move or trim the top bar, and icon packs for the rail. Everything on the TV is a mod: install it, arrange it with the remote, undo it. The first six entries below reinterpret ideas from OmaLauncher for a TV remote and the MOD//CAST agent. See the [reference notes](REFERENCES.md) for credits, licenses and behavior differences. All ten fit below the shortcut row and add at most three widgets.
 
 | Plugin | Category | What it adds |
 | --- | --- | --- |
