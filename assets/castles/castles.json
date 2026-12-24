@@ -1,0 +1,351 @@
+{
+ "frame": [
+  960,
+  540
+ ],
+ "cols": 2,
+ "rows": 3,
+ "frames": 12,
+ "pieces": [
+  {
+   "id": "crooked-sway",
+   "title": "The Crooked Castle, swaying",
+   "still": "crooked-sway.png",
+   "sheets": [
+    "crooked-sway-1.png",
+    "crooked-sway-2.png"
+   ],
+   "fps": 6,
+   "credit": "Original RatLabs art",
+   "link": "",
+   "kb": [
+    85,
+    167,
+    165
+   ]
+  },
+  {
+   "id": "crooked-smoke",
+   "title": "The Crooked Castle, burning off",
+   "still": "crooked-smoke.png",
+   "sheets": [
+    "crooked-smoke-1.png",
+    "crooked-smoke-2.png"
+   ],
+   "fps": 7,
+   "credit": "Original RatLabs art",
+   "link": "",
+   "kb": [
+    48,
+    73,
+    70
+   ]
+  },
+  {
+   "id": "gate-wax",
+   "title": "The Iron Gate, melting",
+   "still": "gate-wax.png",
+   "sheets": [
+    "gate-wax-1.png",
+    "gate-wax-2.png"
+   ],
+   "fps": 7,
+   "credit": "Original RatLabs art",
+   "link": "",
+   "kb": [
+    123,
+    272,
+    273
+   ]
+  },
+  {
+   "id": "gate-snow",
+   "title": "The Iron Gate, in snow",
+   "still": "gate-snow.png",
+   "sheets": [
+    "gate-snow-1.png",
+    "gate-snow-2.png"
+   ],
+   "fps": 6,
+   "credit": "Original RatLabs art",
+   "link": "",
+   "kb": [
+    32,
+    79,
+    81
+   ]
+  },
+  {
+   "id": "cologne-smoke",
+   "title": "Cologne Cathedral, going up in smoke",
+   "still": "cologne-smoke.png",
+   "sheets": [
+    "cologne-smoke-1.png",
+    "cologne-smoke-2.png"
+   ],
+   "fps": 7,
+   "credit": "Photochrom print, about 1895, Library of Congress, public domain",
+   "link": "https://commons.wikimedia.org/wiki/File:The_cathedral,_side,_Cologne,_the_Rhine,_Germany-LCCN2002714084.jpg",
+   "kb": [
+    61,
+    80,
+    77
+   ]
+  },
+  {
+   "id": "cologne-tear",
+   "title": "Cologne Cathedral, torn signal",
+   "still": "cologne-tear.png",
+   "sheets": [
+    "cologne-tear-1.png",
+    "cologne-tear-2.png"
+   ],
+   "fps": 7,
+   "credit": "Photochrom print, about 1895, Library of Congress, public domain",
+   "link": "https://commons.wikimedia.org/wiki/File:The_cathedral,_side,_Cologne,_the_Rhine,_Germany-LCCN2002714084.jpg",
+   "kb": [
+    76,
+    101,
+    103
+   ]
+  },
+  {
+   "id": "cologne-moon-lake",
+   "title": "Cologne by moonlight, on black water",
+   "still": "cologne-moon-lake.png",
+   "sheets": [
+    "cologne-moon-lake-1.png",
+    "cologne-moon-lake-2.png"
+   ],
+   "fps": 7,
+   "credit": "Photochrom print, about 1895, Library of Congress, public domain",
+   "link": "https://commons.wikimedia.org/wiki/File:General_view,_by_moonlight,_Cologne,_the_Rhine,_Germany-LCCN2002714083.jpg",
+   "kb": [
+    285,
+    313,
+    313
+   ]
+  },
+  {
+   "id": "nave-twist",
+   "title": "Inside Cologne Cathedral, twisting",
+   "still": "nave-twist.png",
+   "sheets": [
+    "nave-twist-1.png",
+    "nave-twist-2.png"
+   ],
+   "fps": 6,
+   "credit": "Photochrom print, about 1895, Library of Congress, public domain",
+   "link": "https://commons.wikimedia.org/wiki/File:The_cathedral_interior,_Cologne,_the_Rhine,_Germany-LCCN2002714085.jpg",
+   "kb": [
+    398,
+    762,
+    762
+   ]
+  },
+  {
+   "id": "nave-snow",
+   "title": "Inside Cologne Cathedral, in snow",
+   "still": "nave-snow.png",
+   "sheets": [
+    "nave-snow-1.png",
+    "nave-snow-2.png"
+   ],
+   "fps": 6,
+   "credit": "Photochrom print, about 1895, Library of Congress, public domain",
+   "link": "https://commons.wikimedia.org/wiki/File:The_cathedral_interior,_Cologne,_the_Rhine,_Germany-LCCN2002714085.jpg",
+   "kb": [
+    56,
+    136,
+    135
+   ]
+  },
+  {
+   "id": "eltz-blocks",
+   "title": "Eltz Castle, losing its data",
+   "still": "eltz-blocks.png",
+   "sheets": [
+    "eltz-blocks-1.png",
+    "eltz-blocks-2.png"
+   ],
+   "fps": 7,
+   "credit": "Photochrom print, about 1895, Library of Congress, public domain",
+   "link": "https://commons.wikimedia.org/wiki/File:Elz_Castle,_Moselle,_valley_of,_Germany-LCCN2002713966.jpg",
+   "kb": [
+    92,
+    117,
+    117
+   ]
+  },
+  {
+   "id": "hohenzollern-rings",
+   "title": "Hohenzollern Castle, moon rings",
+   "still": "hohenzollern-rings.png",
+   "sheets": [
+    "hohenzollern-rings-1.png",
+    "hohenzollern-rings-2.png"
+   ],
+   "fps": 7,
+   "credit": "Photochrom print, about 1895, Library of Congress, public domain",
+   "link": "https://commons.wikimedia.org/wiki/File:The_castle,_Hohenzollern,_Germany-LCCN2002713875.jpg",
+   "kb": [
+    189,
+    378,
+    377
+   ]
+  },
+  {
+   "id": "lichtenstein-sand",
+   "title": "Lichtenstein Castle, blown to sand",
+   "still": "lichtenstein-sand.png",
+   "sheets": [
+    "lichtenstein-sand-1.png",
+    "lichtenstein-sand-2.png"
+   ],
+   "fps": 6,
+   "credit": "Photochrom print, about 1895, Library of Congress, public domain",
+   "link": "https://commons.wikimedia.org/wiki/File:Lichtenstein_Castle,_Wurtemburg,_Germany-LCCN2002720819.jpg",
+   "kb": [
+    39,
+    72,
+    94
+   ]
+  },
+  {
+   "id": "gargoyle-wax",
+   "title": "The Gargoyle of Notre-Dame, melting",
+   "still": "gargoyle-wax.png",
+   "sheets": [
+    "gargoyle-wax-1.png",
+    "gargoyle-wax-2.png"
+   ],
+   "fps": 7,
+   "credit": "Charles Meryon, Le Stryge, CC0",
+   "link": "https://commons.wikimedia.org/wiki/File:Notre-Dame_de_Paris,_Livre_troisi%C3%A8me._La_Stryge,_2017.0.1328.1.jpg",
+   "kb": [
+    374,
+    734,
+    736
+   ]
+  },
+  {
+   "id": "gargoyle-roll",
+   "title": "The Gargoyle, losing signal",
+   "still": "gargoyle-roll.png",
+   "sheets": [
+    "gargoyle-roll-1.png",
+    "gargoyle-roll-2.png"
+   ],
+   "fps": 7,
+   "credit": "Charles Meryon, Le Stryge, CC0",
+   "link": "https://commons.wikimedia.org/wiki/File:Notre-Dame_de_Paris,_Livre_troisi%C3%A8me._La_Stryge,_2017.0.1328.1.jpg",
+   "kb": [
+    380,
+    564,
+    562
+   ]
+  },
+  {
+   "id": "horror-wax",
+   "title": "The Horror Castle, melting",
+   "still": "horror-wax.png",
+   "sheets": [
+    "horror-wax-1.png",
+    "horror-wax-2.png"
+   ],
+   "fps": 7,
+   "credit": "Original RatLabs art",
+   "link": "",
+   "kb": [
+    87,
+    196,
+    195
+   ]
+  },
+  {
+   "id": "horror-static",
+   "title": "The Horror Castle, in static",
+   "still": "horror-static.png",
+   "sheets": [
+    "horror-static-1.png",
+    "horror-static-2.png"
+   ],
+   "fps": 6,
+   "credit": "Original RatLabs art",
+   "link": "",
+   "kb": [
+    30,
+    74,
+    73
+   ]
+  },
+  {
+   "id": "horror-machine",
+   "title": "The Horror Castle, machine pixels",
+   "still": "horror-machine.png",
+   "sheets": [
+    "horror-machine-1.png",
+    "horror-machine-2.png"
+   ],
+   "fps": 4,
+   "credit": "Original RatLabs art",
+   "link": "",
+   "kb": [
+    39,
+    54,
+    54
+   ]
+  },
+  {
+   "id": "chenonceau-wax",
+   "title": "Chenonceau, melting",
+   "still": "chenonceau-wax.png",
+   "sheets": [
+    "chenonceau-wax-1.png",
+    "chenonceau-wax-2.png"
+   ],
+   "fps": 7,
+   "credit": "Charles Meryon, The Chateau of Chenonceau, 1856, Cleveland Museum of Art, CC0",
+   "link": "https://clevelandart.org/art/1954.913",
+   "kb": [
+    203,
+    399,
+    400
+   ]
+  },
+  {
+   "id": "chenonceau-static",
+   "title": "Chenonceau, in static",
+   "still": "chenonceau-static.png",
+   "sheets": [
+    "chenonceau-static-1.png",
+    "chenonceau-static-2.png"
+   ],
+   "fps": 7,
+   "credit": "Charles Meryon, The Chateau of Chenonceau, 1856, Cleveland Museum of Art, CC0",
+   "link": "https://clevelandart.org/art/1954.913",
+   "kb": [
+    100,
+    142,
+    140
+   ]
+  },
+  {
+   "id": "chenonceau-machine",
+   "title": "Chenonceau, machine pixels",
+   "still": "chenonceau-machine.png",
+   "sheets": [
+    "chenonceau-machine-1.png",
+    "chenonceau-machine-2.png"
+   ],
+   "fps": 4,
+   "credit": "Charles Meryon, The Chateau of Chenonceau, 1856, Cleveland Museum of Art, CC0",
+   "link": "https://clevelandart.org/art/1954.913",
+   "kb": [
+    56,
+    53,
+    53
+   ]
+  }
+ ]
+}
