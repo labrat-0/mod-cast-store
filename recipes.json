@@ -1,0 +1,98 @@
+{
+  "spec": 1,
+  "recipes": [
+    {
+      "id": "rain-check",
+      "category": "Agent recipes",
+      "version": "1.0.0",
+      "title": "Rain check",
+      "summary": "Do I need an umbrella? The chance of rain first, the temperature beside it.",
+      "subjects": [
+        "weather"
+      ],
+      "size": [
+        5,
+        3
+      ],
+      "look": "split",
+      "accent": "cyan",
+      "sources": {
+        "wx": "open-meteo"
+      },
+      "body": [
+        "ring Rain=wx.rain",
+        "big {wx.temp|round}° | {wx.code|sky}",
+        "text High {wx.high|round}°, low {wx.low|round}°",
+        "small Open-Meteo"
+      ],
+      "screen": [
+        "tab Today",
+        "stat Feels like={wx.feels|round}°",
+        "stat Wind={wx.wind|round} km/h",
+        "stat Sunset={wx.sundown|time}",
+        "tab Next days",
+        "columns Tomorrow=wx.rain1; Day 2=wx.rain2; Day 3=wx.rain3",
+        "about Highest chance of rain each day, in percent, from Open-Meteo."
+      ]
+    },
+    {
+      "id": "reading-goal",
+      "category": "Agent recipes",
+      "version": "1.0.0",
+      "title": "Reading goal",
+      "summary": "Pages read today, a ring that fills up, and a timer to get started.",
+      "subjects": [
+        "habits"
+      ],
+      "size": [
+        5,
+        3
+      ],
+      "look": "split",
+      "accent": "green",
+      "sources": {},
+      "body": [
+        "ring Pages=my.pages",
+        "big {my.pages} | pages today",
+        "text Ready: {my.done}"
+      ],
+      "screen": [
+        "count pages Pages read=0/20 ~daily",
+        "timer read Reading time=20",
+        "check phone Phone in another room ~daily",
+        "check light Good light ~daily",
+        "button Start over=reset"
+      ]
+    },
+    {
+      "id": "two-front-pages",
+      "category": "Agent recipes",
+      "version": "1.0.0",
+      "title": "Two front pages",
+      "summary": "World headlines on the card, with technology one press away.",
+      "subjects": [
+        "news"
+      ],
+      "size": [
+        6,
+        3
+      ],
+      "look": "auto",
+      "accent": "amber",
+      "sources": {
+        "world": "bbc-world",
+        "tech": "hacker-news"
+      },
+      "body": [
+        "list world",
+        "small BBC News. OK opens Hacker News too"
+      ],
+      "screen": [
+        "tab World",
+        "list world",
+        "tab Technology",
+        "list tech"
+      ]
+    }
+  ]
+}
