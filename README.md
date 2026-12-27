@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://ratlabs.tech/mod-cast-store/"><img src="assets/banner.png" alt="MOD//CAST Store beside a rocket launch cut into white lines" width="100%"></a>
+<a href="https://ratlabs.tech/mod-cast-store/"><img src="https://cdn.jsdelivr.net/gh/labrat-0/mod-cast-store@f24fcac723357c03914bceec7a8c34dd26785b21/.github/hero.svg" alt="MOD//CAST Store: workspaces and widgets you share to a TV, beside a carved lion" width="100%"></a>
 
 ![mods](https://img.shields.io/badge/mods-118-2f3744?style=for-the-badge&labelColor=0c0f14&color=2f3744)
 ![packs](https://img.shields.io/badge/workspace_packs-28-2f3744?style=for-the-badge&labelColor=0c0f14&color=2f3744)
