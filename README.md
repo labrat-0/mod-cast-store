@@ -1,11 +1,11 @@
 <div align="center">
 
-<a href="https://ratlabs.tech/mod-cast-store/"><img src=".github/hero.svg" alt="MOD//CAST Store: workspaces and widgets you share to a TV, beside a carved lion" width="100%"></a>
+<a href="https://ratlabs.tech/mod-cast-store/"><img src="https://ratlabs.tech/mod-cast-store/assets/readme/hero.svg" alt="MOD//CAST Store: workspaces and widgets you share to a TV, beside a carved lion" width="100%"></a>
 
-![mods](.github/badges/mods.svg)
-![packs](.github/badges/workspace-packs.svg)
-![categories](.github/badges/categories.svg)
-[![ratlabs](.github/badges/ratlabs.svg)](https://ratlabs.tech)
+![mods](https://ratlabs.tech/mod-cast-store/assets/readme/mods.svg)
+![packs](https://ratlabs.tech/mod-cast-store/assets/readme/workspace-packs.svg)
+![categories](https://ratlabs.tech/mod-cast-store/assets/readme/categories.svg)
+[![ratlabs](https://ratlabs.tech/mod-cast-store/assets/readme/ratlabs.svg)](https://ratlabs.tech)
 
 </div>
 
@@ -16,9 +16,9 @@ Ask your agent for a workspace. Add to it or take things away on the fly, with t
 Then share your phone to a TV: the TV needs no MOD//CAST app, and your phone is the remote.</p>
 
 <p align="center">
-<a href="https://ratlabs.tech/mod-cast-store/"><img alt="Browse the store" src=".github/badges/browse.svg"></a>
-<a href="https://ratlabs.tech/mod-cast-store/catalog.json"><img alt="Feed for apps and agents" src=".github/badges/feed.svg"></a>
-<a href="LANGUAGE.md"><img alt="Write a mod" src=".github/badges/write-a-mod.svg"></a>
+<a href="https://ratlabs.tech/mod-cast-store/"><img alt="Browse the store" src="https://ratlabs.tech/mod-cast-store/assets/readme/browse.svg"></a>
+<a href="https://ratlabs.tech/mod-cast-store/catalog.json"><img alt="Feed for apps and agents" src="https://ratlabs.tech/mod-cast-store/assets/readme/feed.svg"></a>
+<a href="LANGUAGE.md"><img alt="Write a mod" src="https://ratlabs.tech/mod-cast-store/assets/readme/write-a-mod.svg"></a>
 </p>
 
 <p align="center"><img src="assets/previews/shared-screen.jpg" alt="MOD//CAST on a TV and on the phone: a workspace with a clock, date, checklist, focus timer and calendar over a carved Roman portrait; the full-screen music player with waves of fine dots; and the phone remote" width="100%"></p>
