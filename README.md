@@ -12,7 +12,8 @@
 <h1 align="center">Your phone. The big screen. Your layout.</h1>
 
 <p align="center"><b>Workspaces and widgets for MOD//CAST, the phone app you share to a TV.</b><br>
-The TV needs no MOD//CAST app. Every mod is one readable <code>.rat</code> file: install it on your phone or ask the AI, arrange it, undo it in one press.</p>
+Ask your agent for a workspace. Add to it or take things away on the fly, with the model you choose.<br>
+Then share your phone to a TV: the TV needs no MOD//CAST app, and your phone is the remote.</p>
 
 <p align="center">
 <a href="https://ratlabs.tech/mod-cast-store/"><img alt="Browse the store" src="https://img.shields.io/badge/browse-the_store-edf3fb?style=for-the-badge&labelColor=0c0f14"></a>
@@ -25,7 +26,7 @@ The TV needs no MOD//CAST app. Every mod is one readable <code>.rat</code> file:
 
 <p align="center">
 <a href="#ready-now"><b>Ready now</b></a> ·
-<a href="#how-it-works"><b>How it works</b></a> ·
+<a href="#how-it-will-work"><b>How it will work</b></a> ·
 <a href="#the-workspace-packs"><b>Workspace packs</b></a> ·
 <a href="#layouts"><b>All layouts</b></a> ·
 <a href="LANGUAGE.md"><b>.rat guide</b></a> ·
@@ -35,7 +36,7 @@ The TV needs no MOD//CAST app. Every mod is one readable <code>.rat</code> file:
 ---
 
 > [!NOTE]
-> **MOD//CAST is moving from a Roku app to a phone app, and it is in testing.** There is no public download yet. Sharing is tested on one phone, a Samsung Galaxy S24 Ultra, with one Roku TV. The TV has to accept screen sharing from your phone. **16 of the 118 mods work on the shared screen today**; the others were made for the Roku app and are being moved over.
+> **This is a preview of a lab experiment I am building in the open.** Browse the mods; there is nothing to install yet. MOD//CAST is moving from a Roku app to a phone app. Sharing is tested on one phone, a Samsung Galaxy S24 Ultra, with one Roku TV. The TV has to accept screen sharing from your phone. **16 of the 118 mods work on the shared screen today**; the others were made for the Roku app and are being moved over.
 
 ## Ready now
 
@@ -51,11 +52,11 @@ These work on the shared screen:
 | [Message board](plugins/message.rat) | [Time in motion](plugins/progress.rat) | |
 | | [Time Left](plugins/feed-time.rat) | |
 
-## How it works
+## How it will work
 
 1. **Open the workspace editor** in the MOD//CAST phone app and choose **Marketplace**. It lists only what works on your screen.
 2. **Install a mod.** It finds free space beside what you have. One Undo takes it back.
-3. **Make it yours.** Drag and pinch on the phone, or ask the AI. You can also choose **Customize** here in the store and give the `.rat` file to the AI.
+3. **Make it yours.** Drag and pinch on the phone, or ask your agent. You can also choose **Customize** here in the store and give it the `.rat` file.
 4. **Share to TV.** Your phone is the remote.
 
 Each mod is plain text. An agent reads [LANGUAGE.md](LANGUAGE.md), checks the screen with `scene_get`, then uses `market_list` and `market_install`. The app checks the whole edit before anything is shown.
