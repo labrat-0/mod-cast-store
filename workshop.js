@@ -19,16 +19,16 @@ function customize(plugin) {
   const source=el('pre'), details=el('details'), actions=el('div','acts');
   details.append(el('summary',null,'Generated .rat'),source);
   const copy=button('Copy .rat',async()=>{
-    try {await navigator.clipboard.writeText(source.textContent);status.textContent='Copied. Paste the file into the MOD//CAST agent.'}
+    try {await navigator.clipboard.writeText(source.textContent);status.textContent='Copied.'}
     catch {details.open=true;window.getSelection().selectAllChildren(source);status.textContent='Copy the selected source.'}
   },'primary');
-  const save=button('Download',()=>{
+  const save=button('Download .rat',()=>{
     const a=el('a');a.download=plugin.id+'-custom.rat';
     a.href=URL.createObjectURL(new Blob([source.textContent],{type:'text/plain;charset=utf-8'}));
     a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
   });
   actions.append(copy,save,button('Reset',()=>{dlg.close();customize(plugin)}));
-  main.append(preview,selector,status,actions,details,el('p',null,icons?'Ask the agent to apply the chosen rail style.':'Preview uses sample data. Paste the .rat into MOD//CAST and ask the agent to apply it to a new workspace. Your changes stay in this tab until you copy or download.'));
+  main.append(preview,selector,status,actions,details,el('p',null,icons?'Your agent will be able to apply the chosen rail style.':'Preview uses sample data. A .rat file is the plain text your agent will read; there is no app to open it in yet. Your changes stay in this tab until you copy or download.'));
   grid.append(main,fields);dlg.append(head,grid);document.body.append(dlg);
   dlg.onclose=()=>dlg.remove();
   function field(label,value,set,options=null,wide=false) {
@@ -161,7 +161,7 @@ function customize(plugin) {
     if(draft.bar)lines.push('Bar '+JSON.stringify(draft.bar));
     for(const w of ws)lines.push(['Add',w.id,w.type,w.x,w.y,w.w,w.h,JSON.stringify(w.props)].join(' '));
     const code=lines.join('\n')+'\n';
-    const error=problem()||(code.length>3000||JSON.stringify(draft).length>2800?'Shorten this layout for TV storage.':'');
+    const error=problem()||(code.length>3000||JSON.stringify(draft).length>2800?'Shorten this layout to fit.':'');
     status.textContent=error||(icons?'Rail icon pack':ws.length+' of 12 widgets · '+(ws.length>4||ws.some(w=>w.y===88)?'Use an empty workspace.':'Fits beside eight shortcuts.'));
     status.classList.toggle('error',!!error);
     save.disabled=copy.disabled=!!error;

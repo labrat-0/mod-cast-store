@@ -106,10 +106,10 @@ function feedPreview(dialog, stage, widget, redraw) {
     });
     list.append(totals);
   }
-  const layout = action('TV layout',()=>{
+  const layout = action('Big-screen layout',()=>{
     area.hidden = !area.hidden;
     stage.hidden=!area.hidden;
-    layout.textContent = area.hidden ? 'Show card' : 'TV layout';
+    layout.textContent = area.hidden ? 'Show card' : 'Big-screen layout';
     if (area.hidden) redraw();
   },'browse');
   const tabs = el('div','feed-tabs');
@@ -124,8 +124,8 @@ function feedPreview(dialog, stage, widget, redraw) {
     const example=bulletinExample(channel);
     show(example.rows,'Sample');
     source.textContent=example.title;
-    status.textContent=['nba','nfl','nhl','mlb'].includes(channel) ? 'The TV checks ESPN every minute. Scores may be delayed.' :
-      'The TV checks for updates every 15 minutes and turns the page every 12 seconds.';
+    status.textContent=['nba','nfl','nhl','mlb'].includes(channel) ? 'In the Roku app, the TV checks ESPN every minute. Scores may be delayed.' :
+      'In the Roku app, the TV checks for updates every 15 minutes and turns the page every 12 seconds.';
     return;
   }
   if (github) {
@@ -188,7 +188,7 @@ function feedPreview(dialog, stage, widget, redraw) {
       }
       show(rows,'Fetched '+new Date().toISOString().slice(11,16)+' UTC');
       status.textContent=sky ? 'Customize will use @'+handle+'. Only the public handle goes into the layout.' :
-        'One-time snapshot from USGS. On the TV this refreshes every five minutes.';
+        'One-time snapshot from USGS. In the Roku app this refreshes every five minutes.';
       if (area.hidden) redraw();
     } catch {
       status.textContent='Could not load the feed. The preview and saved layout are unchanged.';

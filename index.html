@@ -4,12 +4,12 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://public.api.bsky.app https://earthquake.usgs.gov;"/>
-<title>MOD//CAST Store · TV layouts and widgets</title>
-<meta name="description" content="The MOD//CAST Store: TV layouts and widgets written in .rat. Browse by category, preview each screen, and ask your MOD//CAST agent to install one."/>
+<title>MOD//CAST Store · Workspaces and widgets for your phone and the big screen</title>
+<meta name="description" content="Workspaces and widgets for MOD//CAST, the phone app you share to a TV. A preview of a trial being built in the open; nothing to install yet."/>
 <link rel="canonical" href="https://ratlabs.tech/mod-cast-store/"/>
 <meta property="og:type" content="website"/>
 <meta property="og:title" content="MOD//CAST Store"/>
-<meta property="og:description" content="TV layouts and widgets for MOD//CAST. Ask your agent to install any of them."/>
+<meta property="og:description" content="Workspaces and widgets for MOD//CAST, the phone app you share to a TV. A preview; nothing to install yet."/>
 <meta property="og:url" content="https://ratlabs.tech/mod-cast-store/"/>
 <meta property="og:image" content="https://ratlabs.tech/mod-cast-store/assets/share.png"/>
 <meta property="og:image:width" content="1200"/>
@@ -64,20 +64,21 @@
 .btn.done { color: var(--c); border-color: var(--c); }
 pre { display: none; margin-top: 4px; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 7px; font: 11px/1.5 var(--mono); color: var(--soft); overflow-x: auto; white-space: pre; }
 </style>
-<link rel="stylesheet" href="store.css?v=lab1"/>
-<link rel="stylesheet" href="workshop.css?v=lab1"/>
-<script src="dots.js?v=lab1"></script>
-<script src="feed-preview.js?v=lab1"></script>
-<script src="workshop.js?v=lab1"></script>
+<link rel="stylesheet" href="store.css?v=phone1"/>
+<link rel="stylesheet" href="workshop.css?v=phone1"/>
+<script src="dots.js?v=phone1"></script>
+<script src="feed-preview.js?v=phone1"></script>
+<script src="workshop.js?v=phone1"></script>
 </head>
 <body>
 <header><div class="frame">
 <button class="brand" data-tab="home" aria-label="MOD CAST store home">MOD<b>//</b>CAST <small>STORE</small></button>
 <nav aria-label="Store"><button data-tab="home">Discover</button><button data-tab="catalog">Catalog</button><button data-tab="saved">Saved</button></nav>
-<div class="controls"><label class="search"><input type="search" id="q" placeholder="Search" aria-label="Search plugins"/><kbd>/</kbd></label><button id="help" class="circle" aria-label="How to install" title="How to install"></button></div>
+<div class="controls"><label class="search"><input type="search" id="q" placeholder="Search" aria-label="Search plugins"/><kbd>/</kbd></label><button id="help" class="circle" aria-label="How it will work" title="How it will work"></button></div>
 </div></header>
+<p class="frame lab"><b>Preview</b><span>A trial I am building in the open. Browse the mods; there is nothing to install yet.</span></p>
 <main class="frame" id="main"><div class="blank">Opening the store…</div></main>
-<footer class="frame"><span>BY <b>RATLABS</b></span><button id="install">How to install</button><a href="LANGUAGE.md">.rat guide</a><a href="REFERENCES.md#workspace-photographs">Photo credits</a><a href="https://github.com/labrat-0/mod-cast-store#contribute-a-plugin">Submit a plugin ↗</a></footer>
+<footer class="frame"><span>BY <b>RATLABS</b></span><button id="install">How it will work</button><a href="LANGUAGE.md">.rat guide</a><a href="REFERENCES.md#workspace-photographs">Photo credits</a><a href="https://github.com/labrat-0/mod-cast-store#contribute-a-plugin">Submit a plugin ↗</a></footer>
 <script>
 'use strict';
 const RAIL = ['today', 'watch', 'radio', 'academy', 'space', 'tools', 'store', 'settings'];
@@ -111,7 +112,7 @@ function parse(source) {
 function screen(p, scene) {
   const s = el('div', 'screen');
   s.setAttribute('role', 'img');
-  s.setAttribute('aria-label', `Preview of ${p.title} on the TV screen`);
+  s.setAttribute('aria-label', `Preview of ${p.title} on the big screen`);
   const paper = scene.bar?.wallpaper;
   if(paper && paper!=='profile' && wallpapers.includes(paper)){
     s.classList.add('scenic');
@@ -274,5 +275,5 @@ function iconScreen(p, style) {
 
 
 </script>
-<script src="store.js?v=lab1"></script>
+<script src="store.js?v=phone1"></script>
 </body></html>

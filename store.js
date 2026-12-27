@@ -27,6 +27,9 @@ function action(label,fn,cls='action',symbol,only=false){
 const named=p=>p.title.replace(/\b\w/g,v=>v.toUpperCase());
 const isPack=p=>p.id.startsWith('pack-');
 const kind=p=>isPack(p)?'Mod pack':p.category==='icons'?'Icon set':p.category==='bar'?'Bar mod':'Layout';
+// Mods the phone app draws on the shared screen today (its Workspace.supported). Keep in step with the README.
+const READY=new Set(['desk','stretch','night','rehearse','message','stopwatch','progress','year-progress','focus','todo','month-board','game-night','match','analog-desk','pack-table','feed-time']);
+const ready=p=>READY.has(p.id);
 const wallpapers=['profile','dtla-night','dtla-sunset','spacex-0','spacex-3','spacex-6','aurora','deep-ocean','ember','forest-mist','ice','nebula','neon-dusk','synth-horizon'];
 const wallAsset=id=>asset('assets/art/'+({'spacex-0':'rocket','synth-horizon':'horizon'}[id]||id)+'.jpg');
 const credits={
@@ -46,28 +49,27 @@ function artCredit(id){
      source.href='https://commons.wikimedia.org/wiki/File:'+file;
      terms.href='https://creativecommons.org/licenses/'+path+'/';
      for(const link of [source,terms]){link.target='_blank';link.rel='noopener'}
-     line.append('Photo · ',source,' · ',terms,' · cropped for the TV, redrawn as lines on the card');
+     line.append('Photo · ',source,' · ',terms,' · cropped for the big screen, redrawn as lines on the card');
    }
  }
  return line;
 }
-const popular=['pack-newsroom','pack-gameday','pack-paddock','pack-rhythm','night-lcd','listening-room','world-desk','pack-orbit','focus','month-board'];
+const popular=['focus','month-board','analog-desk','desk','pack-table','match','stopwatch','year-progress','todo','night'];
 const feedTypes=new Set(['bulletin','bluesky','quakes','github','markets','headlines','weather','cam','mission','spacestats']);
 function feedRank(p){
  const cards=parse(p.source).widgets;
  if(cards.some(w=>['bulletin','bluesky','quakes','github'].includes(w.type)))return isPack(p)?3:2;
  return cards.some(w=>feedTypes.has(w.type))?1:0;
 }
-const features=['pack-newsroom','pack-gameday','ops-room','pack-countdown','pack-radio','pack-night'];
+// The home page leads with mods that work on the shared screen today.
+const features=['focus','match','desk','month-board','night','pack-table'];
 const stories={
- 'ops-room':'UTC and three office dials, live headlines and a shortcut to service status.',
- 'pack-night':'A living koi pond, an analog clock and the next event on your calendar. Built for a quieter evening.',
- 'pack-work':'Set a focus timer, check off priorities and see your meetings alongside three city clocks.',
- 'pack-radio':'Give your station the big screen with track details, a studio clock and a shortcut to the tuner.',
- 'pack-countdown':'Watch a launch feed with a live countdown, UTC time and a shortcut to Space.',
- 'pack-newsroom':'World, tech and sports headlines beside Hacker News, updated every 15 minutes.',
- 'pack-gameday':'NBA, NFL, NHL and MLB scores on one screen. Each board checks every minute.',
- 'night-lcd':'A dim seven-segment clock with sunrise, sunset and moon phase for the nightstand.'
+ focus:'One goal and a 25 minute timer, big enough to read from the couch. Press OK to start.',
+ match:'Home, away and the match clock. Press OK to add a point.',
+ desk:'A focus timer, a short checklist and today’s date down one side of the screen.',
+ 'month-board':'The whole month on the wall, with today’s weekday and date beside it.',
+ night:'A quiet clock, the date and what is playing, for the end of the day.',
+ 'pack-table':'Two scores, a round timer and the house rules for game night.'
 };
 let tab='home', filter='all', category='all', page=0, featured=0;
 let saved=new Set();
@@ -107,7 +109,7 @@ const SUBJECT={'pack-orbit':'ascent',
  'dispatch':'rack-cables','pack-wire':'patch-board','pack-airwaves':'scope','feed-world':'server-aisle','feed-tech':'chip-die','pack-newsroom':'rack-cables','feed-hn':'socket','public-posts':'chip-city','standup':'chip-pins','on-call':'rack-cables','ops-room':'control-panel','pack-ship':'chip-city','github-inbox':'circuit','daily':'circuit','launcher':'slots','pack-check':'socket','studio':'patch-board','sound':'scope','airplay':'slots','tuner-card':'scope','mission-control':'server-aisle','space-numbers':'test-chamber','cam-window':'vacuum-chamber','pack-work':'patch-board'
 };
 const BY_CATEGORY={news:'server-aisle',sport:'basketball',media:'vinyl',world:'globe',time:'clock',finance:'market',home:'house',productivity:'list',dev:'chip-die',games:'dice',pets:'pet',system:'slots','full-screen':'ring',bar:'grid',icons:'grid'};
-const BANNER={'ops-room':'lab-panel','pack-newsroom':'lab-rack','pack-gameday':'lion','pack-radio':'listener'};
+const BANNER={focus:'lab-panel',desk:'lab-rack',match:'lion',night:'listener'};
 const subject=p=>SUBJECT[p.id]||BY_CATEGORY[p.category]||'grid';
 // Short sample readings for the small layout on a card, longest first. The full preview has the real panels.
 const READING={
@@ -185,7 +187,7 @@ function hero(){
  const area=el('section','hero'),cover=el('div','heroArt'),body=el('div','heroCopy'),dots=el('div','indicators');
  area.setAttribute('aria-label','Featured plugins');
  cover.append(art(p,true));
- const tag=el('div','eyebrow');tag.append('Featured '+kind(p).toLowerCase());
+ const tag=el('div','eyebrow');tag.append(ready(p)?'Works on the shared screen':'Made for the Roku app');
  const row=el('div','row');row.append(action('Preview',()=>details(p),'action main','play'),action('Customize',()=>customize(p),'action','tune'),save(p,'action'));
  body.append(tag,el('h1',null,named(p)),el('p',null,stories[p.id]||p.summary),row);
  const choose=i=>{
@@ -202,10 +204,26 @@ function hero(){
  if(credit.hasChildNodes())area.append(credit);
  return area;
 }
+// Where the app stands, in the README's words.
+function intro(){
+ const box=el('section','intro'),copy=el('div','introCopy'),fig=el('figure'),img=el('img'),cap=el('figcaption'),count=plugins.filter(ready).length;
+ box.setAttribute('aria-label','About MOD//CAST');
+ const row=el('div','row');
+ row.append(action('See the '+count+' ready now',()=>{go('catalog');filter='ready';render()},'action main','play'),action('How it will work',()=>instructions(),'action','help'));
+ copy.append(el('div','eyebrow','MOD//CAST on your phone'),el('h2',null,'Your phone. The big screen. Your layout.'),
+   el('p',null,'Ask your agent for a workspace. Add to it or take things away on the fly, with the model you choose. Then share your phone to a TV: the TV needs no MOD//CAST app, and your phone is the remote.'),
+   el('p',null,'MOD//CAST is moving from a Roku app to a phone app. '+count+' of the '+plugins.length+' mods already work on the shared screen in our tests. The others were made for the Roku app and are being moved over.'),row);
+ img.src=asset('assets/previews/shared-screen.jpg');img.width=1847;img.height=1346;
+ img.alt='A workspace with a clock, checklist, focus timer and calendar, the full-screen music player, and the phone remote';
+ const source=el('a',null,'Emperor Vespasian');source.href='https://www.clevelandart.org/art/1929.998';source.target='_blank';source.rel='noopener';
+ cap.append("Two TV screens and the phone that runs them, drawn by the app's own code. Portrait: ",source,', Cleveland Museum of Art, CC0.');
+ fig.append(img,cap);box.append(copy,fig);return box;
+}
 function entry(p){
  const c=el('article','entry'),open=action('',()=>details(p),'open');
  const tags=el('div','tagline');tags.append(el('span',null,p.category.replace('-',' ')),el('i'),el('span','kind',kind(p)));
- open.append(art(p),el('h3',null,named(p)),tags);c.append(open,save(p));return c;
+ const cover=art(p);if(ready(p))cover.append(el('span','ready','Ready'));
+ open.append(cover,el('h3',null,named(p)),tags);c.append(open,save(p));return c;
 }
 const mobile=matchMedia('(max-width:760px)'), medium=matchMedia('(max-width:1049px)');
 function go(dest){tab=dest;page=0;filter='all';category='all';$('q').value='';render()}
@@ -218,17 +236,17 @@ function render(){
    line.append(el('h2',null,'Staff picks'),action('Browse all '+plugins.length,()=>go('catalog'),'browse'));
    line.lastChild.append(icon('arrow'));
    for(const id of popular.slice(0,cols*2)){const p=plugins.find(x=>x.id===id);if(p)shelf.append(entry(p))}
-   main.append(hero(),line,shelf);return;
+   main.append(intro(),hero(),line,shelf);return;
  }
  const words=$('q').value.toLowerCase().trim().split(/\s+/);
- const matches=plugins.filter(p=>(tab!=='saved'||saved.has(p.id))&&(category==='all'||category===p.category)&&(filter==='all'||kind(p)===filter||(filter==='feeds'&&feedRank(p)>0))&&words.every(w=>(p.title+' '+p.id+' '+p.summary+' '+p.category+' '+kind(p)+' '+p.source).toLowerCase().includes(w)));
+ const matches=plugins.filter(p=>(tab!=='saved'||saved.has(p.id))&&(category==='all'||category===p.category)&&(filter==='all'||kind(p)===filter||(filter==='ready'&&ready(p))||(filter==='feeds'&&feedRank(p)>0))&&words.every(w=>(p.title+' '+p.id+' '+p.summary+' '+p.category+' '+kind(p)+' '+p.source).toLowerCase().includes(w)));
  if(filter==='feeds')matches.sort((a,b)=>feedRank(b)-feedRank(a));
  const size=cols*2,count=Math.max(1,Math.ceil(matches.length/size));
  page=Math.min(count-1,page);
  line.append(el('h2',null,(tab==='saved'?'Saved':'Catalog')+' · '+matches.length));
  if(count>1)line.append(pager(page,count,i=>{page=i;render()}));
  const sub=el('div','subnav');
- for(const [type,label] of [['all','All'],['feeds','Live feeds'],['Mod pack','Mod packs'],['Layout','Layouts'],['Bar mod','Bars'],['Icon set','Icons']]){
+ for(const [type,label] of [['all','All'],['ready','Works on the shared screen'],['feeds','Live feeds'],['Mod pack','Mod packs'],['Layout','Layouts'],['Bar mod','Bars'],['Icon set','Icons']]){
    const b=action(label,()=>{filter=type;page=0;render()},'');b.setAttribute('aria-pressed',String(type===filter));sub.append(b)
  }
  const select=el('select');select.setAttribute('aria-label','Category');
@@ -272,12 +290,14 @@ function sheet(title,guide=false){
  d.append(head);document.body.append(d);d.onclose=()=>d.remove();return d;
 }
 function instructions(){
- const d=sheet('Use a plugin on your TV',true);
+ const d=sheet('How it will work',true);
  for(const [heading,body] of [
-   ['1  ·  Keep your current layout','Save your workspace in MOD//CAST. For a full pack, choose New workspace in Store and give it a name.'],
-   ['2  ·  Choose a layout','On the TV, open Store and choose Mod packs or a category. On the phone, open Widgets → Marketplace. Your device needs a catalog that includes the plugin.'],
-   ['3  ·  Make it yours','For a custom version, choose Customize here and copy the .rat. Paste it into your paired MOD//CAST agent and ask it to apply the layout. The TV checks available space.'],
-   ['4  ·  Adjust and save','Press REPLAY in the workspace to move or resize a widget. Ask for Undo to revert an edit, or save the workspace to keep it.']
+   ['Nothing to install yet','This is a preview of a trial being built in the open. Here is how it works in our tests.'],
+   ['1  ·  Ask your agent','Say what you want on the screen. Your agent builds the workspace, with the model you choose.'],
+   ['2  ·  Change it on the fly','Add a mod from Marketplace or take one away. One Undo takes a change back.'],
+   ['3  ·  Make it yours','Drag and pinch on the phone, or ask your agent. Customize here shows what each mod can change.'],
+   ['4  ·  Share to TV','Your phone is the remote. The TV has to accept screen sharing from your phone.'],
+   ['Ready mods','Mods marked “Ready” work on the shared screen in our tests. The others were made for the Roku app and are being moved over.']
  ])d.append(el('h3',null,heading),el('p',null,body));
  d.showModal();
 }
@@ -289,21 +309,24 @@ function notice(picture,words,label,go){
 function details(p){
  const d=sheet(named(p)),scene=parse(p.source),view=el('div','view'),stage=el('section'),info=el('section');
  const types=new Set(scene.widgets.map(w=>w.type));
- const note=el('small',null,'TV layout · Sample data · Preview changes carry over to Customize.');
+ const note=el('small',null,'Sample data in the Roku app’s look · Preview changes carry over to Customize.');
  const explain=el('div','explain');
  const routes={weather:'Weather',sunmoon:'Weather',markets:'Markets',headlines:'Service status',analog:'World clocks',clock:'World clocks',lcd:'World clocks',utc:'World clocks',worldclock:'World clocks',agenda:'Calendar',event:'Calendar',month:'Calendar',weekday:'Calendar',date:'Calendar',mission:'Mission control',flight:'The launch',tuner:'Radio tuner',cam:'The live video',spacestats:'Space analytics'};
- const examples={weather:'Review the forecast and open nearby live cameras.',sunmoon:'Review the forecast and daylight conditions.',markets:'Browse market groups and inspect the price chart.',agenda:'Review your day and manage events.',event:'Review upcoming appointments.',worldclock:'Compare local times across cities.',focus:'See the remaining time from across the room.',checklist:'Read your entire list. Ask the agent to check off a task.',launch:'Enlarge the countdown. Open Space for mission details.',tile:'Open this destination with the TV remote.'};
+ const examples={weather:'Review the forecast and open nearby live cameras.',sunmoon:'Review the forecast and daylight conditions.',markets:'Browse market groups and inspect the price chart.',agenda:'Review your day and manage events.',event:'Review upcoming appointments.',worldclock:'Compare local times across cities.',focus:'See the remaining time from across the room.',checklist:'Read your entire list. Ask the agent to check off a task.',launch:'Enlarge the countdown. Open Space for mission details.',tile:'Open this destination with the remote.'};
+ // What OK does on the shared screen, from the phone app's own widgets.
+ const here={focus:'Start or pause',seconds:'Start or pause',checklist:'Check off the task',score:'Add one point'};
  let active='';
  explain.setAttribute('aria-live','polite');
  function showAction(w,node){
    active=w.id;
    const value=Array.from(node.querySelectorAll(':scope > span:not(.k,.sky,.moon,.dotbar,.ghost),.zone-strip>span')).map(part=>part.textContent.trim()).filter(Boolean).join('   ·   ');
 
+   if(ready(p)){explain.replaceChildren(el('div','reading',value),el('strong',null,'OK  →  '+here[w.type]));return}
    const target=w.type==='tile'?TARGETS[w.props.target]:routes[w.type]||(['track','nowcard','nowplaying'].includes(w.type)?'Music player during playback':'Full screen');
-   explain.replaceChildren(el('div','reading',value),el('strong',null,'OK  →  '+target),el('div',null,examples[w.type]||'Use the TV remote to open this panel.'));
+   explain.replaceChildren(el('div','reading',value),el('strong',null,'OK  →  '+target),el('div',null,examples[w.type]||'Use the remote to open this panel.'));
  }
- const selectable=scene.widgets.filter(w=>!['panel','pip'].includes(w.type));
- if(selectable.length)explain.textContent='Select a panel to see what OK opens on the TV.';
+ const selectable=scene.widgets.filter(w=>!['panel','pip'].includes(w.type)&&(!ready(p)||here[w.type]));
+ if(selectable.length)explain.textContent=ready(p)?'Select a panel to see what OK does on the phone remote.':'Select a panel to see what OK opens in the Roku app.';
 
  const expand=action('Enlarge preview',()=>{
    const wide=d.classList.toggle('wide-view');expand.textContent=wide?'Show details':'Enlarge preview';
@@ -334,7 +357,7 @@ function details(p){
    });
    d.close();customize({...p,source});
  },'action main','tune'),save(p,'action'));
- info.append(el('div','eyebrow',p.category.replace('-',' ')+' / '+kind(p)),el('p',null,p.summary),buttons);
+ info.append(el('div','eyebrow',p.category.replace('-',' ')+' / '+kind(p)),el('p',null,p.summary),el('p','state'+(ready(p)?' on':''),ready(p)?'Works on the shared screen in our tests. Nothing to install yet.':'Made for the Roku app. Not on the shared screen yet.'),buttons);
  if(scene.bar?.wallpaper){
    const swap=el('div','try'),label=el('label',null,'Wallpaper '),pick=el('select');
    for(const wall of wallpapers)pick.add(new Option(wall.replaceAll('-',' '),wall));
@@ -344,31 +367,31 @@ function details(p){
  }
  const tips=[
  ['bulletin','Choose Customize to switch feeds. Scores refresh every minute. Headlines and F1 data refresh every 15 minutes.'],
- ['daystats','Time remaining uses the TV clock. Weeks start on Monday.'],
+ ['daystats','Time remaining uses local time. Weeks start on Monday.'],
  ['github','Open Widgets on the paired phone, select GitHub Inbox and tap Connect GitHub. Enter the token only on that screen. Keep it open to share counts.'],
  ['bluesky','Choose Customize to change the public handle. Posts and reposts refresh every five minutes.'],
  ['quakes','Times are UTC. USGS reports refresh every five minutes. Use local alert services for emergencies.'],
- ['cam','The camera still refreshes once a minute. Select it on the TV to play the stream.'],
+ ['cam','The camera still refreshes once a minute. Select it to play the stream.'],
  ['pip','Start a video separately and dock it. The video slot positions the playing stream.'],
  ['score','Scores are manual. Try “Add one point to Home.”'],
- ['agenda','Add meetings to the TV calendar to populate the agenda.'],
- ['event','The next event comes from your TV calendar.'],
+ ['agenda','Add meetings to the MOD//CAST calendar to populate the agenda.'],
+ ['event','The next event comes from your MOD//CAST calendar.'],
  ['nowcard','Tune in to a station first to see the playing track.'],
  ['worldclock','Choose your cities in Customize. The clocks use each city’s local time.'],
- ['focus','The timer starts on installation. Change its minutes to restart it.'],
+ ['focus',ready(p)?'Press OK on the timer to start or pause it.':'The timer starts when it is added. Change its minutes to restart it.'],
  ['koi','Try a different fish count, or turn off the pond in Customize.'],
  ['pet','Give your pet a name in Customize. Ask your agent to feed it.'],
  ['plant','Name your plant in Customize. Ask your agent to water it.']
  ].filter(([type])=>types.has(type)).map(([,tip])=>tip);
- const prompt=p.category==='icons'?'Apply the '+p.title+' rail icons.':p.category==='bar'?'Install '+p.title+' on my current workspace.':'Create a workspace called '+p.title+', install '+p.id+' and save it.';
+ const prompt=p.category==='icons'?'Apply the '+p.title+' rail icons.':p.category==='bar'?'Add '+p.title+' to my current workspace.':'Create a workspace called '+p.title+' with the '+p.id+' mod and save it.';
  const words=el('p',null,prompt);
  const copy=action('Copy request',async()=>{
    try{await navigator.clipboard.writeText(prompt);copy.textContent='Copied'}
    catch{window.getSelection().selectAllChildren(words);copy.textContent='Copy selected text'}
  },'browse','copy');
- info.append(el('h3',null,'Ask your agent'),words,copy);
+ info.append(el('h3',null,'What you would ask your agent'),words,copy);
  for(const tip of tips.slice(0,2))info.append(el('p',null,tip));
- info.append(action('How to install',instructions,'browse','help'));
+ info.append(action('How it will work',instructions,'browse','help'));
  view.append(stage,info);d.append(view);
  for(const {type,props,id} of scene.widgets){
    const controls=el('div','try');

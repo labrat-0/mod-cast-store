@@ -444,7 +444,8 @@ async function paintDots(canvas){
  Object.assign(canvas.style,{width:W/dpr+'px',height:H/dpr+'px',left:(Math.floor(X)-X)/dpr-host.clientLeft+'px',top:(Math.floor(Y)-Y)/dpr-host.clientTop+'px'});
  canvas.width=W;canvas.height=H;
  canvas.dots.source=graySource(picture,image,W,H,hero,!hero&&host.classList.contains('high'));
- carve(canvas,hero?flowNow:canvas.dots.flow||0);
+ // Without WebGL there are no lines, so show the plain picture instead of a black box.
+ if(!carve(canvas,hero?flowNow:canvas.dots.flow||0))canvas.getContext('2d').drawImage(canvas.dots.source,0,0,W,H);
  canvas.dataset.painted=picture;
 }
 // The banner's lines flow over a still subject: two line spacings every 4 seconds.
