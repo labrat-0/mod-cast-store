@@ -9,10 +9,10 @@
 
 </div>
 
-<h1 align="center">Mods for your TV.</h1>
+<h1 align="center">Your phone. The big screen. Your layout.</h1>
 
-<p align="center"><b>Layouts, bar mods, icon packs and whole workspaces for <a href="https://github.com/labrat-0/mod-cast">MOD//CAST</a>.</b><br>
-Every mod is one readable <code>.rat</code> file. Install it from the TV, the phone or an AI, arrange it with the remote, undo it in one press.</p>
+<p align="center"><b>Workspaces and widgets for MOD//CAST, the phone app you share to a TV.</b><br>
+The TV needs no MOD//CAST app. Every mod is one readable <code>.rat</code> file: install it on your phone or ask the AI, arrange it, undo it in one press.</p>
 
 <p align="center">
 <a href="https://ratlabs.tech/mod-cast-store/"><img alt="Browse the store" src="https://img.shields.io/badge/browse-the_store-edf3fb?style=for-the-badge&labelColor=0c0f14"></a>
@@ -20,24 +20,55 @@ Every mod is one readable <code>.rat</code> file. Install it from the TV, the ph
 <a href="LANGUAGE.md"><img alt="Write a mod" src="https://img.shields.io/badge/write_a_mod-.rat_guide-edf3fb?style=for-the-badge&labelColor=0c0f14"></a>
 </p>
 
-<p align="center"><a href="https://ratlabs.tech/mod-cast-store/"><img src="assets/previews/storefront.jpg" alt="The MOD//CAST Store: a featured Newsroom mod pack with waves colliding over a server rack, cut into white lines, Preview and Customize buttons, and a row of staff picks" width="100%"></a></p>
+<p align="center"><img src="assets/previews/shared-screen.jpg" alt="MOD//CAST on a TV and on the phone: a workspace with a clock, date, checklist, focus timer and calendar over a carved Roman portrait; the full-screen music player with waves of fine dots; and the phone remote" width="100%"></p>
+<p align="center"><sub>Two TV screens and the phone that runs them, drawn by the app's own code. Portrait: <a href="https://www.clevelandart.org/art/1929.998">Emperor Vespasian</a>, Cleveland Museum of Art, CC0.</sub></p>
 
 <p align="center">
-<a href="#the-workspace-packs"><b>Workspace packs</b></a> ·
+<a href="#ready-now"><b>Ready now</b></a> ·
 <a href="#how-it-works"><b>How it works</b></a> ·
-<a href="#full-workspace-mod-packs"><b>Installing packs</b></a> ·
-<a href="#new-tv-layouts"><b>All layouts</b></a> ·
+<a href="#the-workspace-packs"><b>Workspace packs</b></a> ·
+<a href="#layouts"><b>All layouts</b></a> ·
 <a href="LANGUAGE.md"><b>.rat guide</b></a> ·
 <a href="REFERENCES.md"><b>Credits</b></a>
 </p>
 
 ---
 
+> [!NOTE]
+> **MOD//CAST is moving from a Roku app to a phone app, and it is in testing.** There is no public download yet. Sharing is tested on one phone, a Samsung Galaxy S24 Ultra, with one Roku TV. The TV has to accept screen sharing from your phone. **16 of the 118 mods work on the shared screen today**; the others were made for the Roku app and are being moved over.
+
+## Ready now
+
+These work on the shared screen:
+
+| Get things done | Know the time | Play |
+| --- | --- | --- |
+| [Focus desk](plugins/desk.rat) | [Analog desk](plugins/analog-desk.rat) | [Game night](plugins/game-night.rat) |
+| [Single task](plugins/focus.rat) | [Nightstand](plugins/night.rat) | [Match scoreboard](plugins/match.rat) |
+| [Three small wins](plugins/todo.rat) | [Big stopwatch](plugins/stopwatch.rat) | [Tabletop tournament](plugins/pack-table.rat) |
+| [Rehearsal room](plugins/rehearse.rat) | [Wall calendar](plugins/month-board.rat) | |
+| [Stretch break](plugins/stretch.rat) | [Year in view](plugins/year-progress.rat) | |
+| [Message board](plugins/message.rat) | [Time in motion](plugins/progress.rat) | |
+| | [Time Left](plugins/feed-time.rat) | |
+
+## How it works
+
+1. **Open the workspace editor** in the MOD//CAST phone app and choose **Marketplace**. It lists only what works on your screen.
+2. **Install a mod.** It finds free space beside what you have. One Undo takes it back.
+3. **Make it yours.** Drag and pinch on the phone, or ask the AI. You can also choose **Customize** here in the store and give the `.rat` file to the AI.
+4. **Share to TV.** Your phone is the remote.
+
+Each mod is plain text. An agent reads [LANGUAGE.md](LANGUAGE.md), checks the screen with `scene_get`, then uses `market_list` and `market_install`. The app checks the whole edit before anything is shown.
+
+## The rest of the catalog
+
+Everything from here on includes mods made for the Roku app. Their pictures show that app with sample data.
+
 ## GitHub Inbox
 
 ![GitHub Inbox with sample counts](assets/previews/github-inbox.jpg)
 
-[GitHub Inbox](plugins/github-inbox.rat) shows unread counts for reviews, mentions, assignments and other threads. On a compatible TV, open the workspace, then select the card in **Widgets** on the paired phone and choose **Connect GitHub**. Use a classic token with only the notifications scope. Enter it on the phone only. Keep that screen open for updates. Leaving stops sharing. If the connection drops the TV clears counts within three minutes. The token is never saved in the layout.
+[GitHub Inbox](plugins/github-inbox.rat) shows unread counts for reviews, mentions, assignments and other threads. In the Roku app, open the workspace, then select the card in **Widgets** on the paired phone and choose **Connect GitHub**. Use a classic token with only the notifications scope. Enter it on the phone only. Keep that screen open for updates. Leaving stops sharing. If the connection drops the TV clears counts within three minutes. The token is never saved in the layout.
 
 ## Public feeds
 
@@ -45,7 +76,7 @@ Open **Catalog → Live feeds** for scoreboards, news, account widgets, weather,
 
 ![Bluesky and earthquake cards with simulated posts and reports](assets/previews/public-feeds.jpg)
 
-With the updated TV and phone apps, try [Bluesky Feed](plugins/public-posts.rat) and [Earthquakes](plugins/earthquakes.rat). Place them side by side or select one to enlarge it. In Widgets, open Bluesky Feed and enter a public handle to follow its posts and reposts. The handle travels with the layout. Earthquakes shows the latest [USGS reports](https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php) of magnitude 2.5 or greater from the past day in UTC. Both refresh every five minutes. Use official local alert services for emergency warnings.
+In the Roku app, try [Bluesky Feed](plugins/public-posts.rat) and [Earthquakes](plugins/earthquakes.rat). Place them side by side or select one to enlarge it. In Widgets, open Bluesky Feed and enter a public handle to follow its posts and reposts. The handle travels with the layout. Earthquakes shows the latest [USGS reports](https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php) of magnitude 2.5 or greater from the past day in UTC. Both refresh every five minutes. Use official local alert services for emergency warnings.
 
 In the online store, choose **Load latest** to request one snapshot directly from Bluesky or USGS. Only the handle carries over to Customize. The offline workshop uses sample data.
 
@@ -53,14 +84,14 @@ In the online store, choose **Load latest** to request one snapshot directly fro
 
 Try [Hacker News](plugins/feed-hn.rat), [BBC World](plugins/feed-world.rat), [Technology](plugins/feed-tech.rat), [Sport](plugins/feed-sports.rat) or [Formula 1](plugins/feed-f1.rat). Choose **Customize → Feed** to change sources. Longer lists turn pages every 12 seconds.
 
-The TV checks headlines, [F1 driver standings](plugins/feed-drivers.rat), [team standings](plugins/feed-teams.rat) and [last race results](plugins/feed-race.rat) every 15 minutes while open. The [NBA](plugins/feed-nba.rat), [NFL](plugins/feed-nfl.rat), [NHL](plugins/feed-nhl.rat) and [MLB](plugins/feed-mlb.rat) scoreboards check ESPN every minute. Updates depend on the publisher and can lag behind play. [Time Left](plugins/feed-time.rat) uses local time to show what remains of the day, week, month and year.
+In the Roku app, the TV checks headlines, [F1 driver standings](plugins/feed-drivers.rat), [team standings](plugins/feed-teams.rat) and [last race results](plugins/feed-race.rat) every 15 minutes while open. The [NBA](plugins/feed-nba.rat), [NFL](plugins/feed-nfl.rat), [NHL](plugins/feed-nhl.rat) and [MLB](plugins/feed-mlb.rat) scoreboards check ESPN every minute. Updates depend on the publisher and can lag behind play. [Time Left](plugins/feed-time.rat) uses local time to show what remains of the day, week, month and year.
 
 ## The workspace packs
 
 Twenty-eight complete screens, each one undoable edit. Scenic packs bring their own photograph
 and dock the bar out of its way.
 
-The first four layouts require a build with bulletin and Time Left support. Previews show sample data. Camera pictures refresh every minute.
+Of these, [Tabletop tournament](plugins/pack-table.rat) works on the shared screen today. Previews show the Roku app with sample data.
 
 [![Game Day with sample scores](assets/previews/pack-gameday.jpg)](plugins/pack-gameday.rat)
 
@@ -114,17 +145,13 @@ The first four layouts require a build with bulletin and Time Left support. Prev
 </tr>
 </table>
 
-<sub>Previews come from the MOD//CAST TV sandbox with sample weather, events, media and market data; the TV uses your profile's colors and live data.</sub>
-
-## How it works
-
-A local library of TV layouts. Each plugin is one plain UTF-8 `.rat` file. An agent reads [LANGUAGE.md](LANGUAGE.md), checks the current TV screen with `scene_get`, then uses `market_list` and `market_install` to add a layout. The TV checks the full edit against the active profile. Ask for Undo to restore the previous layout, or save a named workspace to keep the result.
+<sub>Previews come from the Roku app's sandbox with sample weather, events, media and market data.</sub>
 
 ## Full workspace mod packs
 
-In Store, choose New workspace and then Mod packs. On the phone use Widgets, Marketplace, Mod packs. Each pack fits below eight shortcut tiles. Scenic packs can dock the bar on either side and leave space for the wallpaper. Each pack is one undoable edit. Change a component with the agent or press REPLAY in the workspace to move or resize it.
+On the phone, open the workspace editor, then Marketplace and Mod packs. Each pack fits below eight shortcut tiles. Scenic packs can dock the bar on either side and leave space for the wallpaper. Each pack is one undoable edit. Change a component with the agent, or move and resize it in the editor.
 
-Scenic packs require the TV and phone builds that support Bar.wallpaper. Select a panel in Preview to read its contents and see what OK opens. Enlarge preview on desktop to inspect the TV layout. Choose a wallpaper and then Customize to export your changes. Screens use sample data and the TV uses the active profile’s colors. See [photo credits](REFERENCES.md#workspace-photographs).
+Scenic packs with their own photograph need the Roku app for now. Select a panel in Preview to read its contents and see what OK opens. Enlarge preview on desktop to inspect the TV layout. Choose a wallpaper and then Customize to export your changes. Screens use sample data and the TV uses the active profile’s colors. See [photo credits](REFERENCES.md#workspace-photographs).
 
 Discover shows one featured layout and a short shelf. Use the arrows to step through features. Press **/** to search, or choose **Catalog** and filter by category and format. Bookmark original plugins in **Saved** on this browser. Bookmarks do not save edits.
 
@@ -154,9 +181,9 @@ Open a card to see a sample TV layout and a request to copy into your agent. Try
 | [Service desk](plugins/pack-check.rat) | system | Check service status and setup alongside live TV updates and a repeatable troubleshooting list. |
 | [Launch control](plugins/pack-countdown.rat) | time | Watch a launch feed with a live countdown, UTC time and a shortcut to Space. |
 
-## New TV layouts
+## Layouts
 
-The catalog holds 118 plugins across 15 categories, including screen layouts, bar mods that move or trim the top bar, and icon packs for the rail. Everything on the TV is a mod: install it, arrange it with the remote, undo it. The first six entries below reinterpret ideas from OmaLauncher for a TV remote and the MOD//CAST agent. See the [reference notes](REFERENCES.md) for credits, licenses and behavior differences. All ten fit below the shortcut row and add at most three widgets.
+The catalog holds 118 plugins across 15 categories, including screen layouts, bar mods that move or trim the top bar, and icon packs for the rail. The first six entries below reinterpret ideas from OmaLauncher for a big screen and the MOD//CAST agent. See the [reference notes](REFERENCES.md) for credits, licenses and behavior differences. All ten fit below the shortcut row and add at most three widgets.
 
 | Plugin | Category | What it adds |
 | --- | --- | --- |
@@ -171,9 +198,9 @@ The catalog holds 118 plugins across 15 categories, including screen layouts, ba
 | [Match scoreboard](plugins/match.rat) | sport | Home and away scores with an elapsed match clock |
 | [Market watch](plugins/market-watch.rat) | finance | Market quotes from the top bar, UTC time and a shortcut to Markets |
 
-## TV grid collection
+## Grid collection
 
-These 22 layouts use the TV grid. The first row stays free for automatic rail shortcuts except in Daily shortcuts and Home launcher. Use the newer TV and phone builds with support for destination tiles, calendar events, weekday labels, elapsed time, short quotes, a monthly calendar, progress, radio tracks, UTC and live feed cards.
+These 22 layouts share one grid. The first row stays free for automatic rail shortcuts except in Daily shortcuts and Home launcher. See [Ready now](#ready-now) for the ones that work on the shared screen.
 
 | Plugin | What it adds |
 | --- | --- |
@@ -217,9 +244,9 @@ These 22 layouts use the TV grid. The first row stays free for automatic rail sh
 
 PiP slots position the existing docked player. Start playback separately. A layout may conflict with existing widget IDs or a second PiP slot. Save a workspace before reorganizing a busy screen.
 
-## TV layout conventions
+## Layout rules
 
-The TV uses a 1280 × 720 canvas. The grid starts at (40, 84) with 10 columns and 5 rows of 120 × 120 cells. Inset each outer edge by 4 pixels for 8 pixels between neighbors. A two-column tile in the first cell starts at (44, 88) and measures 232 × 112. Ordinary widgets start at y = 208. Check a side bar separately and leave its 224-pixel strip free. Avoid overlapping foreground items.
+A screen is a 1280 × 720 canvas. The grid starts at (40, 84) with 10 columns and 5 rows of 120 × 120 cells. Inset each outer edge by 4 pixels for 8 pixels between neighbors. A two-column tile in the first cell starts at (44, 88) and measures 232 × 112. Ordinary widgets start at y = 208. Check a side bar separately and leave its 224-pixel strip free. Avoid overlapping foreground items.
 
 The layouts group related actions in straight rows and columns for directional navigation, following [Android TV layout guidance](https://developer.android.com/design/ui/tv/guides/styles/layouts). Keep critical text away from the outer edges and leave room for focus changes as recommended in [Apple’s TV layout guidance](https://developer.apple.com/design/human-interface-guidelines/layout). The measurements above are specific to MOD//CAST.
 
@@ -250,10 +277,12 @@ To serve online, publish the reviewed JSON as a static HTTPS resource and config
 
 See [ROADMAP.md](ROADMAP.md) for next steps.
 
-## Phone and TV checks
+## App checks
 
-Run `flutter test --no-pub test/store_test.dart test/layout_tv_test.dart` in the sibling `rat-cast` checkout with the Flutter SDK and cached npm `brs` interpreter available. The integration test compiles each bundled plugin through the phone compiler, then runs it and Undo against the sibling TV code. The phone reads the public store and retains missing bundled entries. Set `--dart-define=MOD_CAST_STORE_URL=https://your-host.example/catalog.json` at build time to use a hosted feed. Each session reads one catalog, with a five-second timeout and local fallback. The model can inspect, adapt and install plugins by ID. The model cannot choose a catalog URL.
+Run `flutter test --no-pub test/store_test.dart test/layout_tv_test.dart` in the sibling `rat-cast` checkout with the Flutter SDK and cached npm `brs` interpreter available. The integration test compiles each bundled plugin through the phone compiler, then runs it and Undo against the Roku app's code. The phone reads the public store and retains missing bundled entries. Set `--dart-define=MOD_CAST_STORE_URL=https://your-host.example/catalog.json` at build time to use a hosted feed. Each session reads one catalog, with a five-second timeout and local fallback. The model can inspect, adapt and install plugins by ID. The model cannot choose a catalog URL.
 
 ## Workshop checks
 
 Run `python3 -m unittest` and `python3 catalog.py --check` before distributing a catalog. Run `python3 offline.py workshop.html` for a self-contained store editor with the catalog, icon previews, typefaces and licenses included. With Playwright and Chromium available, `node check_workshop.cjs` opens an offline copy, validates every export and exercises a custom pack on desktop and mobile widths.
+
+<p align="center"><sub>Built at <a href="https://ratlabs.tech">RatLabs</a>. Roku is a trademark of Roku, Inc. MOD//CAST is not affiliated with it.</sub></p>

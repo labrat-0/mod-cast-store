@@ -125,7 +125,7 @@ function customize(plugin) {
     if(!/^[A-Za-z0-9][A-Za-z0-9 -]{0,21}$/.test(title))return 'Start the title with a letter or digit. Use up to 22 letters, digits, spaces or dashes.';
     const ws=draft.widgets;
     if(ws.filter(w=>w.type==='pip').length>1)return 'Only one video can play at a time.';
-    const side=({compact:109,large:154})[draft.bar?.size]||128;
+    const side=({compact:54,large:77})[draft.bar?.size]||64;
     for(const w of ws){
       const p=w.props;
       if(w.x+w.w>1280||w.y+w.h>720)return w.id+' extends outside the screen.';

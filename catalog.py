@@ -12,14 +12,30 @@ TEXT = {"clock", "date", "weather", "launch", "nowplaying", "text", "checklist",
 TARGETS = {"store", "status", "markets", "today", "watch", "listen", "academy", "space", "tools", "settings",
            "latest", "cams", "weather", "clocks", "radio-tuner", "music-player"}
 EXTRA = {
-    "clock": {"format", "seconds"}, "analog": {"seconds"}, "worldclock": {"cities"}, "lcd": {"format", "seconds"}, "focus": {"minutes"},
+    "clock": {"format", "seconds"}, "analog": {"seconds"}, "worldclock": {"cities", "show"}, "lcd": {"format", "seconds"}, "focus": {"minutes"},
     "tile": {"target"}, "quote": {"text"}, "text": {"text"}, "checklist": {"text"}, "score": {"text", "value"}, "pet": {"name"}, "plant": {"name"},
     "koi": {"fish", "pond"}, "image": {"uri"}, "panel": set(), "pip": set(),
     # 0.175: the TV's tools as widgets.
     "mission": set(), "flight": set(), "tuner": set(), "spacestats": set(), "cam": {"city"},
-    "bluesky": {"handle"}, "quakes": set(), "github": set(), "daystats": set(), "bulletin": {"channel"}
+    "bluesky": {"handle"}, "quakes": set(), "github": set(), "daystats": set(), "bulletin": {"channel"},
+    # Tools as full widgets: one part of a tool, or all of it.
+    "markets": {"show", "group", "range", "symbol"}, "weather": {"show"}, "status": {"show", "service"},
+    "agenda": {"show"}, "month": {"show"},
+    # No "station" here: a station can say where someone lives, so it stays on the TV and phone.
+    "metro": {"show", "line"}
 }
-MINIMUM = {"bulletin": (472, 232), "daystats": (472, 232), "github": (472, 232), "bluesky": (472, 232), "quakes": (472, 232), "mission": (352, 112), "flight": (232, 232), "tuner": (352, 112), "spacestats": (352, 112), "cam": (232, 112), "worldclock": (232, 112), "agenda": (232, 112), "nowcard": (352, 112), "analog": (96, 96), "lcd": (160, 56), "sunmoon": (232, 112), "tile": (88, 80), "pip": (160, 90), "pet": (40, 64), "plant": (40, 64), "koi": (96, 64)}
+CHOICES = {
+    "worldclock": {"show": {"auto", "dials", "list", "map", "world"}}, "agenda": {"show": {"auto", "next", "list"}},
+    "month": {"show": {"auto", "today", "month", "year"}},
+    "metro": {"show": {"auto", "next", "board", "line", "map"}, "line": {"A", "B", "C", "D", "E", "K"}},
+    "markets": {"show": {"auto", "list", "chart", "heat"}, "range": {"1D", "5D", "1M", "6M", "1Y"},
+                "group": {"watchlist", "indices", "tech", "chips", "cloud", "crypto", "space"}},
+    "weather": {"show": {"auto", "now", "hourly", "daily", "sun", "air", "wind", "rain", "radar", "cams"}},
+    "status": {"show": {"auto", "list", "trouble"},
+               "service": {"openai", "claude", "google-cloud", "aws", "azure", "microsoft-365", "cloudflare", "github",
+                           "slack", "discord", "reddit", "twitch", "epic-games", "dropbox", "stripe", "vercel"}},
+}
+MINIMUM = {"metro": (232, 112), "status": (232, 112), "bulletin": (472, 232), "daystats": (472, 232), "github": (472, 232), "bluesky": (472, 232), "quakes": (472, 232), "mission": (352, 112), "flight": (232, 232), "tuner": (352, 112), "spacestats": (352, 112), "cam": (232, 112), "worldclock": (232, 112), "agenda": (232, 112), "nowcard": (352, 112), "analog": (96, 96), "lcd": (160, 56), "sunmoon": (232, 112), "tile": (88, 80), "pip": (160, 90), "pet": (40, 64), "plant": (40, 64), "koi": (96, 64)}
 CATEGORIES = {"bar", "dev", "finance", "full-screen", "games", "home", "icons", "media", "news", "pets",
               "productivity", "sport", "system", "time", "world"}
 # The TV's World clocks cities (ToolFeatures.brs worldClockZones), for worldclock widgets.
@@ -63,6 +79,10 @@ def validate_props(kind, props):
         require(type(props.get(key, False)) is bool, f"{key} must be boolean")
     require(props.get("role", "ink") in ("ink", "text", "muted"), "Invalid role")
     require(props.get("format", "24") in ("12", "24"), "Invalid clock format")
+    for key, values in CHOICES.get(kind, {}).items():
+        require(key not in props or (isinstance(props[key], str) and props[key] in values), f"Unknown {key} for {kind}")
+    if kind == "markets" and "symbol" in props:
+        require(isinstance(props["symbol"], str) and re.fullmatch(r"\^?[A-Z0-9][A-Z0-9.=-]{0,14}", props["symbol"]), "Use a market symbol such as NVDA")
     if kind == "tile":
         target = props.get("target")
         require(isinstance(target, str) and target in TARGETS, "Unsupported tile destination")
@@ -132,7 +152,7 @@ def validate(source):
         widgets.append(dict(id=ident, type=kind, x=x, y=y, w=w, h=h, props=props))
     # A bar mod (0.173) is a layout with only its Bar line.
     require((widgets or bar) and len(widgets) <= 12, "Include 1 to 12 widgets, or a Bar line")
-    side, top = {"normal": (128,48), "compact": (109,41), "large": (154,58)}[(bar or {}).get("size","normal")]
+    side, top = {"normal": (64,48), "compact": (54,41), "large": (77,58)}[(bar or {}).get("size","normal")]
     for w in widgets:
         require({"left": w["x"] >= side, "right": w["x"] + w["w"] <= 1280-side, "top": w["y"] >= top}[dock],
                 f"{w['id']} overlaps the bar")

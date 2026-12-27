@@ -7,7 +7,7 @@ from catalog import generate, validate
 
 class WorkspacePacks(unittest.TestCase):
     def test_scenic_bounds_and_wallpaper_names(self):
-        for size, margin in [('normal',128),('compact',109),('large',154)]:
+        for size, margin in [('normal',64),('compact',54),('large',77)]:
             for dock in ['left','right']:
                 def example(x):
                     options = json.dumps(dict(dock=dock,size=size,wallpaper="aurora"))
